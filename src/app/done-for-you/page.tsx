@@ -1,44 +1,57 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import CheckoutButton from "@/components/CheckoutButton";
 import { PRICING } from "@/lib/pricing";
 import { SITE } from "@/lib/site";
 
-const PATH = "/done-for-you";
+const CANONICAL = "https://www.pragvance.ai/done-for-you";
+/** Live brand image. /logo-lockup.png 404s on www.pragvance.ai. */
+const OG_IMAGE = "https://www.pragvance.ai/brand/pragvance-banner-1280.webp";
 const TITLE = "Done-for-You AI Agent Setup";
 const DESCRIPTION =
-  "Done-for-You AI agent setup from Pragvance: up to 5 Grok Bot agents as one department. $5,000 one-time setup plus $500/month support, paid as a $2,500 deposit and $2,500 at handover.";
+  "Done-for-You AI agent setup from Pragvance: up to 5 Grok Bot agents as one department. $5,000 one-time setup plus $500/month support, paid as a $2,500 deposit and $2,500 at handover in week 4.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   robots: { index: true, follow: true },
-  alternates: { canonical: PATH },
+  alternates: { canonical: CANONICAL },
   openGraph: {
     title: `${TITLE} | Pragvance`,
     description: DESCRIPTION,
-    url: PATH,
+    url: CANONICAL,
     type: "website",
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
+    images: [{ url: OG_IMAGE, width: 1280, height: 548, alt: "Pragvance" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${TITLE} | Pragvance`,
     description: DESCRIPTION,
-    images: ["/logo-lockup.png"],
+    images: [OG_IMAGE],
   },
 };
 
-const depositBtn =
-  "inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-center text-sm font-semibold text-black transition hover:bg-[color:var(--gold-bright)] gold-glow sm:w-auto";
-const textLink =
-  "font-semibold text-[color:var(--electric-bright)] underline-offset-2 hover:underline";
+/** Same pill as the Gift page, with ink #08111d on gold #d0a256 (about 8.1:1). */
+const btnGold =
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-center text-sm font-semibold text-[#08111d] transition hover:bg-[color:var(--gold-bright)]";
+const btnGhost =
+  "inline-flex min-h-11 items-center justify-center rounded-full border border-[color:var(--line)] px-6 py-3 text-sm font-semibold text-[color:var(--text)] transition hover:bg-[color:var(--bg-panel)]";
+const kicker = "text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]";
+const heading = "mt-3 text-2xl font-semibold text-[color:var(--text)] md:text-4xl";
 
 const TOP_THREE = [
-  "Up to 5 Grok Bot agents, built as one department.",
-  "Connections to your tools, plus 3 to 5 scheduled routines.",
-  "An operating manual, two training sessions, handover, and a 30-day check-in.",
+  {
+    title: "One department",
+    body: "Up to 5 Grok Bot agents, built as one department.",
+  },
+  {
+    title: "Tools and routines",
+    body: "Connections to your tools, plus 3 to 5 scheduled routines.",
+  },
+  {
+    title: "Manual, training, and handover",
+    body: "An operating manual, two training sessions, handover, and a 30-day check-in.",
+  },
 ];
 
 const SETUP = [
@@ -80,7 +93,7 @@ const WEEKS = [
   { week: "Week 1", body: "Discovery, plan, and the $2,500 deposit." },
   { week: "Week 2", body: "Build." },
   { week: "Week 3", body: "Test on your real work and train." },
-  { week: "Week 4", body: "Handover, manual, the final $2,500, and support starts." },
+  { week: "Week 4", body: "Handover, manual, $2,500 at handover in week 4, and support starts." },
 ];
 
 const SUPPORT = [
@@ -88,7 +101,6 @@ const SUPPORT = [
   "Tuning as the business changes",
   "One change request a month",
   "A 30-minute check-in every month",
-  `Email support at ${SITE.email}`,
 ];
 
 const NOT_INCLUDED = [
@@ -137,7 +149,7 @@ function DepositButton({ className }: { className: string }) {
   );
 }
 
-function Answer({ text }: { text: string }) {
+function AnswerText({ text }: { text: string }) {
   const terms = "current site terms";
   const email = SITE.email;
   if (text.includes(terms)) {
@@ -145,7 +157,7 @@ function Answer({ text }: { text: string }) {
     return (
       <>
         {before}
-        <Link href="/terms" className={`${textLink} inline-flex min-h-11 items-center`}>
+        <Link href="/terms" className="text-[color:var(--electric-bright)] hover:underline">
           {terms}
         </Link>
         {after}
@@ -157,7 +169,7 @@ function Answer({ text }: { text: string }) {
     return (
       <>
         {before}
-        <a href={`mailto:${email}`} className={`${textLink} inline-flex min-h-11 items-center`}>
+        <a href={`mailto:${email}`} className="text-[color:var(--electric-bright)] hover:underline">
           {email}
         </a>
         {after}
@@ -167,6 +179,16 @@ function Answer({ text }: { text: string }) {
   return text;
 }
 
+function StepCard({ n, title, body }: { n: string; title: string; body: string }) {
+  return (
+    <article className="panel p-6">
+      <p className="text-2xl font-semibold text-[color:var(--gold)]">{n}</p>
+      <h3 className="mt-2 text-lg font-semibold text-[color:var(--text)]">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-[color:var(--text-muted)]">{body}</p>
+    </article>
+  );
+}
+
 export default function DoneForYouPage() {
   const service = {
     "@context": "https://schema.org",
@@ -174,12 +196,12 @@ export default function DoneForYouPage() {
     name: "Done-for-You Complete Setup",
     serviceType: "Done-for-You AI agent setup",
     description: DESCRIPTION,
-    url: `${SITE.url}${PATH}`,
+    url: CANONICAL,
     provider: {
       "@type": "Organization",
       name: SITE.name,
       legalName: SITE.legal,
-      url: SITE.url,
+      url: "https://www.pragvance.ai",
       email: SITE.email,
     },
     offers: [
@@ -188,7 +210,7 @@ export default function DoneForYouPage() {
         name: "Done-for-You one-time setup",
         price: "5000",
         priceCurrency: "USD",
-        url: `${SITE.url}${PATH}`,
+        url: CANONICAL,
         description:
           "$5,000 one-time setup, paid as a $2,500 non-refundable deposit in week 1 and $2,500 at handover in week 4.",
       },
@@ -197,14 +219,14 @@ export default function DoneForYouPage() {
         name: "Done-for-You monthly support",
         price: "500",
         priceCurrency: "USD",
-        url: `${SITE.url}${PATH}`,
+        url: CANONICAL,
         description:
           "$500 per month support after handover: monitoring and fixes, tuning as the business changes, one change request a month, a 30-minute monthly check-in, and email support.",
       },
     ],
   };
 
-  const faq = {
+  const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: FAQ.map((item) => ({
@@ -214,287 +236,248 @@ export default function DoneForYouPage() {
     })),
   };
 
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.pragvance.ai/" },
+      { "@type": "ListItem", position: 2, name: "Done-for-You Complete Setup", item: CANONICAL },
+    ],
+  };
+
   return (
     <>
-      <BreadcrumbJsonLd
-        items={[
-          { name: "Home", path: "/" },
-          { name: "Done-for-You Complete Setup", path: PATH },
-        ]}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
-      <article className="bg-[color:var(--bg-space)]">
-        <header className="section-pad mx-auto max-w-6xl py-14 md:py-20">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold)]">
-            Done-for-You Complete Setup
+      <section className="section-pad mx-auto max-w-6xl py-12 md:py-20">
+        <p className={kicker}>Done-for-You</p>
+        <h1 className="mt-3 max-w-3xl text-3xl font-semibold leading-tight text-[color:var(--text)] md:text-5xl">
+          We build your AI department. You run your business.
+        </h1>
+        <p className="mt-4 max-w-3xl text-[color:var(--text-muted)] md:text-lg">
+          About 30 days from an approved plan to handover. Pragvance sets up a Grok Bot department
+          for your business. The scope, handover, and support terms are agreed before work begins.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <DepositButton className={btnGold} />
+          <a href="#setup" className={btnGhost}>
+            See what&apos;s included
+          </a>
+        </div>
+        <p className="mt-4 max-w-xl text-sm text-[color:var(--text-muted)]">
+          {PRICING.doneForYou.setup} one-time setup plus {PRICING.doneForYou.support}/month support.
+          Paid as a $2,500 deposit in week 1 and $2,500 at handover in week 4.
+        </p>
+      </section>
+
+      <section id="included" className="section-pad mx-auto max-w-6xl scroll-mt-24 pb-16 md:pb-20">
+        <p className={kicker}>What you walk away with</p>
+        <h2 className={heading}>Up to 5 agents, tools, and a handover</h2>
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {TOP_THREE.map((item, index) => (
+            <StepCard key={item.title} n={String(index + 1)} title={item.title} body={item.body} />
+          ))}
+        </div>
+      </section>
+
+      <section id="setup" className="scroll-mt-24 border-y border-[color:var(--line)] bg-[color:var(--bg-space)]">
+        <div className="section-pad mx-auto max-w-6xl py-16 md:py-20">
+          <p className={kicker}>About 30 days</p>
+          <h2 className={heading}>The {PRICING.doneForYou.setup} setup</h2>
+          <p className="mt-4 max-w-3xl text-[color:var(--text-muted)]">
+            Nothing is built until you approve the written plan.
           </p>
-          <div className="mt-4 grid items-start gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.8fr)]">
-            <div>
-              <h1 className="max-w-3xl text-3xl font-semibold leading-tight text-[color:var(--text)] md:text-5xl">
-                We build your AI department. You run your business.
-              </h1>
-              <p className="mt-4 max-w-2xl text-[color:var(--text-muted)] md:text-lg">
-                About 30 days from an approved plan to handover. Pragvance sets up a Grok Bot
-                department for your business. The scope, handover, and support terms are agreed
-                before work begins.
-              </p>
-              <ol className="mt-8 space-y-3">
-                {TOP_THREE.map((item, index) => (
-                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-[color:var(--text)] md:text-base">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[color:var(--electric)] text-xs font-bold text-black">
-                      {index + 1}
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="panel gold-glow p-6 md:p-8">
-              <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="text-4xl font-bold text-[color:var(--gold)]">{PRICING.doneForYou.setup}</span>
-                <span className="text-sm text-[color:var(--text-muted)]">one-time setup</span>
-              </p>
-              <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="text-sm text-[color:var(--text-muted)]">plus</span>
-                <span className="text-2xl font-bold text-[color:var(--gold)]">{PRICING.doneForYou.support}</span>
-                <span className="text-sm text-[color:var(--text-muted)]">/month support</span>
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-[color:var(--text-muted)]">
-                Paid as a $2,500 deposit in week 1 and $2,500 at handover in week 4.
-              </p>
-              <div className="mt-6">
-                <DepositButton className={depositBtn} />
-              </div>
-            </div>
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {SETUP.map((item, index) => (
+              <StepCard key={item.title} n={String(index + 1)} title={item.title} body={item.body} />
+            ))}
           </div>
-        </header>
 
-        <section
-          id="setup"
-          aria-labelledby="setup-heading"
-          className="border-t border-[color:var(--line)]"
-        >
-          <div className="section-pad mx-auto max-w-6xl py-12 md:py-16">
-            <h2 id="setup-heading" className="text-2xl font-semibold text-[color:var(--gold-bright)] md:text-3xl">
-              The {PRICING.doneForYou.setup} setup
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[color:var(--text-muted)] md:text-base">
-              About 30 days. Nothing is built until you approve the written plan.
-            </p>
-            <ol className="mt-8 grid gap-3 sm:grid-cols-2">
-              {SETUP.map((item, index) => (
-                <li key={item.title} className="panel flex gap-3 p-4">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[color:var(--gold)] text-xs font-bold text-black">
-                    {index + 1}
+          <h3 className="mt-16 text-2xl font-semibold text-[color:var(--text)] md:text-3xl">Four weeks</h3>
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {WEEKS.map((step, index) => (
+              <StepCard key={step.week} n={String(index + 1)} title={step.week} body={step.body} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="support" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
+        <p className={kicker}>After handover</p>
+        <h2 className={heading}>
+          {PRICING.doneForYou.support}/month support, and what is not included
+        </h2>
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <article className="panel p-6">
+            <h3 className="text-xl font-semibold text-[color:var(--text)]">Support each month</h3>
+            <ul className="mb-6 mt-5 space-y-2 text-sm text-[color:var(--text)]">
+              {SUPPORT.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <span aria-hidden className="text-[#e8bd63]">
+                    ✓
                   </span>
-                  <p className="text-sm leading-relaxed text-[color:var(--text-muted)]">
-                    <span className="font-semibold text-[color:var(--text)]">{item.title}.</span> {item.body}
-                  </p>
+                  <span>{item}</span>
                 </li>
               ))}
-            </ol>
-
-            <h3 className="mt-10 text-lg font-semibold text-[color:var(--text)]">Four weeks</h3>
-            <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {WEEKS.map((step) => (
-                <li key={step.week} className="rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-void)] p-4">
-                  <p className="text-sm font-semibold text-[color:var(--electric-bright)]">{step.week}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-[color:var(--text-muted)]">{step.body}</p>
+              <li>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm text-[color:var(--electric-bright)] hover:underline"
+                >
+                  <span aria-hidden className="text-[#e8bd63]">
+                    ✓
+                  </span>
+                  <span>Email support at {SITE.email}</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+          <article className="panel p-6">
+            <h3 className="text-xl font-semibold text-[color:var(--text)]">Not included</h3>
+            <ul className="mb-6 mt-5 space-y-2 text-sm text-[color:var(--text)]">
+              {NOT_INCLUDED.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <span aria-hidden className="text-[color:var(--text-muted)]">
+                    –
+                  </span>
+                  <span>{item}</span>
                 </li>
               ))}
-            </ol>
-          </div>
-        </section>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-        <section
-          id="support"
-          aria-labelledby="support-heading"
-          className="border-t border-[color:var(--line)]"
-        >
-          <div className="section-pad mx-auto max-w-6xl py-12 md:py-16">
-            <h2 id="support-heading" className="text-2xl font-semibold text-[color:var(--gold-bright)] md:text-3xl">
-              {PRICING.doneForYou.support}/month support, and what is not included
-            </h2>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              <div className="panel p-5 md:p-6">
-                <h3 className="text-lg font-semibold text-[color:var(--text)]">Support each month</h3>
-                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[color:var(--text-muted)]">
-                  {SUPPORT.map((item) =>
-                    item === `Email support at ${SITE.email}` ? (
-                      <li key={item}>
-                        <a
-                          href={`mailto:${SITE.email}`}
-                          className={`${textLink} inline-flex min-h-11 items-center gap-2`}
-                        >
-                          <span aria-hidden className="text-[color:var(--gold)]">✓</span>
-                          <span>Email support at {SITE.email}</span>
-                        </a>
-                      </li>
-                    ) : (
-                      <li key={item} className="flex gap-2">
-                        <span aria-hidden className="text-[color:var(--gold)]">✓</span>
-                        <span>{item}</span>
-                      </li>
-                    ),
-                  )}
-                </ul>
-              </div>
-              <div className="panel p-5 md:p-6">
-                <h3 className="text-lg font-semibold text-[color:var(--text)]">Not included</h3>
-                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[color:var(--text-muted)]">
-                  {NOT_INCLUDED.map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <span aria-hidden className="text-[color:var(--electric)]">–</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="compare"
-          aria-labelledby="compare-heading"
-          className="border-t border-[color:var(--line)]"
-        >
-          <div className="section-pad mx-auto max-w-6xl py-12 md:py-16">
-            <h2 id="compare-heading" className="text-2xl font-semibold text-[color:var(--gold-bright)] md:text-3xl">
-              Compare the ways to work with us
-            </h2>
-            <div className="mt-6 overflow-x-auto rounded-2xl border border-[color:var(--line)]">
-              <table className="w-full border-collapse text-left">
-                <thead className="bg-[color:var(--bg-panel)] text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] max-md:hidden">
-                  <tr>
-                    <th scope="col" className="px-4 py-3">Offer</th>
-                    <th scope="col" className="px-4 py-3">Price</th>
-                    <th scope="col" className="px-4 py-3">How you work with us</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-t border-[color:var(--line)] max-md:block">
-                    <td className="px-4 py-4 align-top text-sm max-md:block">
-                      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
-                        Offer
-                      </span>
-                      <Link href="/aiworkforce" className={`${textLink} inline-flex min-h-11 items-center`}>
-                        AI Workforce
-                      </Link>
-                    </td>
-                    <td className="px-4 py-4 align-top text-sm text-[color:var(--text)] max-md:block">
-                      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
-                        Price
-                      </span>
-                      {PRICING.aiWorkforce.short}
-                    </td>
-                    <td className="px-4 py-4 align-top text-sm text-[color:var(--text-muted)] max-md:block">
-                      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
-                        How you work with us
-                      </span>
-                      You build
-                    </td>
-                  </tr>
-                  <tr className="border-t border-[color:var(--line)] max-md:block">
-                    <td className="px-4 py-4 align-top text-sm font-semibold text-[color:var(--text)] max-md:block">
-                      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
-                        Offer
-                      </span>
-                      Done-for-You
-                    </td>
-                    <td className="px-4 py-4 align-top text-sm text-[color:var(--text)] max-md:block">
-                      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
-                        Price
-                      </span>
-                      {PRICING.doneForYou.setup} + {PRICING.doneForYou.support}/month
-                    </td>
-                    <td className="px-4 py-4 align-top text-sm text-[color:var(--text-muted)] max-md:block">
-                      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
-                        How you work with us
-                      </span>
-                      We build
-                    </td>
-                  </tr>
-                  <tr className="border-t border-[color:var(--line)] max-md:block">
-                    <td className="px-4 py-4 align-top text-sm max-md:block">
-                      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
-                        Offer
-                      </span>
-                      <Link
-                        href="/contact?interest=custom#contact"
-                        className={`${textLink} inline-flex min-h-11 items-center`}
-                      >
-                        Custom App / Saas
-                      </Link>
-                    </td>
-                    <td className="px-4 py-4 align-top text-sm text-[color:var(--text)] max-md:block">
-                      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
-                        Price
-                      </span>
-                      {PRICING.custom.label}
-                    </td>
-                    <td className="px-4 py-4 align-top text-sm text-[color:var(--text-muted)] max-md:block">
-                      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
-                        How you work with us
-                      </span>
-                      Quoted
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" aria-labelledby="faq-heading" className="border-t border-[color:var(--line)]">
-          <div className="section-pad mx-auto max-w-6xl py-12 md:py-16">
-            <h2 id="faq-heading" className="text-2xl font-semibold text-[color:var(--gold-bright)] md:text-3xl">
-              FAQ
-            </h2>
-            <div className="mt-6 space-y-3">
-              {FAQ.map((item) => (
-                <details key={item.q} className="panel group px-5">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 font-medium text-[color:var(--text)] marker:content-none [&::-webkit-details-marker]:hidden">
-                    <span>{item.q}</span>
-                    <span aria-hidden className="text-[color:var(--electric-bright)] transition group-open:rotate-45">
-                      +
+      <section id="compare" className="scroll-mt-24 border-y border-[color:var(--line)] bg-[color:var(--bg-space)]">
+        <div className="section-pad mx-auto max-w-6xl py-16 md:py-20">
+          <p className={kicker}>Other ways to work with us</p>
+          <h2 className={heading}>Compare the ways to work with us</h2>
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-[color:var(--line)]">
+            <table className="w-full border-collapse text-left">
+              <thead className="bg-[color:var(--bg-panel)] text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] max-md:hidden">
+                <tr>
+                  <th scope="col" className="px-4 py-3">
+                    Offer
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Price
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    How you work with us
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-[color:var(--line)] max-md:block">
+                  <td className="px-4 py-4 align-top text-sm max-md:block">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
+                      Offer
                     </span>
-                  </summary>
-                  <p className="pb-4 text-sm leading-relaxed text-[color:var(--text-muted)]">
-                    <Answer text={item.a} />
-                  </p>
-                </details>
-              ))}
-            </div>
+                    <Link href="/aiworkforce" className="inline-flex min-h-11 items-center font-semibold text-[color:var(--electric-bright)] hover:underline">
+                      AI Workforce
+                    </Link>
+                  </td>
+                  <td className="px-4 py-4 align-top text-sm text-[color:var(--text)] max-md:block">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
+                      Price
+                    </span>
+                    {PRICING.aiWorkforce.short}
+                  </td>
+                  <td className="px-4 py-4 align-top text-sm text-[color:var(--text-muted)] max-md:block">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
+                      How you work with us
+                    </span>
+                    You build
+                  </td>
+                </tr>
+                <tr className="border-t border-[color:var(--line)] max-md:block">
+                  <td className="px-4 py-4 align-top text-sm font-semibold text-[color:var(--text)] max-md:block">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
+                      Offer
+                    </span>
+                    Done-for-You
+                  </td>
+                  <td className="px-4 py-4 align-top text-sm text-[color:var(--text)] max-md:block">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
+                      Price
+                    </span>
+                    {PRICING.doneForYou.setup} + {PRICING.doneForYou.support}/month
+                  </td>
+                  <td className="px-4 py-4 align-top text-sm text-[color:var(--text-muted)] max-md:block">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
+                      How you work with us
+                    </span>
+                    We build
+                  </td>
+                </tr>
+                <tr className="border-t border-[color:var(--line)] max-md:block">
+                  <td className="px-4 py-4 align-top text-sm max-md:block">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
+                      Offer
+                    </span>
+                    <Link
+                      href="/contact?interest=custom#contact"
+                      className="inline-flex min-h-11 items-center font-semibold text-[color:var(--electric-bright)] hover:underline"
+                    >
+                      Custom App / Saas
+                    </Link>
+                  </td>
+                  <td className="px-4 py-4 align-top text-sm text-[color:var(--text)] max-md:block">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
+                      Price
+                    </span>
+                    {PRICING.custom.label}
+                  </td>
+                  <td className="px-4 py-4 align-top text-sm text-[color:var(--text-muted)] max-md:block">
+                    <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)] md:hidden">
+                      How you work with us
+                    </span>
+                    Quoted
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </section>
-      </article>
+        </div>
+      </section>
 
-      <section
-        id="deposit"
-        aria-labelledby="deposit-heading"
-        className="border-t border-[color:var(--gold)] bg-[color:var(--bg-void)]"
-      >
-        <div className="section-pad mx-auto max-w-6xl py-14 md:py-16">
-          <div className="panel gold-glow mx-auto max-w-2xl px-6 py-8 text-center md:px-10">
-            <h2 id="deposit-heading" className="text-2xl font-semibold text-[color:var(--text)] md:text-3xl">
-              Start with a $2,500 deposit
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[color:var(--text-muted)] md:text-base">
-              The balance of $2,500 is due at handover in week 4. The $2,500 deposit is non-refundable
-              under the{" "}
-              <Link href="/terms" className={`${textLink} inline-flex min-h-11 items-center`}>
-                current site terms
-              </Link>
-              .
-            </p>
-            <div className="mt-6 flex justify-center">
-              <DepositButton className={depositBtn} />
-            </div>
-          </div>
+      <section id="faq" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
+        <p className={kicker}>Questions</p>
+        <h2 className={heading}>FAQ</h2>
+        <div className="mt-8 max-w-3xl space-y-3">
+          {FAQ.map((item, index) => (
+            <details key={item.q} className="panel group px-5 py-2" open={index === 0}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center py-3 font-medium text-[color:var(--text)] marker:content-none [&::-webkit-details-marker]:hidden">
+                <span className="flex w-full items-start justify-between gap-4">
+                  <span>{item.q}</span>
+                  <span aria-hidden className="text-[color:var(--gold-bright)] transition group-open:rotate-45">
+                    +
+                  </span>
+                </span>
+              </summary>
+              <p className="mb-4 text-sm leading-relaxed text-[color:var(--text-muted)]">
+                <AnswerText text={item.a} />
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section id="deposit" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 text-center md:py-20">
+        <p className={kicker}>Next step</p>
+        <h2 className={heading}>Start with a $2,500 deposit</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-[color:var(--text-muted)]">
+          The balance of $2,500 is due at handover in week 4. The $2,500 deposit is non-refundable
+          under the{" "}
+          <Link href="/terms" className="text-[color:var(--electric-bright)] hover:underline">
+            current site terms
+          </Link>
+          .
+        </p>
+        <div className="mt-8 flex justify-center">
+          <DepositButton className={btnGold} />
         </div>
       </section>
     </>
