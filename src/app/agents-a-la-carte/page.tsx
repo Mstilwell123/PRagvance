@@ -9,6 +9,7 @@ import {
   ALACARTE_INDEXABLE,
   ALACARTE_NAV_LABEL,
   ALACARTE_OG_IMAGE,
+  DRAFT_APPROVAL_LABEL,
   KIT_PRICE,
   agentCanonical,
 } from "@/lib/agents-a-la-carte";
@@ -16,7 +17,7 @@ import { SITE } from "@/lib/site";
 
 const TITLE = ALACARTE_NAV_LABEL;
 const DESCRIPTION =
-  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce on Skool or toward Done-for-You. Draft preview — kit checkout is not open.";
+  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce on Skool or toward Done-for-You. Draft preview, pending Mark's approval — kit checkout is not open.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -52,7 +53,7 @@ export default function AgentsALaCartePage() {
       position: index + 1,
       name: agent.title,
       description:
-        agent.status === "verified" ? agent.summary : `Draft copy. ${agent.summary}`,
+        `${DRAFT_APPROVAL_LABEL}. ${agent.summary}`,
       url: agentCanonical(agent.slug),
     })),
   };
@@ -94,8 +95,10 @@ export default function AgentsALaCartePage() {
       <div className="border-b border-[color:var(--line)] bg-[color:var(--bg-space)]">
         <p className="section-pad mx-auto max-w-6xl py-3 text-sm text-[color:var(--text)]">
           <span className="font-semibold text-[color:var(--gold-bright)]">Draft preview.</span> This
-          page is not published. Kit checkout is not open. Nineteen of the twenty descriptions are still placeholders, marked Draft copy or
-          Role to be decided.
+          page is not published. Kit checkout is not open. All agent copy is Draft copy, pending
+          Mark&apos;s approval. Eighteen kits have public summaries. App Builder still uses its
+          earlier verified blurb, because it has no public summary in this set. News Curator remains
+          a role to be decided.
         </p>
       </div>
 

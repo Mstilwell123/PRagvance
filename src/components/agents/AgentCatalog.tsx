@@ -1,18 +1,24 @@
 import Link from "next/link";
 import AgentPortrait from "@/components/agents/AgentPortrait";
-import { AGENTS, agentPath, statusLabel, type Agent } from "@/lib/agents-a-la-carte";
+import {
+  AGENTS,
+  DRAFT_APPROVAL_LABEL,
+  agentPath,
+  statusLabel,
+  type Agent,
+} from "@/lib/agents-a-la-carte";
 
-function Badge({ agent }: { agent: Agent }) {
-  const draft = agent.status !== "verified";
+function Badges({ agent }: { agent: Agent }) {
   return (
-    <span
-      className={
-        draft
-          ? "shrink-0 rounded-full border border-[color:var(--line)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[color:var(--gold-bright)]"
-          : "shrink-0 rounded-full bg-[color:var(--gold)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#08111d]"
-      }
-    >
-      {statusLabel(agent.status)}
+    <span className="flex shrink-0 flex-col items-end gap-1">
+      <span className="max-w-[11rem] rounded-full border border-[color:var(--line)] px-2.5 py-1 text-center text-[11px] font-semibold leading-tight text-[color:var(--gold-bright)]">
+        {DRAFT_APPROVAL_LABEL}
+      </span>
+      {agent.status === "role-pending" ? (
+        <span className="rounded-full border border-[color:var(--line)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--gold-bright)]">
+          {statusLabel("role-pending")}
+        </span>
+      ) : null}
     </span>
   );
 }
@@ -25,10 +31,10 @@ export default function AgentCatalog() {
         <p className="text-sm text-[color:var(--text-muted)]">{AGENTS.length} agents, shown as one set</p>
       </div>
       <p className="mt-4 max-w-3xl text-[color:var(--text-muted)]">
-        Every kit will be a $99 one-time install on your own account. Checkout is not open. Public
-        summaries are Draft placeholders until a scrubbed outcomes-and-capabilities description is
-        provided. Social Bot, Content Marketer, Subscript, and TikTokBot are in that same rewrite
-        batch, shown the same way as the other draft cards.
+        Every kit will be a $99 one-time install on your own account. Checkout is not open. Card copy
+        is Draft copy, pending Mark&apos;s approval. Public summaries lead with the result the buyer
+        gets. Social Bot, Content Marketer, Subscript, and TikTokBot are shown the same way as the
+        other draft cards.
       </p>
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {AGENTS.map((agent) => (
@@ -39,16 +45,10 @@ export default function AgentCatalog() {
             >
               <div className="flex items-start justify-between gap-3">
                 <AgentPortrait slug={agent.slug} title={agent.title} />
-                <Badge agent={agent} />
+                <Badges agent={agent} />
               </div>
               <h3 className="mt-4 text-lg font-semibold text-[color:var(--text)]">{agent.title}</h3>
-              {/* Draft copy: do not treat as approved public product text, except the App Builder status line. */}
-              <p className="mt-3 text-sm leading-relaxed text-[color:var(--text-muted)]">
-                {agent.status !== "verified" ? (
-                  <span className="font-semibold text-[color:var(--text)]">Draft copy. </span>
-                ) : null}
-                {agent.summary}
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--text-muted)]">{agent.summary}</p>
               <span className="mt-4 inline-flex text-sm font-semibold text-[color:var(--electric-bright)]">
                 View this agent
               </span>

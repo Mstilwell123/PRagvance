@@ -4,6 +4,7 @@ import KitCtaPlaceholder from "@/components/agents/KitCtaPlaceholder";
 import OfferLadder from "@/components/agents/OfferLadder";
 import {
   ALACARTE_NAV_LABEL,
+  DRAFT_APPROVAL_LABEL,
   agentCanonical,
   statusLabel,
   type Agent,
@@ -48,15 +49,16 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
             <h1 className="mt-2 text-3xl font-semibold text-[color:var(--text)] md:text-5xl">
               {agent.title}
             </h1>
-            <p
-              className={
-                agent.status === "verified"
-                  ? "mt-4 inline-flex rounded-full bg-[color:var(--gold)] px-3 py-1 text-sm font-semibold text-[#08111d]"
-                  : "mt-4 inline-flex rounded-full border border-[color:var(--line)] px-3 py-1 text-sm font-semibold text-[color:var(--gold-bright)]"
-              }
-            >
-              {statusLabel(agent.status)}
-            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <p className="inline-flex rounded-full border border-[color:var(--line)] px-3 py-1 text-sm font-semibold text-[color:var(--gold-bright)]">
+                {DRAFT_APPROVAL_LABEL}
+              </p>
+              {agent.status === "role-pending" ? (
+                <p className="inline-flex rounded-full border border-[color:var(--line)] px-3 py-1 text-sm font-semibold text-[color:var(--gold-bright)]">
+                  {statusLabel("role-pending")}
+                </p>
+              ) : null}
+            </div>
           </div>
         </div>
 
@@ -64,13 +66,23 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
           <h2 id="about-heading" className="text-2xl font-semibold text-[color:var(--text)]">
             About this kit
           </h2>
-          {/* Neutral Draft placeholder, or the VidBot / News Curator special lines. */}
-          <p className="mt-4 leading-relaxed text-[color:var(--text-muted)]">
-            {agent.status !== "verified" ? (
-              <span className="font-semibold text-[color:var(--text)]">Draft copy. </span>
-            ) : null}
-            {agent.summary}
-          </p>
+          <p className="mt-4 text-sm font-semibold text-[color:var(--gold-bright)]">{DRAFT_APPROVAL_LABEL}</p>
+          <p className="mt-4 text-lg leading-relaxed text-[color:var(--text)]">{agent.summary}</p>
+          {agent.outcomes && agent.outcomes.length > 0 ? (
+            <ul className="mt-6 list-disc space-y-2 pl-5 text-[color:var(--text-muted)]">
+              {agent.outcomes.map((item) => (
+                <li key={item} className="leading-relaxed">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {agent.audience ? (
+            <p className="mt-6 leading-relaxed text-[color:var(--text-muted)]">
+              <span className="font-semibold text-[color:var(--text)]">Who it&apos;s for. </span>
+              {agent.audience}
+            </p>
+          ) : null}
         </section>
 
         <div className="mt-10 flex flex-col gap-4">
