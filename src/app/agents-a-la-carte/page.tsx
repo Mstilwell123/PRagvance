@@ -17,7 +17,7 @@ import { SITE } from "@/lib/site";
 
 const TITLE = ALACARTE_NAV_LABEL;
 const DESCRIPTION =
-  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce on Skool or toward Done-for-You. Draft preview, pending Mark's approval — kit checkout is not open.";
+  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You. Draft preview, pending Mark's approval — kit checkout is not open.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -52,8 +52,7 @@ export default function AgentsALaCartePage() {
       "@type": "ListItem",
       position: index + 1,
       name: agent.title,
-      description:
-        `${DRAFT_APPROVAL_LABEL}. ${agent.summary}`,
+      description: agent.summary,
       url: agentCanonical(agent.slug),
     })),
   };
@@ -73,7 +72,7 @@ export default function AgentsALaCartePage() {
       availability: "https://schema.org/PreOrder",
       url: ALACARTE_CANONICAL,
       description:
-        "$99 one-time kit. The $99 becomes a 30-day credit toward AI Workforce on Skool or toward Done-for-You. Checkout is not open.",
+        "$99 one-time kit. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You. Checkout is not open.",
     },
   };
 
@@ -95,10 +94,9 @@ export default function AgentsALaCartePage() {
       <div className="border-b border-[color:var(--line)] bg-[color:var(--bg-space)]">
         <p className="section-pad mx-auto max-w-6xl py-3 text-sm text-[color:var(--text)]">
           <span className="font-semibold text-[color:var(--gold-bright)]">Draft preview.</span> This
-          page is not published. Kit checkout is not open. All agent copy is Draft copy, pending
-          Mark&apos;s approval. Eighteen kits have public summaries. App Builder still uses its
-          earlier verified blurb, because it has no public summary in this set. News Curator remains
-          a role to be decided.
+          page is not published. Kit checkout is not open. All agent copy is {DRAFT_APPROVAL_LABEL}.
+          Eighteen kits use public summaries. App Builder keeps its earlier one-line blurb. News
+          Curator remains a role to be decided.
         </p>
       </div>
 

@@ -21,6 +21,7 @@ import {
   ALACARTE_NAV_LABEL,
   DRAFT_APPROVAL_LABEL,
   RETIRED_SLUG_REDIRECTS,
+  TIERS,
   statusLabel,
 } from "../src/lib/agents-a-la-carte.ts";
 
@@ -104,7 +105,8 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.match(html, /Practical AI\. Built to advance your business\./);
   assert.match(html, /Draft preview/);
   assert.match(html, /\$99 one-time kit/);
-  assert.match(html, /AI Workforce on Skool/);
+  assert.match(html, /AI Workforce by Pragvance on Skool/);
+  assert.match(html, /Done-for-You Complete Setup/);
   assert.match(html, /https:\/\/www\.skool.com\/aiworkforce/);
   assert.match(html, /href="\/done-for-you"/);
   assert.match(html, /\$5,000/);
@@ -122,7 +124,11 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.match(html, /Role to be decided/);
   assert.equal(html.includes("Monday brief"), false);
   assert.equal(html.includes("Coming Soon"), false);
-  assert.equal(draftLabelCount(html) >= 20, true);
+  // Label shows once per page (no per-card repeats).
+  assert.equal(draftLabelCount(html), 1);
+  for (const label of ["Single-task specialists", "Sales and marketing specialists", "Coordination agents", "Builders"]) {
+    assert.ok(html.includes(label), label);
+  }
   assert.match(html, /"@type":"ItemList"/);
   assert.match(html, /"numberOfItems":20/);
   assert.match(html, /"@type":"Product"/);
@@ -147,7 +153,14 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   );
   assert.equal(AGENTS[13].slug, "vidbot");
   assert.match(AGENTS[13].summary, /OBS Studio/);
-  assert.match(AGENTS[13].summary, /minutes, not hours/);
+  assert.equal(AGENTS[13].summary.includes("minutes, not hours"), false);
+  assert.equal(AGENTS.every((agent) => Boolean(TIERS[agent.tier])), true);
+  const tierOf = (slug: string) => AGENTS.find((agent) => agent.slug === slug)?.tier;
+  for (const slug of ["chief-of-staff", "coo", "board-admin", "work-tracker"]) assert.equal(tierOf(slug), "coordination", slug);
+  for (const slug of ["app-builder", "website-builder", "bot-builder"]) assert.equal(tierOf(slug), "builder", slug);
+  for (const slug of ["sales-manager", "chief-revenue-officer", "social-bot", "content-marketer", "tiktokbot"]) assert.equal(tierOf(slug), "growth", slug);
+  for (const slug of ["research-desk", "opportunity-analyst", "product-judge", "taskmaster", "filing-clerk", "subscript", "vidbot"]) assert.equal(tierOf(slug), "specialist", slug);
+  assert.equal(tierOf("news-curator"), "pending");
   assert.equal(AGENTS[0].summary.includes("first-slice brief"), true);
   assert.equal(Boolean(AGENTS[0].outcomes), false);
   assert.equal(Boolean(AGENTS[19].outcomes), false);
@@ -176,10 +189,16 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
     await AgentPage({ params: Promise.resolve({ slug: "vidbot" }) }),
   );
   assert.match(vidbot, /<h1\b[^>]*>\s*VidBot\s*<\/h1>/);
-  assert.equal(draftLabelCount(vidbot) > 0, true);
-  assert.match(vidbot, /minutes, not hours/);
-  assert.match(vidbot, /the fix gets made for you/);
-  assert.match(vidbot, /Who it(?:'|&#x27;|&apos;)s for/);
+  assert.equal(draftLabelCount(vidbot), 1);
+  assert.equal(vidbot.includes("minutes, not hours"), false);
+  assert.equal(vidbot.includes("the fix gets made for you"), false);
+  assert.match(vidbot, /Who it(?:'|&#x27;|&apos;)s for:/);
+  assert.match(vidbot, /Start with the VidBot kit/);
+  assert.match(vidbot, /Hand VidBot one job/);
+  assert.match(vidbot, /AI Workforce by Pragvance on Skool/);
+  assert.match(vidbot, /\$5,000/);
+  assert.match(vidbot, /\$199–\$249/);
+  assert.equal(vidbot.includes("stripe.com"), false);
   assert.equal(vidbot.includes("Week-1"), false);
   assert.equal(vidbot.includes("An OBS Studio how-to helper."), false);
   assert.match(vidbot, /Get the \$99 kit — checkout not open/);
@@ -189,7 +208,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   );
   assert.match(news, /News Curator/);
   assert.match(news, /Role to be decided/);
-  assert.equal(draftLabelCount(news) > 0, true);
+  assert.equal(draftLabelCount(news), 1);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);
   assert.equal(news.includes("Week-1"), false);
@@ -198,7 +217,8 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
     await AgentPage({ params: Promise.resolve({ slug: "app-builder" }) }),
   );
   assert.match(app, /App Builder/);
-  assert.equal(draftLabelCount(app) > 0, true);
+  assert.equal(draftLabelCount(app), 1);
+  assert.match(app, /Start building with App Builder/);
   assert.match(app, /first-slice brief/);
   assert.equal(app.includes("Week-1"), false);
   assert.equal(app.includes("click path"), false);
@@ -208,10 +228,13 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   const staff = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "chief-of-staff" }) }),
   );
-  assert.equal(draftLabelCount(staff) > 0, true);
+  assert.equal(draftLabelCount(staff), 1);
   assert.match(staff, /Get your time back from managing your AI team/);
-  assert.match(staff, /You stop chasing agents/);
-  assert.match(staff, /Who it(?:'|&#x27;|&apos;)s for/);
+  assert.match(staff, /You chase agents less/);
+  assert.equal(staff.includes("no work done twice"), false);
+  assert.match(staff, /Who it(?:'|&#x27;|&apos;)s for:/);
+  assert.match(staff, /depends on the agents and tools you already run/);
+  assert.match(staff, /Add Chief of Staff to the agents you already run/);
   assert.match(staff, /three or more AI agents/);
   assert.equal(staff.includes("Monday brief"), false);
   assert.equal(staff.includes("CSV"), false);
@@ -219,7 +242,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   const social = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "social-bot" }) }),
   );
-  assert.equal(draftLabelCount(social) > 0, true);
+  assert.equal(draftLabelCount(social), 1);
   assert.match(social, /Your finished content shows up on LinkedIn/);
   assert.equal(social.includes("Coming Soon"), false);
   assert.equal(social.includes("Join the waitlist"), false);
@@ -234,6 +257,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(sub, /<h1\b[^>]*>\s*Subscript\s*<\/h1>/);
   assert.match(sub, /Know every subscription you pay for/);
   assert.equal(sub.includes("Subscription & Bill Auditor"), false);
+  assert.match(sub, /connect the email inbox where your receipts and renewal notices arrive/);
 
   const tiktok = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "tiktokbot" }) }),
@@ -246,7 +270,14 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
     await AgentPage({ params: Promise.resolve({ slug: "coo" }) }),
   );
   assert.match(coo, /<h1\b[^>]*>\s*COO\s*<\/h1>/);
-  assert.match(coo, /What you ask for actually gets finished/);
+  assert.match(coo, /Know whether what you ask for gets finished/);
+  assert.equal(coo.includes("actually gets finished"), false);
+
+  const cro = renderToStaticMarkup(
+    await AgentPage({ params: Promise.resolve({ slug: "chief-revenue-officer" }) }),
+  );
+  assert.match(cro, /if you use a booking tool/);
+  assert.match(cro, /Put Chief Revenue Officer to work on your marketing and sales/);
 
   const meta = await generateMetadata({ params: Promise.resolve({ slug: "vidbot" }) });
   assert.equal(

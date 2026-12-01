@@ -20,6 +20,13 @@
  * Removed (do not include): Hack Bot, AI Video Producer, Business Skills,
  * AppNanny. Old slugs redirect; see RETIRED_SLUG_REDIRECTS.
  *
+ * Dec 1, 2026 sales-page pass (Mark, call relay): each page sells the
+ * outcome and who it is for, shows the draft label once, and ends with the
+ * three-rung ladder worded per tier (see TIERS). Softened per the Nov 30
+ * review: cross-agent promises for Chief of Staff, COO, Board Admin and Work
+ * Tracker; VidBot's "fix gets made for you" and "minutes, not hours"; CRO's
+ * booking-tool assumption. Subscript carries an inbox-connect note.
+ *
  * Do not invent features, prices, metrics, testimonials, or numbers.
  */
 
@@ -39,7 +46,7 @@ export const KIT_PRICE = {
   amount: "$99",
   basis: "one-time",
   credit:
-    "The $99 is a one-time kit price. It also becomes a 30-day credit you can apply once, toward AI Workforce on Skool or toward Done-for-You.",
+    "The $99 is a one-time kit price. It also becomes a 30-day credit you can apply once, toward AI Workforce by Pragvance on Skool or toward Done-for-You.",
 } as const;
 
 export const SKOOL_PRICE = {
@@ -49,10 +56,81 @@ export const SKOOL_PRICE = {
 
 export const SETUP_CALL_PRICE = {
   range: "$199–$249",
-  note: "Optional live setup call. A single price has not been set yet. Checkout for this call is not open on this page.",
+  note: "A single price has not been set yet. Checkout for this call is not open on this page.",
 } as const;
 
 export type AgentStatus = "verified" | "draft" | "role-pending";
+
+/**
+ * Sales-page pattern (Mark, Dec 1, 2026 call relay): every agent page sells
+ * the outcome and who it is for, then shows the same three-rung offer ladder
+ * with wording fitted to the agent's tier. No prompts, skill names, internal
+ * tooling, connector lists or step-by-step recipes on any public page.
+ */
+export type AgentTier = "specialist" | "growth" | "coordination" | "builder" | "pending";
+
+export const SKOOL_NAME = "AI Workforce by Pragvance";
+export const DFY_NAME = "Done-for-You Complete Setup";
+
+export type TierCopy = {
+  label: string;
+  /** One line under the tier heading on the hub. */
+  blurb: string;
+  /** Per-rung lead-in. "{title}" is replaced with the agent name. */
+  kit: string;
+  skool: string;
+  dfy: string;
+};
+
+export const TIER_ORDER: readonly AgentTier[] = [
+  "specialist",
+  "growth",
+  "coordination",
+  "builder",
+  "pending",
+];
+
+export const TIERS: Record<AgentTier, TierCopy> = {
+  specialist: {
+    label: "Single-task specialists",
+    blurb: "Each one takes one job off your plate.",
+    kit: "Hand {title} one job and get it off your plate.",
+    skool: "Get more out of {title}, and see what to add next, with other owners in the classroom and community.",
+    dfy: "Rather not set it up yourself? We build your AI department for you.",
+  },
+  growth: {
+    label: "Sales and marketing specialists",
+    blurb: "Each one works one part of winning buyers: content, posting, sales focus or revenue.",
+    kit: "Put {title} to work on your marketing and sales.",
+    skool: "Sharpen how you sell with AI alongside other owners in the classroom and community.",
+    dfy: "Want your marketing and sales agents set up together? We build your AI department for you.",
+  },
+  coordination: {
+    label: "Coordination agents",
+    blurb: "For owners already running several AI agents: keep the team organized and your decisions in one place.",
+    kit: "Add {title} to the agents you already run.",
+    skool: "Learn to run an AI team with other owners in the classroom and community.",
+    dfy: "Prefer the whole team built around it? We build your AI department for you.",
+  },
+  builder: {
+    label: "Builders",
+    blurb: "For owners who want something made: a product brief, a website or a new Grok Bot helper.",
+    kit: "Start building with {title}.",
+    skool: "Build alongside other owners in the classroom and community.",
+    dfy: "Rather have it built for you? We build your AI department for you.",
+  },
+  pending: {
+    label: "Role to be decided",
+    blurb: "This kit's job has not been chosen yet.",
+    kit: "The {title} role is still being decided. When it is, the same $99 kit terms apply.",
+    skool: "The membership is open now, whatever kit you start with.",
+    dfy: "Done-for-You is open now, whatever kit you start with.",
+  },
+};
+
+export function tierLine(template: string, title: string): string {
+  return template.split("{title}").join(title);
+}
 
 export type Agent = {
   slug: string;
@@ -64,6 +142,10 @@ export type Agent = {
   outcomes?: readonly string[];
   /** "Who it's for" line for the detail page. */
   audience?: string;
+  /** Ladder and hub grouping. */
+  tier: AgentTier;
+  /** Short buyer note (a softening caveat or a setup requirement). */
+  note?: string;
 };
 
 export const AGENTS: readonly Agent[] = [
@@ -72,25 +154,29 @@ export const AGENTS: readonly Agent[] = [
     slug: "app-builder",
     title: "App Builder",
     status: "draft",
+    tier: "builder",
     summary: "Turns a product idea into a first-slice brief: screens, the path a user takes, and what the app must remember.",
   },
   {
     slug: "chief-of-staff",
     title: "Chief of Staff",
     status: "draft",
-    summary: "Get your time back from managing your AI team. You make the decisions; the work gets done.",
+    tier: "coordination",
+    summary: "Get your time back from managing your AI team. You make the decisions; it keeps the work moving.",
     outcomes: [
-      "You stop chasing agents: every request is owned and finished, with no work done twice.",
+      "You chase agents less: each request gets an owner, and duplicate work is easier to spot.",
       "You know in one read what needs your yes, what's stuck and what moved.",
-      "You start and end each day knowing exactly where things stand and what matters tomorrow.",
+      "You start and end each day knowing where things stand and what matters tomorrow.",
       "You stay in control: nothing goes out, gets paid or goes live without your say-so.",
     ],
     audience: "Founders and operators running three or more AI agents who spend too much time managing them.",
+    note: "How much it can see depends on the agents and tools you already run.",
   },
   {
     slug: "website-builder",
     title: "Website Builder",
     status: "draft",
+    tier: "builder",
     summary: "A website that looks premium and gets your business found and recommended by search engines and AI assistants.",
     outcomes: [
       "Visitors understand what you offer in seconds, on any phone or screen.",
@@ -104,6 +190,7 @@ export const AGENTS: readonly Agent[] = [
     slug: "research-desk",
     title: "Research Desk",
     status: "draft",
+    tier: "specialist",
     summary: "Make pricing, vendor and strategy calls with confidence, backed by facts you can check.",
     outcomes: [
       "You get the answer first, so decisions take minutes instead of days.",
@@ -117,6 +204,7 @@ export const AGENTS: readonly Agent[] = [
     slug: "sales-manager",
     title: "Sales Manager",
     status: "draft",
+    tier: "growth",
     summary: "Every piece of your marketing working toward one sales goal, so effort turns into sales.",
     outcomes: [
       "Your content team knows each week what to say, which offer to push and where.",
@@ -131,10 +219,11 @@ export const AGENTS: readonly Agent[] = [
     slug: "chief-revenue-officer",
     title: "Chief Revenue Officer",
     status: "draft",
+    tier: "growth",
     summary: "A clear path to your monthly revenue target, with fewer buyers lost between first contact and payment.",
     outcomes: [
       "You know exactly how many sales of each offer it takes to hit your number.",
-      "Leads get a fast reply and an easy way to book, so fewer go cold.",
+      "Leads get a fast reply and a clear next step, such as booking a call if you use a booking tool, so fewer go cold.",
       "Buyers who almost paid get a follow-up you approve, so less revenue slips away.",
       "You see the gap to your target, and the one fix that closes it fastest, whenever you ask.",
     ],
@@ -145,19 +234,22 @@ export const AGENTS: readonly Agent[] = [
     slug: "coo",
     title: "COO",
     status: "draft",
-    summary: "What you ask for actually gets finished, and you hear about it when it's done.",
+    tier: "coordination",
+    summary: "Know whether what you ask for gets finished, and hear about it when it's done.",
     outcomes: [
-      "Your direction turns into finished work, not forgotten instructions.",
-      "You get results checked against what you asked for, not just a \"done\".",
-      "You hear early when work stalls, before a deadline slips.",
-      "When your team disagrees, you get one clear recommendation and know what's verified.",
+      "Your direction is tracked as work, so instructions are less likely to get lost.",
+      "You see results compared with what you asked for, not just a \"done\".",
+      "You hear when work stalls, so you can act before a deadline slips.",
+      "When your team disagrees, you get one recommendation and can see what has and hasn't been verified.",
     ],
     audience: "Owners whose AI team is busy but who can't tell what's actually getting finished.",
+    note: "How much it can see depends on the agents and tools you already run.",
   },
   {
     slug: "opportunity-analyst",
     title: "Opportunity Analyst",
     status: "draft",
+    tier: "specialist",
     summary: "Turn the reports, ideas and market noise you collect into your best next ways to make money.",
     outcomes: [
       "You know which opportunities are worth chasing first, and why.",
@@ -171,6 +263,7 @@ export const AGENTS: readonly Agent[] = [
     slug: "product-judge",
     title: "Product Judge",
     status: "draft",
+    tier: "specialist",
     summary: "Stop sinking time into the wrong ideas. Know what to build, and what to drop, with clear reasons.",
     outcomes: [
       "Each rough idea becomes a sharp concept: the problem, the buyer, the smallest version worth building and what to charge.",
@@ -184,19 +277,22 @@ export const AGENTS: readonly Agent[] = [
     slug: "board-admin",
     title: "Board Admin",
     status: "draft",
-    summary: "Start every morning with a board-level view of your whole operation, and decide in minutes.",
+    tier: "coordination",
+    summary: "Start every morning with a board-level view of your operation, and decide faster.",
     outcomes: [
-      "You know what shipped, what's stuck and what needs you in one read.",
-      "Decisions take seconds: each one comes with a recommended answer and a link to act.",
-      "Duplicated effort and anything done without your OK are caught early.",
+      "You see what shipped, what's stuck and what needs you in one read.",
+      "Decisions go faster: each one comes with a recommended answer and a link to act.",
+      "Duplicated effort and anything done without your OK are flagged so you can step in.",
       "You catch up on every missed decision at once, whenever you want.",
     ],
     audience: "Owners running several agents who want a board-style view each morning.",
+    note: "How much it can see depends on the agents and tools you already run.",
   },
   {
     slug: "taskmaster",
     title: "TaskMaster",
     status: "draft",
+    tier: "specialist",
     summary: "Nothing you need to get done slips through the cracks, and you know it's finished when it's finished.",
     outcomes: [
       "Anything you mention, typed or spoken, is tracked with its priority and date.",
@@ -210,6 +306,7 @@ export const AGENTS: readonly Agent[] = [
     slug: "filing-clerk",
     title: "Filing Clerk",
     status: "draft",
+    tier: "specialist",
     summary: "Find any finished piece of work in seconds, filed by project in your Google Drive.",
     outcomes: [
       "Every project is organized the same way, so you always know where to look.",
@@ -223,25 +320,28 @@ export const AGENTS: readonly Agent[] = [
     slug: "work-tracker",
     title: "Work Tracker",
     status: "draft",
-    summary: "See all your work in progress, who owns it and what's stuck, from your phone.",
+    tier: "coordination",
+    summary: "See your work in progress, who owns it and what's stuck, from your phone.",
     outcomes: [
-      "You know the status and owner of every project without asking around.",
+      "You see the status and owner of each tracked project, with less asking around.",
       "You get from any item back to where the work began in one tap.",
-      "You see exactly what moved and what's stuck since you last checked.",
-      "Silent projects stand out, so nothing stalls unnoticed.",
+      "You see what moved and what's stuck since you last checked.",
+      "Projects that go quiet stand out, so stalls are easier to catch.",
     ],
     audience: "Owners running several projects or agents at once.",
+    note: "How much it can see depends on the agents and tools you already run.",
   },
   {
     slug: "vidbot",
     title: "VidBot",
     status: "draft",
-    summary: "Look and sound professional on every OBS Studio recording, call and stream, and fix problems in minutes, not hours.",
+    tier: "specialist",
+    summary: "Look and sound professional on every OBS Studio recording, call and stream, and sort out problems faster.",
     outcomes: [
       "You get past setup, recording and streaming headaches one clear step at a time.",
       "You go on camera knowing your picture and sound are right, every time.",
       "Your recordings are safe if something crashes, and easy to find later.",
-      "With your OK, the fix gets made for you and you see that it worked.",
+      "When something breaks, you get a clear fix to try and a way to confirm it worked.",
     ],
     audience: "Creators, coaches and teams who record or stream with OBS Studio and want it to just work.",
   },
@@ -250,6 +350,7 @@ export const AGENTS: readonly Agent[] = [
     slug: "social-bot",
     title: "Social Bot",
     status: "draft",
+    tier: "growth",
     summary: "Your finished content shows up on LinkedIn, YouTube and TikTok on time, every time, without you posting it.",
     outcomes: [
       "Every post looks native on each platform and goes out at the right time.",
@@ -263,6 +364,7 @@ export const AGENTS: readonly Agent[] = [
     slug: "content-marketer",
     title: "Content Marketer",
     status: "draft",
+    tier: "growth",
     summary: "Win buyers on Instagram, TikTok, Facebook and YouTube, right in the feed, without relying on clicks.",
     outcomes: [
       "Your audience gets real value in every post, and that builds trust before you ask for the sale.",
@@ -277,6 +379,7 @@ export const AGENTS: readonly Agent[] = [
     slug: "subscript",
     title: "Subscript",
     status: "draft",
+    tier: "specialist",
     summary: "Know every subscription you pay for, cut the waste, and never get surprised by a renewal again.",
     outcomes: [
       "You see every recurring charge in one list, each with proof.",
@@ -285,12 +388,14 @@ export const AGENTS: readonly Agent[] = [
       "You cut duplicate and overlapping tools quickly, with cancel and refund requests ready to send.",
     ],
     audience: "Owners and freelancers who suspect they pay for more software than they use.",
+    note: "Setup note: you connect the email inbox where your receipts and renewal notices arrive, so it can find your subscriptions.",
   },
   {
     // Public summary title is "TikTok Marketer"; page title stays "TikTokBot" until Mark decides.
     slug: "tiktokbot",
     title: "TikTokBot",
     status: "draft",
+    tier: "growth",
     summary: "Grow on TikTok with content that holds attention and turns viewers into buyers.",
     outcomes: [
       "Your videos hook viewers in the first seconds and end with a reason to act.",
@@ -304,6 +409,7 @@ export const AGENTS: readonly Agent[] = [
     slug: "bot-builder",
     title: "Bot Builder",
     status: "draft",
+    tier: "builder",
     summary: "Get dependable Grok Bot helpers that each do one job well, without learning to design them.",
     outcomes: [
       "Describe what you need and get a finished helper, not a setup project.",
@@ -318,6 +424,7 @@ export const AGENTS: readonly Agent[] = [
     slug: "news-curator",
     title: "News Curator",
     status: "role-pending",
+    tier: "pending",
     summary: "Role to be decided. The Nov 27 audit left this unconfirmed and asked Mark to choose the role.",
   }
 ];
