@@ -1,18 +1,20 @@
 import type { MetadataRoute } from "next";
-import { AGENTS, agentPath } from "@/lib/agents-a-la-carte";
 import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Preview pages stay out until approved: /done-for-you, /consultation, /custom-app.
+  // Preview pages stay out until approved: /consultation, /custom-app.
+  // /agents-a-la-carte is listed for this draft PR. The page itself is noindex
+  // until Mark says go. Individual agent URLs stay out of the sitemap while
+  // descriptions are still draft.
   const paths = [
     "",
     "/aiworkforce",
     "/pricing",
+    "/done-for-you",
     "/gift",
     "/assessment",
     "/apps",
     "/agents-a-la-carte",
-    ...AGENTS.map((agent) => agentPath(agent.slug)),
     "/contact",
     "/privacy",
     "/terms",

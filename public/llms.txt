@@ -7,6 +7,7 @@ Pragvance helps you staff a Grok Bot department — roles, skills, tools, routin
 ## Site
 - Home: https://pragvance.ai/
 - AI Workforce: https://pragvance.ai/aiworkforce
+- Done-for-You: https://www.pragvance.ai/done-for-you
 - Pricing: https://pragvance.ai/pricing
 - AI Assessment: https://pragvance.ai/assessment
 - Apps & Saas: https://pragvance.ai/apps
@@ -16,7 +17,9 @@ Pragvance helps you staff a Grok Bot department — roles, skills, tools, routin
 ## Offers
 - AI Workforce (primary): $99/mo on Skool — https://www.skool.com/aiworkforce
   Weekly live training to build a Grok Bot agent team. Classroom stays on Skool.
-- One-on-one consultation and Done-for-You setup: see https://pragvance.ai/pricing
+- Done-for-You Complete Setup: $5,000 one-time setup plus $500/month support — https://www.pragvance.ai/done-for-you
+  Paid as a $2,500 non-refundable deposit and $2,500 at handover in week 4.
+- One-on-one consultation: see https://pragvance.ai/pricing
 - AI Assessment: free readiness assessment at /assessment
 - Agents a la Carte: $99 one-time self-serve Grok Bot kit per agent — https://pragvance.ai/agents-a-la-carte
   That $99 is a 30-day credit toward AI Workforce on Skool or Done-for-You. Optional 60-minute live setup call is $199–$249. A single agent is not a monthly hosted plan. Agents 16–20 are described on their own pages and marked Coming Soon.
