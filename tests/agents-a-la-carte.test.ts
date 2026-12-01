@@ -24,7 +24,7 @@ import {
 } from "../src/lib/agents-a-la-carte.ts";
 
 const ROSTER = [
-  ["app-builder", "App Builder", "verified"],
+  ["app-builder", "App Builder", "draft"],
   ["chief-of-staff", "Chief of Staff", "draft"],
   ["website-builder", "Website Builder", "draft"],
   ["research-desk", "Research Desk", "draft"],
@@ -108,9 +108,11 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.equal(html.includes("Coming Soon"), false);
   assert.equal(html.includes("Join the waitlist"), false);
   assert.equal(html.includes("not for sale yet"), false);
-  assert.match(html, /first-slice brief/);
-  assert.match(html, /Monday brief/);
+  assert.match(html, /A public summary has not been posted yet/);
   assert.match(html, /An OBS Studio how-to helper\./);
+  assert.equal(html.includes("first-slice brief"), false);
+  assert.equal(html.includes("Monday brief"), false);
+  assert.equal(html.includes("CSV"), false);
   assert.match(html, /"@type":"ItemList"/);
   assert.match(html, /"numberOfItems":20/);
   assert.match(html, /"@type":"Product"/);
@@ -140,9 +142,9 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS.find((agent) => agent.slug === "content-marketer")?.status, "draft");
   assert.equal(AGENTS.find((agent) => agent.slug === "subscript")?.status, "draft");
   assert.equal(AGENTS.find((agent) => agent.slug === "tiktokbot")?.status, "draft");
-  assert.equal(AGENTS[0].status, "verified");
+  assert.equal(AGENTS[0].status, "draft");
   assert.equal(AGENTS[19].status, "role-pending");
-  assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 18);
+  assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 19);
   assert.deepEqual(
     generateStaticParams().map((item) => item.slug),
     ROSTER.map((row) => row[0]),
@@ -174,16 +176,18 @@ test("detail pages keep held blurbs as Draft copy and do not invent new jobs", a
     await AgentPage({ params: Promise.resolve({ slug: "app-builder" }) }),
   );
   assert.match(app, /App Builder/);
-  assert.match(app, /Description verified/);
-  assert.match(app, /first-slice brief/);
-  assert.match(app, /Week-1 deliverable/);
-  assert.equal(app.includes("Draft copy."), false);
+  assert.match(app, /Draft copy/);
+  assert.match(app, /A public summary has not been posted yet/);
+  assert.equal(app.includes("first-slice brief"), false);
+  assert.equal(app.includes("Week-1"), false);
+  assert.equal(app.includes("Description verified"), false);
 
   const staff = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "chief-of-staff" }) }),
   );
   assert.match(staff, /Draft copy/);
-  assert.match(staff, /Monday brief/);
+  assert.match(staff, /A public summary has not been posted yet/);
+  assert.equal(staff.includes("Monday brief"), false);
 
   const social = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "social-bot" }) }),

@@ -64,7 +64,7 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
           <h2 id="about-heading" className="text-2xl font-semibold text-[color:var(--text)]">
             About this kit
           </h2>
-          {/* Held Nov 27 blurb, except VidBot / Bot Builder / News Curator special cases. */}
+          {/* Neutral Draft placeholder, or the VidBot / News Curator special lines. */}
           <p className="mt-4 leading-relaxed text-[color:var(--text-muted)]">
             {agent.status !== "verified" ? (
               <span className="font-semibold text-[color:var(--text)]">Draft copy. </span>
@@ -72,48 +72,6 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
             {agent.summary}
           </p>
         </section>
-
-        {agent.does ? (
-          <section className="mt-10" aria-labelledby="what-heading">
-            <h2 id="what-heading" className="text-2xl font-semibold text-[color:var(--text)]">
-              What this agent does
-            </h2>
-            <p className="mt-4 leading-relaxed text-[color:var(--text-muted)]">
-              {agent.status !== "verified" ? (
-                <span className="font-semibold text-[color:var(--text)]">Draft copy. </span>
-              ) : null}
-              {agent.does}
-            </p>
-          </section>
-        ) : null}
-
-        {agent.weekOne ? (
-          <section className="mt-10" aria-labelledby="week-heading">
-            <h2 id="week-heading" className="text-2xl font-semibold text-[color:var(--text)]">
-              Week-1 deliverable
-            </h2>
-            <p className="mt-4 leading-relaxed text-[color:var(--text-muted)]">
-              {agent.status !== "verified" ? (
-                <span className="font-semibold text-[color:var(--text)]">Draft copy. </span>
-              ) : null}
-              {agent.weekOne}
-            </p>
-          </section>
-        ) : null}
-
-        {agent.connectorNote ? (
-          <section className="mt-10" aria-labelledby="accounts-heading">
-            <h2 id="accounts-heading" className="text-2xl font-semibold text-[color:var(--text)]">
-              Accounts and connectors
-            </h2>
-            <p className="mt-4 leading-relaxed text-[color:var(--text-muted)]">
-              {agent.status !== "verified" ? (
-                <span className="font-semibold text-[color:var(--text)]">Draft copy. </span>
-              ) : null}
-              {agent.connectorNote}
-            </p>
-          </section>
-        ) : null}
 
         <div className="mt-10 flex flex-col gap-4">
           <KitCtaPlaceholder />
