@@ -94,8 +94,8 @@ export default function AgentsALaCartePage() {
       <div className="border-b border-[color:var(--line)] bg-[color:var(--bg-space)]">
         <p className="section-pad mx-auto max-w-6xl py-3 text-sm text-[color:var(--text)]">
           <span className="font-semibold text-[color:var(--gold-bright)]">Draft preview.</span> This
-          page is not published. Kit checkout is not open. Eighteen of the twenty descriptions are
-          draft placeholders, each marked Draft copy or Role to be decided.
+          page is not published. Kit checkout is not open. Nineteen of the twenty descriptions are still placeholders, marked Draft copy or
+          Role to be decided.
         </p>
       </div>
 
