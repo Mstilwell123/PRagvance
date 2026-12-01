@@ -1,111 +1,60 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import AgentPortrait from "@/components/agents/AgentPortrait";
-import {
-  AGENT_CATEGORIES,
-  AGENTS,
-  type AgentFilterId,
-  agentPath,
-  agentsForFilter,
-  categoryLabel,
-  statusLabel,
-} from "@/lib/agents-a-la-carte";
+import { AGENTS, agentPath, statusLabel, type Agent } from "@/lib/agents-a-la-carte";
+
+function Badge({ agent }: { agent: Agent }) {
+  const draft = agent.status !== "verified";
+  return (
+    <span
+      className={
+        draft
+          ? "shrink-0 rounded-full border border-[color:var(--line)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[color:var(--gold-bright)]"
+          : "shrink-0 rounded-full bg-[color:var(--gold)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#08111d]"
+      }
+    >
+      {statusLabel(agent.status)}
+    </span>
+  );
+}
 
 export default function AgentCatalog() {
-  const [filter, setFilter] = useState<AgentFilterId>("all");
-  const groups =
-    filter === "all"
-      ? AGENT_CATEGORIES.filter((category) => category.id !== "all").map((category) => ({
-          id: category.id,
-          label: category.label,
-          agents: agentsForFilter(category.id),
-        }))
-      : [
-          {
-            id: filter,
-            label: AGENT_CATEGORIES.find((category) => category.id === filter)?.label ?? "All",
-            agents: agentsForFilter(filter),
-          },
-        ];
-  const visibleCount = groups.reduce((sum, group) => sum + group.agents.length, 0);
-
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h2 className="text-2xl font-semibold text-[color:var(--gold-bright)]">Choose an agent</h2>
-        <p className="text-sm text-[color:var(--text-muted)]" aria-live="polite">
-          {visibleCount} of {AGENTS.length} agents
-        </p>
+        <h2 className="text-2xl font-semibold text-[color:var(--text)] md:text-4xl">The 20 agent kits</h2>
+        <p className="text-sm text-[color:var(--text-muted)]">{AGENTS.length} agents, shown as one set</p>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter agents by business outcome">
-        {AGENT_CATEGORIES.map((category) => {
-          const count = agentsForFilter(category.id).length;
-          const selected = filter === category.id;
-          return (
-            <button
-              key={category.id}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => setFilter(category.id)}
-              className={
-                selected
-                  ? "rounded-full bg-[color:var(--gold)] px-4 py-2 text-sm font-semibold text-black"
-                  : "rounded-full border border-[color:var(--line)] px-4 py-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)]"
-              }
+      <p className="mt-4 max-w-3xl text-[color:var(--text-muted)]">
+        Every kit will be a $99 one-time install on your own account. Checkout is not open. Eighteen
+        cards are marked Draft copy or Role to be decided. App Builder is the only description the Nov
+        27 audit marked verified; its public card wording has not been pasted yet.
+      </p>
+      <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {AGENTS.map((agent) => (
+          <li key={agent.slug} id={agent.slug} className="min-w-0">
+            <Link
+              href={agentPath(agent.slug)}
+              className="panel flex h-full flex-col p-6 motion-safe:transition motion-safe:duration-200 hover:border-[color:var(--gold-bright)] focus-visible:border-[color:var(--gold-bright)]"
             >
-              {category.label}
-              <span className="ml-2 text-xs opacity-80">{count}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mt-10 space-y-12">
-        {groups.map((group) => (
-          <section key={group.id} aria-labelledby={`group-${group.id}`}>
-            <h3 id={`group-${group.id}`} className="text-lg font-semibold text-[color:var(--text)]">
-              {group.label}
-            </h3>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {group.agents.map((agent) => (
-                <li key={agent.slug} className="min-w-0">
-                  <Link
-                    href={agentPath(agent.slug)}
-                    className="panel gold-glow flex h-full flex-col p-5 motion-safe:transition motion-safe:duration-200 hover:border-[color:var(--gold-bright)] focus-visible:border-[color:var(--gold-bright)]"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <AgentPortrait slug={agent.slug} title={agent.title} />
-                      <span
-                        className={
-                          agent.status === "available"
-                            ? "shrink-0 rounded-full bg-[color:var(--gold)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-black"
-                            : "shrink-0 rounded-full border border-[color:var(--line)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[color:var(--gold-bright)]"
-                        }
-                      >
-                        {statusLabel(agent.status)}
-                      </span>
-                    </div>
-                    <h4 className="mt-4 text-lg font-semibold text-[color:var(--text)]">{agent.title}</h4>
-                    <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[color:var(--gold)]">
-                      {categoryLabel(agent.category)}
-                    </p>
-                    <p className="mt-3 text-sm text-[color:var(--text-muted)]">{agent.summary}</p>
-                    <p className="mt-3 text-sm text-[color:var(--text)]">
-                      <span className="font-semibold text-[color:var(--gold-bright)]">Week-1 deliverable: </span>
-                      {agent.weekOne}
-                    </p>
-                    <span className="mt-4 inline-flex text-sm font-semibold text-[color:var(--electric-bright)]">
-                      View this agent
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+              <div className="flex items-start justify-between gap-3">
+                <AgentPortrait slug={agent.slug} title={agent.title} />
+                <Badge agent={agent} />
+              </div>
+              <h3 className="mt-4 text-lg font-semibold text-[color:var(--text)]">{agent.title}</h3>
+              {/* Draft copy: do not treat as approved public product text, except the App Builder status line. */}
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--text-muted)]">
+                {agent.status !== "verified" ? (
+                  <span className="font-semibold text-[color:var(--text)]">Draft copy. </span>
+                ) : null}
+                {agent.summary}
+              </p>
+              <span className="mt-4 inline-flex text-sm font-semibold text-[color:var(--electric-bright)]">
+                View this agent
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

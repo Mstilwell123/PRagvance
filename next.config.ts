@@ -32,12 +32,33 @@ const nextConfig: NextConfig = {
       { source: "/book", destination: "/contact?interest=consultation#contact", permanent: false },
       // One consultation page. /consulting was a 404; it opens that page.
       { source: "/consulting", destination: "/consultation", permanent: false },
+      // Retired or renamed à la carte slugs from the Nov 27 draft roster.
+      { source: "/agents-a-la-carte/deep-dive-research", destination: "/agents-a-la-carte/research-desk", statusCode: 301 },
+      { source: "/agents-a-la-carte/chief-operating-officer", destination: "/agents-a-la-carte/coo", statusCode: 301 },
+      { source: "/agents-a-la-carte/strategy-advisor", destination: "/agents-a-la-carte/product-judge", statusCode: 301 },
+      { source: "/agents-a-la-carte/task-manager", destination: "/agents-a-la-carte/taskmaster", statusCode: 301 },
+      { source: "/agents-a-la-carte/filing-organizer", destination: "/agents-a-la-carte/filing-clerk", statusCode: 301 },
+      { source: "/agents-a-la-carte/operations-mapper", destination: "/agents-a-la-carte/work-tracker", statusCode: 301 },
+      { source: "/agents-a-la-carte/hack-bot", destination: "/agents-a-la-carte/vidbot", statusCode: 301 },
+      { source: "/agents-a-la-carte/social-media-manager", destination: "/agents-a-la-carte/social-bot", statusCode: 301 },
+      { source: "/agents-a-la-carte/subscription-auditor", destination: "/agents-a-la-carte/subscript", statusCode: 301 },
+      { source: "/agents-a-la-carte/short-form-video-marketer", destination: "/agents-a-la-carte/tiktokbot", statusCode: 301 },
+      { source: "/agents-a-la-carte/agent-architect", destination: "/agents-a-la-carte/bot-builder", statusCode: 301 },
     ];
   },
   async headers() {
     return [
       {
         source: "/access/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        // Draft à la carte pages. Remove when ALACARTE_INDEXABLE is flipped on.
+        source: "/agents-a-la-carte",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/agents-a-la-carte/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AgentDetail from "@/components/agents/AgentDetail";
-import { AGENTS, agentBySlug, agentPath } from "@/lib/agents-a-la-carte";
+import {
+  AGENTS,
+  ALACARTE_INDEXABLE,
+  ALACARTE_OG_IMAGE,
+  agentBySlug,
+  agentCanonical,
+} from "@/lib/agents-a-la-carte";
 
 export const dynamicParams = false;
 
@@ -17,18 +23,27 @@ export async function generateMetadata({
   const { slug } = await params;
   const agent = agentBySlug(slug);
   if (!agent) {
-    return { title: { absolute: "Agent | Pragvance.ai" } };
+    return { title: "Agent | Pragvance", robots: { index: false, follow: false } };
   }
-  const path = agentPath(agent.slug);
+  const description =
+    agent.status === "verified" ? agent.summary : `Draft copy. ${agent.summary}`;
+  const canonical = agentCanonical(agent.slug);
   return {
-    title: { absolute: `${agent.title} | Agents a la Carte | Pragvance.ai` },
-    description: agent.summary,
-    alternates: { canonical: path },
+    title: `${agent.title} | Agents a la Carte`,
+    description,
+    robots: { index: ALACARTE_INDEXABLE, follow: ALACARTE_INDEXABLE },
+    alternates: { canonical },
     openGraph: {
-      title: `${agent.title} | Pragvance.ai`,
-      description: agent.summary,
-      url: path,
-      images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
+      title: `${agent.title} | Pragvance`,
+      description,
+      url: canonical,
+      images: [{ url: ALACARTE_OG_IMAGE, width: 1280, height: 548, alt: "Pragvance" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${agent.title} | Pragvance`,
+      description,
+      images: [ALACARTE_OG_IMAGE],
     },
   };
 }

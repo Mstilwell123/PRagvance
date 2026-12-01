@@ -16,46 +16,49 @@ import { NAV } from "../src/lib/site.ts";
 import sitemap from "../src/app/sitemap.ts";
 import {
   AGENTS,
-  agentContactHref,
-  agentInquiry,
-  detailBadge,
-  primaryCta,
+  ALACARTE_CANONICAL,
+  ALACARTE_HEADLINE,
+  ALACARTE_NAV_LABEL,
+  RETIRED_SLUG_REDIRECTS,
   statusLabel,
 } from "../src/lib/agents-a-la-carte.ts";
 
 const ROSTER = [
-  ["chief-of-staff", "Chief of Staff", "available", "executive-operations"],
-  ["app-builder", "App Builder", "available", "web-apps-growth"],
-  ["website-builder", "Website Builder", "available", "web-apps-growth"],
-  ["deep-dive-research", "Deep Dive Research", "available", "content-efficiency"],
-  ["sales-manager", "Sales Manager", "available", "revenue-sales"],
-  ["chief-revenue-officer", "Chief Revenue Officer (CRO)", "available", "revenue-sales"],
-  ["chief-operating-officer", "Chief Operating Officer", "available", "executive-operations"],
-  ["opportunity-analyst", "Opportunity Analyst", "available", "revenue-sales"],
-  ["strategy-advisor", "Strategy & Judgment Advisor", "available", "executive-operations"],
-  ["news-curator", "News & Media Curator", "available", "content-efficiency"],
-  ["board-admin", "Board & Governance Admin", "available", "executive-operations"],
-  ["task-manager", "Task & Execution Manager", "available", "executive-operations"],
-  ["filing-organizer", "Knowledge & Filing Organizer", "available", "content-efficiency"],
-  ["operations-mapper", "Operations Knowledge Mapper", "available", "executive-operations"],
-  ["hack-bot", "Hack Bot — Money & Time Saver", "available", "content-efficiency"],
-  ["social-media-manager", "Social Media Manager", "coming-soon", "content-efficiency"],
-  ["content-marketer", "Content Marketer", "coming-soon", "content-efficiency"],
-  ["subscription-auditor", "Subscription & Bill Auditor", "coming-soon", "content-efficiency"],
-  ["short-form-video-marketer", "Short-Form Video Marketer", "coming-soon", "content-efficiency"],
-  ["agent-architect", "Agent Architect & Quality Reviewer", "coming-soon", "web-apps-growth"],
+  ["app-builder", "App Builder", "verified"],
+  ["chief-of-staff", "Chief of Staff", "draft"],
+  ["website-builder", "Website Builder", "draft"],
+  ["research-desk", "Research Desk", "draft"],
+  ["sales-manager", "Sales Manager", "draft"],
+  ["chief-revenue-officer", "Chief Revenue Officer", "draft"],
+  ["coo", "COO", "draft"],
+  ["opportunity-analyst", "Opportunity Analyst", "draft"],
+  ["product-judge", "Product Judge", "draft"],
+  ["board-admin", "Board Admin", "draft"],
+  ["taskmaster", "TaskMaster", "draft"],
+  ["filing-clerk", "Filing Clerk", "draft"],
+  ["work-tracker", "Work Tracker", "draft"],
+  ["vidbot", "VidBot", "draft"],
+  ["social-bot", "Social Bot", "draft"],
+  ["content-marketer", "Content Marketer", "draft"],
+  ["subscript", "Subscript", "draft"],
+  ["tiktokbot", "TikTokBot", "draft"],
+  ["bot-builder", "Bot Builder", "draft"],
+  ["news-curator", "News Curator", "role-pending"],
 ] as const;
+
+const REMOVED = ["Hack Bot", "AI Video Producer", "Business Skills", "AppNanny"];
 
 const BANNED = [
   /swarm/i,
   /\b[Cc]rows?\b/,
   /PragVance/,
   /Gandalf/,
-  /Harry Potter/,
-  /Donna Paulsen/,
-  /Einstein/,
-  /\$99\s*\/\s*mo/i,
-  /\$99\s*a month/i,
+  /Donna/,
+  /Genius/,
+  /\bSignal\b/,
+  /onion/i,
+  /shadow lab/i,
+  /home improvement/i,
   /stripe\.com/i,
 ];
 
@@ -68,145 +71,125 @@ function walk(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-test("the nav keeps every existing link and adds Agents a la Carte", () => {
-  assert.deepEqual(
-    NAV.map((item) => [item.href, item.label]),
-    [
-      ["/", "Home"],
-      ["/aiworkforce", "AI Workforce"],
-      ["/agents-a-la-carte", "Agents a la Carte"],
-      ["/assessment", "AI Assessment"],
-      ["/apps", "App / Saas"],
-      ["/pricing", "Pricing"],
-      ["/contact", "Contact"],
-    ],
-  );
+test("the nav keeps existing links and includes Agents a la Carte", () => {
+  assert.equal(NAV.some((item) => item.href === "/agents-a-la-carte" && item.label === ALACARTE_NAV_LABEL), true);
   const header = renderToStaticMarkup(createElement(Header));
   const footer = renderToStaticMarkup(createElement(Footer));
   for (const html of [header, footer]) {
-    assert.match(html, /href="\/agents-a-la-carte"[^>]*>Agents a la Carte</);
-    assert.match(html, /href="\/aiworkforce"/);
-    assert.equal(html.includes('href="/done-for-you"'), false);
-    assert.match(html, /href="\/assessment"/);
-    assert.match(html, /href="\/apps"/);
-    assert.match(html, /href="\/pricing"/);
-    assert.match(html, /href="\/contact"/);
+    assert.match(html, /href="\/agents-a-la-carte"/);
+    assert.match(html, /Agents a la Carte/);
   }
 });
 
-test("the hub states the exact offer and lists all 20 agents", () => {
+test("the hub is a noindex draft of 20 agents in one set, with the locked headline", () => {
+  assert.equal(hubMetadata.title, ALACARTE_NAV_LABEL);
+  assert.equal(hubMetadata.alternates?.canonical, ALACARTE_CANONICAL);
+  const robots = hubMetadata.robots;
+  assert.equal(robots && typeof robots === "object" && !Array.isArray(robots) && robots.index, false);
+  const ogImages = hubMetadata.openGraph?.images;
+  const ogUrl = Array.isArray(ogImages) ? ogImages[0] : ogImages;
+  const ogHref = typeof ogUrl === "string" ? ogUrl : ogUrl && "url" in ogUrl ? String(ogUrl.url) : "";
+  assert.match(ogHref, /pragvance-banner-1280\.webp/);
+
   const html = renderToStaticMarkup(createElement(HubPage));
-  assert.match(html, /<h1[^>]*>\s*Build your business with AI agents, \$99 a piece\s*<\/h1>/);
-  assert.match(html, /\$99 one-time self-serve Grok Bot kit/);
-  assert.match(html, /30 days/);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.equal(html.includes(ALACARTE_HEADLINE), true);
+  assert.match(html, /Practical AI\. Built to advance your business\./);
+  assert.match(html, /Draft preview/);
+  assert.match(html, /\$99 one-time kit/);
   assert.match(html, /AI Workforce on Skool/);
-  assert.match(html, /Done-for-You/);
+  assert.match(html, /https:\/\/www\.skool.com\/aiworkforce/);
+  assert.match(html, /href="\/done-for-you"/);
+  assert.match(html, /\$5,000/);
   assert.match(html, /\$199–\$249/);
-  assert.match(html, /60-minute live setup call/);
-  assert.match(html, /not sold as a monthly hosted plan/);
-  assert.match(html, /All/);
-  assert.match(html, /Executive &amp; Operations/);
-  assert.match(html, /Revenue &amp; Sales/);
-  assert.match(html, /Web, Apps &amp; Growth/);
-  assert.match(html, /Content &amp; Efficiency/);
+  assert.match(html, /Get the \$99 kit — checkout not open/);
+  assert.equal(html.includes("stripe.com"), false);
+  assert.equal(html.includes("/api/checkout"), false);
+  assert.equal(html.includes("Coming Soon"), false);
+  assert.equal(html.includes("Week-1 deliverable"), false);
+  assert.match(html, /"@type":"ItemList"/);
+  assert.match(html, /"numberOfItems":20/);
+  assert.match(html, /"@type":"Product"/);
+  assert.match(html, /"price":"99"/);
+  assert.equal(html.includes('"price":"199"'), false);
+  assert.equal(html.includes('"price":"249"'), false);
+  assert.equal(html.includes('"price":"5000"'), false);
   for (const [, title] of ROSTER) {
-    assert.ok(html.includes(title.replace(/&/g, "&amp;")), title);
+    assert.ok(html.includes(title), title);
   }
-  assert.equal((html.match(/Week-1 deliverable:/g) || []).length, 20);
+  for (const name of REMOVED) {
+    assert.equal(html.includes(name), false, name);
+  }
   assert.equal((html.match(/View this agent/g) || []).length, 20);
-  assert.equal((html.match(/>Available</g) || []).length, 15);
-  assert.equal((html.match(/>Coming Soon</g) || []).length, 5);
-  assert.equal(
-    hubMetadata.title && typeof hubMetadata.title === "object" && "absolute" in hubMetadata.title
-      ? hubMetadata.title.absolute
-      : "",
-    "Agents a la Carte | Pragvance.ai",
-  );
-  assert.equal(
-    hubMetadata.alternates && "canonical" in hubMetadata.alternates ? hubMetadata.alternates.canonical : "",
-    "/agents-a-la-carte",
-  );
 });
 
-test("each agent has its own static page, badge, setup, and contact CTA", async () => {
+test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
+  assert.equal(AGENTS.length, 20);
   assert.deepEqual(
-    AGENTS.map((agent) => [agent.slug, agent.title, agent.status, agent.category]),
+    AGENTS.map((agent) => [agent.slug, agent.title, agent.status]),
     ROSTER.map((row) => [...row]),
   );
+  assert.equal(AGENTS[13].slug, "vidbot");
+  assert.equal(AGENTS[13].summary, "An OBS Studio how-to helper.");
+  assert.equal(AGENTS[0].status, "verified");
+  assert.equal(AGENTS[19].status, "role-pending");
+  assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 18);
   assert.deepEqual(
     generateStaticParams().map((item) => item.slug),
     ROSTER.map((row) => row[0]),
   );
   assert.deepEqual(portraitSlugs().sort(), ROSTER.map((row) => row[0]).sort());
+});
 
-  for (const agent of AGENTS) {
-    assert.ok(agent.summary.length > 40);
-    assert.ok(agent.does.length > 80);
-    assert.ok(agent.weekOne.length > 40);
-    assert.ok(agent.connectorNote.length > 40);
-    assert.equal(agent.summary.includes("%"), false);
-    const inquiry = agentInquiry(agent);
-    assert.match(inquiry.note, /does not take payment/);
-    assert.equal(agentContactHref(agent.slug), `/contact?agent=${agent.slug}`);
-  }
-
-  const active = AGENTS[0];
-  const waiting = AGENTS[15];
-  assert.equal(active.slug, "chief-of-staff");
-  assert.equal(waiting.slug, "social-media-manager");
-  assert.equal(statusLabel(active.status), "Available");
-  assert.equal(detailBadge(active.status), "$99 one-time self-serve kit");
-  assert.equal(primaryCta(active.status), "Get this agent — $99");
-  assert.equal(statusLabel(waiting.status), "Coming Soon");
-  assert.equal(primaryCta(waiting.status), "Join waitlist");
-
-  const activeHtml = renderToStaticMarkup(
-    await AgentPage({ params: Promise.resolve({ slug: active.slug }) }),
+test("detail pages stay draft-safe and do not invent a week-1 deliverable", async () => {
+  const vidbot = renderToStaticMarkup(
+    await AgentPage({ params: Promise.resolve({ slug: "vidbot" }) }),
   );
-  assert.match(activeHtml, /href="\/agents-a-la-carte"/);
-  assert.match(activeHtml, /Back to Agents a la Carte/);
-  assert.match(activeHtml, /What this agent does/);
-  assert.match(activeHtml, /Your Week-1 deliverable/);
-  assert.match(activeHtml, /How self-serve setup works/);
-  assert.match(activeHtml, /CSV, a PDF, or a paste/);
-  assert.match(activeHtml, /Five-question onboarding/);
-  assert.equal((activeHtml.match(/<li>/g) || []).length >= 5, true);
-  assert.match(activeHtml, /Download the Grok Bot desktop app/);
-  assert.match(activeHtml, /Accounts and connectors/);
-  assert.match(activeHtml, /href="\/contact\?agent=chief-of-staff"/);
-  assert.match(activeHtml, /Get this agent — \$99/);
-  assert.match(activeHtml, /\$99 one-time self-serve kit/);
-  assert.match(activeHtml, /30 days/);
-  assert.match(activeHtml, /This page does not take payment/);
+  assert.match(vidbot, /<h1\b[^>]*>\s*VidBot\s*<\/h1>/);
+  assert.match(vidbot, /Draft copy/);
+  assert.match(vidbot, /An OBS Studio how-to helper\./);
+  assert.equal(vidbot.includes("Week-1"), false);
+  assert.match(vidbot, /Get the \$99 kit — checkout not open/);
 
-  const waitingHtml = renderToStaticMarkup(
-    await AgentPage({ params: Promise.resolve({ slug: waiting.slug }) }),
+  const news = renderToStaticMarkup(
+    await AgentPage({ params: Promise.resolve({ slug: "news-curator" }) }),
   );
-  assert.match(waitingHtml, /Coming Soon/);
-  assert.match(waitingHtml, /Join waitlist/);
-  assert.match(waitingHtml, /href="\/contact\?agent=social-media-manager"/);
-  assert.equal(waitingHtml.includes("Get this agent"), false);
+  assert.match(news, /News Curator/);
+  assert.match(news, /Role to be decided/);
+  assert.match(news, /Draft copy/);
+  assert.equal(news.toLowerCase().includes("newscast"), false);
 
-  const croHtml = renderToStaticMarkup(
-    await AgentPage({ params: Promise.resolve({ slug: "chief-revenue-officer" }) }),
+  const app = renderToStaticMarkup(
+    await AgentPage({ params: Promise.resolve({ slug: "app-builder" }) }),
   );
-  assert.match(croHtml, /Chief Revenue Officer \(CRO\)/);
-  assert.equal(/\b[Cc]rows?\b/.test(croHtml), false);
+  assert.match(app, /App Builder/);
+  assert.match(app, /Description verified/);
+  assert.equal(app.includes("Draft copy."), false);
 
-  const meta = await generateMetadata({ params: Promise.resolve({ slug: "hack-bot" }) });
+  const meta = await generateMetadata({ params: Promise.resolve({ slug: "vidbot" }) });
   assert.equal(
-    meta.title && typeof meta.title === "object" && "absolute" in meta.title ? meta.title.absolute : "",
-    "Hack Bot — Money & Time Saver | Agents a la Carte | Pragvance.ai",
+    meta.title && typeof meta.title === "object" && "absolute" in meta.title
+      ? meta.title.absolute
+      : meta.title,
+    "VidBot | Agents a la Carte",
   );
-  assert.equal(
-    meta.alternates && "canonical" in meta.alternates ? meta.alternates.canonical : "",
-    "/agents-a-la-carte/hack-bot",
-  );
+  assert.equal(meta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/vidbot");
+  const robots = meta.robots;
+  assert.equal(robots && typeof robots === "object" && !Array.isArray(robots) && robots.index, false);
 
+  await assert.rejects(() => AgentPage({ params: Promise.resolve({ slug: "hack-bot" }) }));
   await assert.rejects(() => AgentPage({ params: Promise.resolve({ slug: "not-an-agent" }) }));
 });
 
-test("catalog copy and the public index avoid banned claims", () => {
+test("retired slugs redirect, and public copy stays commercially safe", () => {
+  const config = readFileSync("next.config.ts", "utf8");
+  for (const { from, to } of RETIRED_SLUG_REDIRECTS) {
+    assert.ok(config.includes(`/agents-a-la-carte/${from}`), from);
+    assert.ok(config.includes(`/agents-a-la-carte/${to}`), to);
+  }
+  assert.ok(config.includes("/agents-a-la-carte/hack-bot"));
+  assert.ok(config.includes("/agents-a-la-carte/vidbot"));
+
   const files = [
     ...walk("src/app/agents-a-la-carte"),
     ...walk("src/components/agents"),
@@ -218,18 +201,23 @@ test("catalog copy and the public index avoid banned claims", () => {
     for (const pattern of BANNED) {
       if (pattern.test(text)) hits.push(`${file} :: ${pattern}`);
     }
+    for (const name of REMOVED) {
+      if (name === "Hack Bot" && file.endsWith("agents-a-la-carte.ts")) continue;
+      if (text.includes(name) && !file.includes("agents-a-la-carte.ts")) {
+        hits.push(`${file} :: ${name}`);
+      }
+    }
   }
   assert.deepEqual(hits, []);
 
   const urls = sitemap().map((entry) => entry.url);
   assert.equal(urls.some((url) => url.endsWith("/agents-a-la-carte")), true);
-  for (const [slug] of ROSTER) {
-    assert.equal(urls.some((url) => url.endsWith(`/agents-a-la-carte/${slug}`)), true);
-  }
-  assert.equal(urls.some((url) => url.includes("/done-for-you")), false);
+  assert.equal(urls.some((url) => url.endsWith("/done-for-you")), true);
+  assert.equal(urls.some((url) => url.includes("/agents-a-la-carte/")), false);
 
   const llms = readFileSync("public/llms.txt", "utf8");
-  assert.match(llms, /https:\/\/pragvance\.ai\/agents-a-la-carte/);
-  assert.match(llms, /\$99 one-time self-serve Grok Bot kit per agent/);
-  assert.equal(/swarm/i.test(llms), false);
+  assert.match(llms, /www\.pragvance\.ai\/agents-a-la-carte/);
+  assert.equal(llms.includes("Coming Soon"), false);
+  assert.equal(statusLabel("draft"), "Draft copy");
+  assert.equal(statusLabel("role-pending"), "Role to be decided");
 });

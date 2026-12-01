@@ -74,7 +74,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#147a86",
     prop: "browser",
   },
-  "deep-dive-research": {
+  "research-desk": {
     from: "#1a1740",
     to: "#3a2f78",
     skin: "#c68642",
@@ -101,7 +101,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#8a3044",
     prop: "chart",
   },
-  "chief-operating-officer": {
+  "coo": {
     from: "#141820",
     to: "#2c3648",
     skin: "#d9a679",
@@ -119,7 +119,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#8a6a2f",
     prop: "compass",
   },
-  "strategy-advisor": {
+  "product-judge": {
     from: "#241432",
     to: "#4e2a68",
     skin: "#f3d2b8",
@@ -146,7 +146,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#3d5c4a",
     prop: "gavel",
   },
-  "task-manager": {
+  "taskmaster": {
     from: "#2a1a10",
     to: "#8a4b22",
     skin: "#f6d7c3",
@@ -155,7 +155,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#a85a28",
     prop: "checks",
   },
-  "filing-organizer": {
+  "filing-clerk": {
     from: "#241c16",
     to: "#5a4636",
     skin: "#d08b5b",
@@ -164,7 +164,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#6d5340",
     prop: "folders",
   },
-  "operations-mapper": {
+  "work-tracker": {
     from: "#062028",
     to: "#0e5870",
     skin: "#c9956a",
@@ -173,16 +173,16 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#1a6d86",
     prop: "nodes",
   },
-  "hack-bot": {
+  "vidbot": {
     from: "#071828",
     to: "#0a3d66",
     skin: "#f0c7a8",
     hair: "waves",
     hairColor: "#24180f",
     shirt: "#0e6ea8",
-    prop: "clock",
+    prop: "play",
   },
-  "social-media-manager": {
+  "social-bot": {
     from: "#2a1420",
     to: "#7a3450",
     skin: "#e8b896",
@@ -200,7 +200,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#6d4e9a",
     prop: "pen",
   },
-  "subscription-auditor": {
+  "subscript": {
     from: "#102418",
     to: "#1f5a3c",
     skin: "#8d5524",
@@ -209,7 +209,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#2f7a52",
     prop: "receipt",
   },
-  "short-form-video-marketer": {
+  "tiktokbot": {
     from: "#2a1218",
     to: "#7a3044",
     skin: "#d9a679",
@@ -218,7 +218,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#9a3d55",
     prop: "play",
   },
-  "agent-architect": {
+  "bot-builder": {
     from: "#1a160c",
     to: "#4a3c1c",
     skin: "#c68642",
