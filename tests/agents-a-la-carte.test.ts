@@ -106,7 +106,11 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.equal(html.includes("stripe.com"), false);
   assert.equal(html.includes("/api/checkout"), false);
   assert.equal(html.includes("Coming Soon"), false);
-  assert.equal(html.includes("Week-1 deliverable"), false);
+  assert.equal(html.includes("Join the waitlist"), false);
+  assert.equal(html.includes("not for sale yet"), false);
+  assert.match(html, /first-slice brief/);
+  assert.match(html, /Monday brief/);
+  assert.match(html, /An OBS Studio how-to helper\./);
   assert.match(html, /"@type":"ItemList"/);
   assert.match(html, /"numberOfItems":20/);
   assert.match(html, /"@type":"Product"/);
@@ -131,6 +135,11 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   );
   assert.equal(AGENTS[13].slug, "vidbot");
   assert.equal(AGENTS[13].summary, "An OBS Studio how-to helper.");
+  assert.equal(AGENTS.find((agent) => agent.slug === "bot-builder")?.summary.includes("Agent Architect"), false);
+  assert.equal(AGENTS.find((agent) => agent.slug === "social-bot")?.status, "draft");
+  assert.equal(AGENTS.find((agent) => agent.slug === "content-marketer")?.status, "draft");
+  assert.equal(AGENTS.find((agent) => agent.slug === "subscript")?.status, "draft");
+  assert.equal(AGENTS.find((agent) => agent.slug === "tiktokbot")?.status, "draft");
   assert.equal(AGENTS[0].status, "verified");
   assert.equal(AGENTS[19].status, "role-pending");
   assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 18);
@@ -141,7 +150,7 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.deepEqual(portraitSlugs().sort(), ROSTER.map((row) => row[0]).sort());
 });
 
-test("detail pages stay draft-safe and do not invent a week-1 deliverable", async () => {
+test("detail pages keep held blurbs as Draft copy and do not invent new jobs", async () => {
   const vidbot = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "vidbot" }) }),
   );
@@ -158,13 +167,31 @@ test("detail pages stay draft-safe and do not invent a week-1 deliverable", asyn
   assert.match(news, /Role to be decided/);
   assert.match(news, /Draft copy/);
   assert.equal(news.toLowerCase().includes("newscast"), false);
+  assert.equal(news.includes("Sorts articles"), false);
+  assert.equal(news.includes("Week-1"), false);
 
   const app = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "app-builder" }) }),
   );
   assert.match(app, /App Builder/);
   assert.match(app, /Description verified/);
+  assert.match(app, /first-slice brief/);
+  assert.match(app, /Week-1 deliverable/);
   assert.equal(app.includes("Draft copy."), false);
+
+  const staff = renderToStaticMarkup(
+    await AgentPage({ params: Promise.resolve({ slug: "chief-of-staff" }) }),
+  );
+  assert.match(staff, /Draft copy/);
+  assert.match(staff, /Monday brief/);
+
+  const social = renderToStaticMarkup(
+    await AgentPage({ params: Promise.resolve({ slug: "social-bot" }) }),
+  );
+  assert.match(social, /Draft copy/);
+  assert.equal(social.includes("Coming Soon"), false);
+  assert.equal(social.includes("Join the waitlist"), false);
+  assert.equal(social.includes("not for sale yet"), false);
 
   const meta = await generateMetadata({ params: Promise.resolve({ slug: "vidbot" }) });
   assert.equal(

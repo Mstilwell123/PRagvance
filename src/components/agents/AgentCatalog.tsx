@@ -25,9 +25,10 @@ export default function AgentCatalog() {
         <p className="text-sm text-[color:var(--text-muted)]">{AGENTS.length} agents, shown as one set</p>
       </div>
       <p className="mt-4 max-w-3xl text-[color:var(--text-muted)]">
-        Every kit will be a $99 one-time install on your own account. Checkout is not open. Eighteen
-        cards are marked Draft copy or Role to be decided. App Builder is the only description the Nov
-        27 audit marked verified; its public card wording has not been pasted yet.
+        Every kit will be a $99 one-time install on your own account. Checkout is not open. Existing
+        Nov 27 blurbs are held on the cards and labeled Draft copy until Bot Builder&apos;s rewrites
+        come back. App Builder keeps its existing verified blurb. Social Bot, Content Marketer,
+        Subscript, and TikTokBot are in that rewrite batch, shown the same way as the other draft rewrites.
       </p>
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {AGENTS.map((agent) => (
