@@ -114,9 +114,13 @@ export default function AgentsALaCartePage() {
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
           <KitCtaPlaceholder />
           <a href="#offer-ladder" className={btnGhost}>
-            See the offer ladder
+            See your path from one kit to a full AI department
           </a>
         </div>
+      </section>
+
+      <section id="kits" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
+        <AgentCatalog />
       </section>
 
       <section
@@ -128,9 +132,6 @@ export default function AgentsALaCartePage() {
         </div>
       </section>
 
-      <section id="kits" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
-        <AgentCatalog />
-      </section>
     </>
   );
 }

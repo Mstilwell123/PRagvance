@@ -96,7 +96,7 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
             <KitCtaPlaceholder />
             <a href="#offer-ladder" className={btnGhost}>
-              See the offer ladder
+              See your path from one kit to a full AI department
             </a>
           </div>
 
@@ -131,14 +131,14 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
           ) : null}
         </div>
 
-        <div id="offer-ladder" className="mt-16 scroll-mt-24">
-          <OfferLadder agent={agent} />
-        </div>
-
         <div className="mt-12">
           <Link href="/agents-a-la-carte" className={btnGhost}>
             Back to all 20 kits
           </Link>
+        </div>
+
+        <div id="offer-ladder" className="mt-16 scroll-mt-24">
+          <OfferLadder agent={agent} />
         </div>
       </article>
     </>

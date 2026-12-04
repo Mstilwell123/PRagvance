@@ -32,7 +32,7 @@ export default function OfferLadder({ agent }: { agent?: Agent }) {
   return (
     <aside aria-labelledby="offer-ladder-heading">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
-        Offer ladder
+        Your path from one kit to a full AI department
       </p>
       <h2 id="offer-ladder-heading" className="mt-3 text-2xl font-semibold text-[color:var(--text)] md:text-4xl">
         {agent ? `Start with the ${agent.title} kit. Step up when you want more help.` : "Start with a kit. Step up when you want more help."}
