@@ -24,7 +24,7 @@ export default function AgentCatalog() {
   }
 
   return (
-    <div className="pb-36">
+    <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <h2 className="text-2xl font-semibold text-[color:var(--text)] md:text-4xl">The 20 agent kits</h2>
         <p className="text-sm text-[color:var(--text-muted)]">{AGENTS.length} agents, grouped by the job they do</p>
@@ -127,27 +127,6 @@ export default function AgentCatalog() {
         );
       })}
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[color:var(--line)] bg-[color:var(--bg-space)]/95 backdrop-blur">
-        <div className="section-pad mx-auto flex max-w-6xl flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-[color:var(--text)]" aria-live="polite">
-            <span className="font-semibold">{count} selected</span>
-            <span className="text-[color:var(--text-muted)]"> · Total {formatUsd(total)}</span>
-          </p>
-          <div className="flex flex-col items-start gap-1">
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-center text-sm font-semibold text-[#08111d] opacity-70"
-            >
-              Checkout — not connected to Stripe
-            </button>
-            <p className="text-xs text-[color:var(--text-muted)]">
-              No payment link is attached. Checkout is not open.
-            </p>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
