@@ -35,7 +35,7 @@ function AgentKitCard({
   return (
     <div
       data-agent-card=""
-      className={`panel flex h-[219px] w-[233px] max-w-full flex-col overflow-hidden p-3 md:w-[226px] ${
+      className={`panel flex h-[219px] w-[233px] max-w-full flex-col overflow-hidden p-3 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[color:var(--gold)] hover:shadow-[0_10px_28px_rgba(208,162,86,0.28)] focus-within:border-[color:var(--gold)] focus-within:shadow-[0_10px_28px_rgba(208,162,86,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none md:w-[226px] ${
         root ? "gold-glow border-[color:var(--gold)]" : ""
       }`}
     >
@@ -55,18 +55,22 @@ function AgentKitCard({
           <span aria-hidden="true">{selected ? "X" : ""}</span>
         </button>
       </div>
-      <h4 className="mt-2 line-clamp-2 text-sm font-semibold leading-snug text-[color:var(--text)]">
-        <Link
-          href={agentPath(agent.slug)}
-          className="hover:text-[color:var(--gold-bright)] focus-visible:text-[color:var(--gold-bright)]"
-        >
-          {agent.title}
-        </Link>
-      </h4>
-      {agent.status === "role-pending" ? (
-        <p className="mt-1 text-[11px] font-semibold text-[color:var(--gold-bright)]">{statusLabel("role-pending")}</p>
-      ) : null}
-      <p data-card-blurb="" className="mt-1 line-clamp-2 text-xs leading-snug text-[color:var(--text-muted)]">
+      <div className="mt-2 h-12">
+        <h4 className="line-clamp-2 text-sm font-semibold leading-snug text-[color:var(--text)]">
+          <Link
+            href={agentPath(agent.slug)}
+            className="hover:text-[color:var(--gold-bright)] focus-visible:text-[color:var(--gold-bright)]"
+          >
+            {agent.title}
+          </Link>
+        </h4>
+        {agent.status === "role-pending" ? (
+          <p className="mt-0.5 text-[11px] font-semibold leading-none text-[color:var(--gold-bright)]">
+            {statusLabel("role-pending")}
+          </p>
+        ) : null}
+      </div>
+      <p data-card-blurb="" className="mt-1 h-10 line-clamp-2 text-xs leading-snug text-[color:var(--text-muted)]">
         {agent.cardBlurb ?? agent.summary}
       </p>
       <Link
@@ -152,7 +156,7 @@ export default function AgentCatalog() {
             <p className="mt-1 max-w-xl text-sm text-[color:var(--text-muted)] md:mx-auto md:text-center">
               Not assigned to a branch.
             </p>
-            <ul className="mt-4 flex flex-col items-start gap-3 md:flex-row md:flex-wrap md:justify-center">
+            <ul className="mt-4 flex flex-col items-stretch gap-4 md:flex-row md:flex-wrap md:justify-center md:gap-6">
               {more.map((agent) => (
                 <li key={agent.slug} id={agent.slug}>
                   <AgentKitCard agent={agent} selected={selectedSet.has(agent.slug)} onToggle={toggle} />

@@ -189,7 +189,7 @@ export function unassignedAgents(): Agent[] {
   return AGENTS.filter((agent) => agent.parent == null && !AGENTS.some((child) => child.parent === agent.slug));
 }
 
-export const AGENTS: readonly Agent[] = [
+const AGENT_ROSTER: readonly Agent[] = [
   {
     // No public summary in the 18. Existing Nov 27 verified one-line blurb is kept. Longer does/weekOne/connectorNote left out as recipe-level. Still labeled pending Mark's approval.
     slug: "app-builder",
@@ -490,8 +490,14 @@ export const AGENTS: readonly Agent[] = [
     tier: "pending",
     summary: "Role to be decided. The Nov 27 audit left this unconfirmed and asked Mark to choose the role.",
     cardBlurb: "Role to be decided.",
-  }
+  },
 ];
+
+/** Face photo for every kit. Files are 512×512 transparent PNGs. */
+export const AGENTS: readonly Agent[] = AGENT_ROSTER.map((agent) => ({
+  ...agent,
+  photo: `/agents/faces/${agent.slug}.png`,
+}));
 
 /** Old Nov 27 slugs and retired names. Permanent redirects to the current roster. */
 export const RETIRED_SLUG_REDIRECTS: readonly { from: string; to: string }[] = [

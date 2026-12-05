@@ -115,7 +115,7 @@ export default function AgentsALaCartePage() {
           </a>
           <a
             href="#offer-ladder"
-            className="inline-flex w-fit items-center text-sm font-semibold text-[color:var(--electric-bright)] underline-offset-4 hover:underline sm:min-h-10 sm:rounded-full sm:border sm:border-[color:var(--line)] sm:px-4 sm:text-[color:var(--text)] sm:no-underline"
+            className="inline-flex min-h-10 w-fit items-center justify-center rounded-full border border-[color:var(--line)] px-4 text-sm font-semibold text-[color:var(--text)] no-underline"
           >
             See your path from one kit to a full AI department
           </a>

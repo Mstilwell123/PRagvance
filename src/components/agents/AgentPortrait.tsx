@@ -499,6 +499,7 @@ export default function AgentPortrait({
   const sizes = size === "detail" ? "(min-width: 768px) 176px, 144px" : size === "mark" ? "80px" : "112px";
 
   if (photo) {
+    const radius = size === "detail" ? "rounded-[28px] md:rounded-[36px]" : "rounded-[16px]";
     return (
       <Image
         src={photo}
@@ -506,7 +507,7 @@ export default function AgentPortrait({
         width={512}
         height={512}
         sizes={sizes}
-        className={`${dim} shrink-0 object-contain`}
+        className={`${dim} ${radius} shrink-0 object-cover object-center`}
       />
     );
   }
