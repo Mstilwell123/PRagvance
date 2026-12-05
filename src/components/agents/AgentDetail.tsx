@@ -7,7 +7,6 @@ import {
   DRAFT_APPROVAL_LABEL,
   TIERS,
   agentCanonical,
-  statusLabel,
   type Agent,
 } from "@/lib/agents-a-la-carte";
 
@@ -69,11 +68,6 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
                 <p className="inline-flex rounded-full border border-[color:var(--line)] px-3 py-1 text-sm font-semibold text-[color:var(--gold-bright)]">
                   {DRAFT_APPROVAL_LABEL}
                 </p>
-                {agent.status === "role-pending" ? (
-                  <p className="inline-flex rounded-full border border-[color:var(--line)] px-3 py-1 text-sm font-semibold text-[color:var(--gold-bright)]">
-                    {statusLabel("role-pending")}
-                  </p>
-                ) : null}
               </div>
             </div>
           </header>

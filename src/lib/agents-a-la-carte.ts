@@ -488,8 +488,8 @@ const AGENT_ROSTER: readonly Agent[] = [
     title: "MediaBot",
     status: "role-pending",
     tier: "pending",
-    summary: "Role to be decided. The Nov 27 audit left this unconfirmed and asked Mark to choose the role.",
-    cardBlurb: "Role to be decided.",
+    summary: "Turn your business news into a short, branded video update.",
+    cardBlurb: "Turn your business news into a short, branded video update.",
   },
 ];
 

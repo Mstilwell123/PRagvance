@@ -130,7 +130,8 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.match(html, /Get your time back from managing your AI team/);
   assert.match(html, /Look and sound professional on every OBS Studio recording/);
   assert.match(html, /first-slice brief/);
-  assert.match(html, /Role to be decided/);
+  assert.match(html, /Turn your business news into a short, branded video update/);
+  assert.equal(html.includes("Role to be decided"), false);
   assert.equal(html.includes("Monday brief"), false);
   assert.equal(html.includes("Coming Soon"), false);
   assert.equal(html.includes(DRAFT_APPROVAL_LABEL), false);
@@ -222,7 +223,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   );
   assert.match(news, /MediaBot/);
   assert.equal(news.includes("News Curator"), false);
-  assert.match(news, /Role to be decided/);
+  assert.match(news, /Turn your business news into a short, branded video update/);
   assert.equal(draftLabelCount(news), 1);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);

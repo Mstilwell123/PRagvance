@@ -10,7 +10,6 @@ import {
   agentPath,
   agentsOnBranch,
   mindMapRoot,
-  statusLabel,
   unassignedAgents,
   type Agent,
 } from "@/lib/agents-a-la-carte";
@@ -55,27 +54,20 @@ function AgentKitCard({
           <span aria-hidden="true">{selected ? "X" : ""}</span>
         </button>
       </div>
-      <div className="mt-2 h-12">
-        <h4 className="line-clamp-2 text-sm font-semibold leading-snug text-[color:var(--text)]">
-          <Link
-            href={agentPath(agent.slug)}
-            className="hover:text-[color:var(--gold-bright)] focus-visible:text-[color:var(--gold-bright)]"
-          >
-            {agent.title}
-          </Link>
-        </h4>
-        {agent.status === "role-pending" ? (
-          <p className="mt-0.5 text-[11px] font-semibold leading-none text-[color:var(--gold-bright)]">
-            {statusLabel("role-pending")}
-          </p>
-        ) : null}
-      </div>
-      <p data-card-blurb="" className="mt-1 h-10 line-clamp-2 text-xs leading-snug text-[color:var(--text-muted)]">
+      <h4 className="mt-2 text-sm font-semibold leading-snug text-[color:var(--text)]">
+        <Link
+          href={agentPath(agent.slug)}
+          className="hover:text-[color:var(--gold-bright)] focus-visible:text-[color:var(--gold-bright)]"
+        >
+          {agent.title}
+        </Link>
+      </h4>
+      <p data-card-blurb="" className="mt-1 text-xs leading-snug text-[color:var(--text-muted)]">
         {agent.cardBlurb ?? agent.summary}
       </p>
       <Link
         href={agentPath(agent.slug)}
-        className="mt-auto inline-flex pt-2 text-xs font-semibold text-[color:var(--electric-bright)]"
+        className="mt-auto inline-flex pt-3 text-xs font-semibold text-[color:var(--electric-bright)]"
       >
         View this agent
       </Link>
