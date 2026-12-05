@@ -11,6 +11,7 @@ Pragvance helps you staff a Grok Bot department — roles, skills, tools, routin
 - Pricing: https://pragvance.ai/pricing
 - AI Assessment: https://pragvance.ai/assessment
 - Apps & Saas: https://pragvance.ai/apps
+- Agents a la Carte (draft): https://www.pragvance.ai/agents-a-la-carte
 - Contact: https://pragvance.ai/contact
 
 ## Offers
@@ -20,6 +21,8 @@ Pragvance helps you staff a Grok Bot department — roles, skills, tools, routin
   Paid as a $2,500 non-refundable deposit and $2,500 at handover in week 4.
 - One-on-one consultation: see https://pragvance.ai/pricing
 - AI Assessment: free readiness assessment at /assessment
+- Agents a la Carte (draft, not public yet): $99 one-time Grok Bot kit per agent — https://www.pragvance.ai/agents-a-la-carte
+  That $99 is a 30-day credit toward AI Workforce by Pragvance on Skool or Done-for-You. Optional live setup call is $199–$249. A single agent is not a monthly hosted plan. Kit checkout is not open. Twenty kits are listed as one set; most descriptions are still draft.
 - Apps: portfolio including MinutesIntel.ai (https://minutesintel.ai); custom builds via contact
 
 ## Contact
