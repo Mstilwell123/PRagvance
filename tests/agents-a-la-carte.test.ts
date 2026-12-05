@@ -102,7 +102,10 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   const html = renderToStaticMarkup(createElement(HubPage));
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.equal(html.includes(ALACARTE_HEADLINE), true);
-  assert.match(html, /Practical AI\. Built to advance your business\./);
+  assert.match(html, /Agents à la Carte/);
+  assert.match(html, /Each kit is a one-time \$99 Grok Bot agent you install on your own account\./);
+  assert.equal(html.includes("Placeholder button"), false);
+  assert.equal(html.includes("The 20 agent kits"), true);
   assert.match(html, /Draft preview/);
   assert.match(html, /\$99 one-time kit/);
   assert.match(html, /AI Workforce by Pragvance on Skool/);
@@ -126,9 +129,10 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.equal(html.includes("Coming Soon"), false);
   // Label shows once per page (no per-card repeats).
   assert.equal(draftLabelCount(html), 1);
-  for (const label of ["Single-task specialists", "Sales and marketing specialists", "Coordination agents", "Builders"]) {
-    assert.ok(html.includes(label), label);
-  }
+  assert.match(html, /More agents/);
+  assert.match(html, /Not assigned to a branch/);
+  assert.equal(html.includes("Donna"), false);
+  assert.equal(html.toLowerCase().includes("replace your team"), false);
   assert.match(html, /"@type":"ItemList"/);
   assert.match(html, /"numberOfItems":20/);
   assert.match(html, /"@type":"Product"/);
@@ -176,6 +180,11 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS.find((agent) => agent.slug === "tiktokbot")?.status, "draft");
   assert.equal(AGENTS[0].status, "draft");
   assert.equal(AGENTS[19].status, "role-pending");
+  assert.equal(AGENTS.find((agent) => agent.slug === "chief-of-staff")?.parent, undefined);
+  assert.equal(AGENTS.find((agent) => agent.slug === "coo")?.parent, "chief-of-staff");
+  assert.equal(AGENTS.find((agent) => agent.slug === "bot-builder")?.parent, "chief-of-staff");
+  assert.equal(AGENTS.find((agent) => agent.slug === "opportunity-analyst")?.parent, "chief-of-staff");
+  assert.equal(AGENTS.filter((agent) => agent.parent).length, 3);
   assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 19);
   assert.deepEqual(
     generateStaticParams().map((item) => item.slug),

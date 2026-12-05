@@ -23,10 +23,13 @@ const btnGold =
 export default function OfferLadder({
   agent,
   kitCheckout = "placeholder",
+  kitNote = true,
 }: {
   agent?: Agent;
   /** "closed" replaces the kit button with a plain sentence. Other pages keep the placeholder. */
   kitCheckout?: "placeholder" | "closed";
+  /** Hub hides the placeholder note. Detail pages keep it. */
+  kitNote?: boolean;
 }) {
   const tier = agent ? TIERS[agent.tier] : undefined;
   const lead = (template: string | undefined) =>
@@ -62,7 +65,7 @@ export default function OfferLadder({
             {kitCheckout === "closed" ? (
               <p className="text-sm leading-relaxed text-[color:var(--text-muted)]">Checkout isn&apos;t open yet.</p>
             ) : (
-              <KitCtaPlaceholder />
+              <KitCtaPlaceholder note={kitNote} />
             )}
           </div>
         </li>

@@ -144,9 +144,40 @@ export type Agent = {
   audience?: string;
   /** Ladder and hub grouping. */
   tier: AgentTier;
+  /**
+   * Mind-map parent slug. Set this one field to move an agent onto a branch.
+   * Omit it for the root, and for agents Mark has not assigned yet — those
+   * stay in the neutral More agents group.
+   */
+  parent?: string;
   /** Short buyer note (a softening caveat or a setup requirement). */
   note?: string;
 };
+
+/** Sibling order for the branches Mark has named. Later branches follow roster order. */
+const NAMED_BRANCH_ORDER = ["coo", "bot-builder", "opportunity-analyst"];
+
+export function mindMapRoot(): Agent | undefined {
+  return AGENTS.find((agent) => agent.parent == null && AGENTS.some((child) => child.parent === agent.slug));
+}
+
+export function agentsOnBranch(parentSlug: string): Agent[] {
+  return AGENTS.filter((agent) => agent.parent === parentSlug)
+    .slice()
+    .sort((a, b) => {
+      const ai = NAMED_BRANCH_ORDER.indexOf(a.slug);
+      const bi = NAMED_BRANCH_ORDER.indexOf(b.slug);
+      const ar = ai === -1 ? NAMED_BRANCH_ORDER.length : ai;
+      const br = bi === -1 ? NAMED_BRANCH_ORDER.length : bi;
+      if (ar !== br) return ar - br;
+      return AGENTS.indexOf(a) - AGENTS.indexOf(b);
+    });
+}
+
+/** Agents with no parent and no children. Shown under the root, not on a branch. */
+export function unassignedAgents(): Agent[] {
+  return AGENTS.filter((agent) => agent.parent == null && !AGENTS.some((child) => child.parent === agent.slug));
+}
 
 export const AGENTS: readonly Agent[] = [
   {
@@ -235,6 +266,7 @@ export const AGENTS: readonly Agent[] = [
     title: "COO",
     status: "draft",
     tier: "coordination",
+    parent: "chief-of-staff",
     summary: "Know whether what you ask for gets finished, and hear about it when it's done.",
     outcomes: [
       "Your direction is tracked as work, so instructions are less likely to get lost.",
@@ -250,6 +282,7 @@ export const AGENTS: readonly Agent[] = [
     title: "Opportunity Analyst",
     status: "draft",
     tier: "specialist",
+    parent: "chief-of-staff",
     summary: "Turn the reports, ideas and market noise you collect into your best next ways to make money.",
     outcomes: [
       "You know which opportunities are worth chasing first, and why.",
@@ -410,6 +443,7 @@ export const AGENTS: readonly Agent[] = [
     title: "Bot Builder",
     status: "draft",
     tier: "builder",
+    parent: "chief-of-staff",
     summary: "Get dependable Grok Bot helpers that each do one job well, without learning to design them.",
     outcomes: [
       "Describe what you need and get a finished helper, not a setup project.",
