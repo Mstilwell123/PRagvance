@@ -40,7 +40,7 @@ function AgentKitCard({
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <AgentPortrait slug={agent.slug} title={agent.title} size="mark" />
+        <AgentPortrait slug={agent.slug} title={agent.title} size="mark" photo={agent.photo} />
         <button
           type="button"
           aria-pressed={selected}

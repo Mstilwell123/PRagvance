@@ -157,6 +157,11 @@ export type Agent = {
   parent?: string;
   /** Short buyer note (a softening caveat or a setup requirement). */
   note?: string;
+  /**
+   * Optional face photo: a 512×512 transparent PNG served from
+   * /agents/faces/<slug>.png. Omit to keep the drawn illustration.
+   */
+  photo?: string;
 };
 
 /** Sibling order for the branches Mark has named. Later branches follow roster order. */

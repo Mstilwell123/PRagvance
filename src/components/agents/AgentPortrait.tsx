@@ -1,5 +1,8 @@
+import Image from "next/image";
+
 /**
  * Original geometric portraits. These are role badges, not likenesses of real or fictional people.
+ * A `photo` (512×512 transparent PNG) replaces the drawing and sits on the card with no frame.
  */
 
 type HairStyle =
@@ -482,15 +485,31 @@ export default function AgentPortrait({
   slug,
   title,
   size = "card",
+  photo,
 }: {
   slug: string;
   title: string;
   size?: "card" | "detail" | "mark";
+  /** Public path such as /agents/faces/<slug>.png. Falls back to the illustration. */
+  photo?: string;
 }) {
   const spec = PORTRAITS[slug] ?? PORTRAITS["chief-of-staff"];
   const dim =
     size === "detail" ? "h-36 w-36 md:h-44 md:w-44" : size === "mark" ? "h-20 w-20" : "h-28 w-28";
-  const gradId = `agent-portrait-${slug}`;
+  const sizes = size === "detail" ? "(min-width: 768px) 176px, 144px" : size === "mark" ? "80px" : "112px";
+
+  if (photo) {
+    return (
+      <Image
+        src={photo}
+        alt={title}
+        width={512}
+        height={512}
+        sizes={sizes}
+        className={`${dim} shrink-0 object-contain`}
+      />
+    );
+  }
 
   return (
     <svg
@@ -501,24 +520,6 @@ export default function AgentPortrait({
       role="img"
       aria-label={`${title} illustration`}
     >
-      <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={spec.from} />
-          <stop offset="1" stopColor={spec.to} />
-        </linearGradient>
-      </defs>
-      <rect width="160" height="160" rx="32" fill={`url(#${gradId})`} />
-      <rect
-        x="7"
-        y="7"
-        width="146"
-        height="146"
-        rx="28"
-        fill="none"
-        stroke="rgba(229,184,98,0.45)"
-        strokeWidth="1.5"
-      />
-      <circle cx="78" cy="78" r="46" fill="rgba(255,255,255,0.06)" />
       <path d="M30 158c8-38 26-52 48-52s40 14 48 52" fill={spec.shirt} />
       <rect x="68" y="96" width="20" height="16" rx="6" fill={spec.skin} />
       <circle cx="78" cy="74" r="26" fill={spec.skin} />

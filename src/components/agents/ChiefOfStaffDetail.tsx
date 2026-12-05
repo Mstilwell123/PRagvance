@@ -105,7 +105,7 @@ export default function ChiefOfStaffDetail() {
             </nav>
 
             <div className="mt-5 flex items-center gap-4">
-              <AgentPortrait slug="chief-of-staff" title="Chief of Staff" size="mark" />
+              <AgentPortrait slug="chief-of-staff" title="Chief of Staff" size="mark" photo={agent?.photo} />
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
                   {ALACARTE_NAV_LABEL}

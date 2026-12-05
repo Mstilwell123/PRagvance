@@ -57,11 +57,7 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
 
         <div className="max-w-3xl">
           <header className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
-            <AgentPortrait
-              slug={agent.slug}
-              title={agent.title}
-              size="detail"
-            />
+            <AgentPortrait slug={agent.slug} title={agent.title} size="detail" photo={agent.photo} />
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
                 {ALACARTE_NAV_LABEL} · {tier.label}
