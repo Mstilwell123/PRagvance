@@ -115,7 +115,7 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.match(html, /\$5,000/);
   assert.match(html, /\$199–\$249/);
   assert.match(html, /Get the \$99 kit/);
-  assert.match(html, /Checkout opens soon/);
+  assert.equal(html.includes("Checkout opens soon"), false);
   assert.equal(html.includes("checkout not open"), false);
   assert.equal(html.includes("not connected to Stripe"), false);
   assert.equal(html.includes("Checkout isn't open yet"), false);

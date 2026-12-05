@@ -96,7 +96,7 @@ export default function AgentCatalog() {
   return (
     <div>
       <h2 className="sr-only">The 20 agent kits</h2>
-      <div className="panel flex flex-col gap-1 px-4 py-2 sm:h-14 sm:flex-row sm:items-center sm:justify-between">
+      <div className="panel flex items-center px-4 py-2">
         <p className="text-[13px] leading-5 text-[color:var(--text)] sm:text-sm" aria-live="polite">
           <span className="font-semibold">{count} selected</span>
           <span className="text-[color:var(--text-muted)]">
@@ -104,14 +104,6 @@ export default function AgentCatalog() {
             · Total {formatUsd(total)} · {KIT_PRICE.amount} one-time per kit
           </span>
         </p>
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          className="inline-flex h-9 w-fit cursor-not-allowed items-center justify-center self-start rounded-full bg-[color:var(--gold)] px-4 text-sm font-semibold text-[#08111d] opacity-70 sm:self-auto"
-        >
-          Checkout opens soon
-        </button>
       </div>
 
       {root ? (
