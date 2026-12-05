@@ -485,14 +485,22 @@ export default function AgentPortrait({
 }: {
   slug: string;
   title: string;
-  size?: "card" | "detail";
+  size?: "card" | "detail" | "mark";
 }) {
   const spec = PORTRAITS[slug] ?? PORTRAITS["chief-of-staff"];
-  const dim = size === "detail" ? "h-36 w-36 md:h-44 md:w-44" : "h-28 w-28";
+  const dim =
+    size === "detail" ? "h-36 w-36 md:h-44 md:w-44" : size === "mark" ? "h-20 w-20" : "h-28 w-28";
   const gradId = `agent-portrait-${slug}`;
 
   return (
-    <svg viewBox="0 0 160 160" className={`${dim} shrink-0`} role="img" aria-label={`${title} illustration`}>
+    <svg
+      viewBox="0 0 160 160"
+      width={160}
+      height={160}
+      className={`${dim} shrink-0`}
+      role="img"
+      aria-label={`${title} illustration`}
+    >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={spec.from} />

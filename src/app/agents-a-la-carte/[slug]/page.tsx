@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AgentDetail from "@/components/agents/AgentDetail";
+import ChiefOfStaffDetail from "@/components/agents/ChiefOfStaffDetail";
 import {
   AGENTS,
   ALACARTE_INDEXABLE,
@@ -9,6 +10,7 @@ import {
   agentBySlug,
   agentCanonical,
 } from "@/lib/agents-a-la-carte";
+import { chiefOfStaffMetadata } from "@/lib/chief-of-staff-page";
 
 export const dynamicParams = false;
 
@@ -26,6 +28,7 @@ export async function generateMetadata({
   if (!agent) {
     return { title: "Agent | Pragvance", robots: { index: false, follow: false } };
   }
+  if (agent.slug === "chief-of-staff") return chiefOfStaffMetadata();
   const description = `${DRAFT_APPROVAL_LABEL}. ${agent.summary}`;
   const canonical = agentCanonical(agent.slug);
   return {
@@ -56,5 +59,6 @@ export default async function AgentDetailPage({
   const { slug } = await params;
   const agent = agentBySlug(slug);
   if (!agent) notFound();
+  if (agent.slug === "chief-of-staff") return <ChiefOfStaffDetail />;
   return <AgentDetail agent={agent} />;
 }

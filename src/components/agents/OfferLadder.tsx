@@ -20,7 +20,14 @@ const btnGold =
  * With an agent, each rung opens with the agent's tier wording; prices and
  * terms stay identical on every page.
  */
-export default function OfferLadder({ agent }: { agent?: Agent }) {
+export default function OfferLadder({
+  agent,
+  kitCheckout = "placeholder",
+}: {
+  agent?: Agent;
+  /** "closed" replaces the kit button with a plain sentence. Other pages keep the placeholder. */
+  kitCheckout?: "placeholder" | "closed";
+}) {
   const tier = agent ? TIERS[agent.tier] : undefined;
   const lead = (template: string | undefined) =>
     tier && agent && template ? (
@@ -52,7 +59,11 @@ export default function OfferLadder({ agent }: { agent?: Agent }) {
             Installed on your own Grok Bot account. {KIT_PRICE.credit}
           </p>
           <div className="mt-auto pt-6">
-            <KitCtaPlaceholder />
+            {kitCheckout === "closed" ? (
+              <p className="text-sm leading-relaxed text-[color:var(--text-muted)]">Checkout isn&apos;t open yet.</p>
+            ) : (
+              <KitCtaPlaceholder />
+            )}
           </div>
         </li>
         <li className="panel flex flex-col p-6" aria-labelledby="ladder-skool">
