@@ -92,93 +92,75 @@ export default function AgentCatalog() {
 
   return (
     <div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h2 className="text-2xl font-semibold text-[color:var(--text)] md:text-4xl">The 20 agent kits</h2>
-        <p className="text-sm text-[color:var(--text-muted)]">
-          Chief of Staff at the center, with named branches underneath
+      <h2 className="sr-only">The 20 agent kits</h2>
+      <div className="panel flex flex-col gap-1 px-4 py-2 sm:h-14 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[13px] leading-5 text-[color:var(--text)] sm:text-sm" aria-live="polite">
+          <span className="font-semibold">{count} selected</span>
+          <span className="text-[color:var(--text-muted)]">
+            {" "}
+            · Total {formatUsd(total)} · {KIT_PRICE.amount} one-time per kit
+          </span>
         </p>
-      </div>
-      <p className="mt-4 max-w-3xl text-[color:var(--text-muted)]">
-        Every kit will be a $99 one-time install on your own account. Checkout is not open. Each card
-        leads with the result you get. Open a kit to see who it&apos;s for and how it steps up to
-        Skool or Done-for-You.
-      </p>
-
-      <div className="panel mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold text-[color:var(--text)]" aria-live="polite">
-            {count} selected
-          </p>
-          <p className="mt-1 text-sm text-[color:var(--text-muted)]" aria-live="polite">
-            Total {formatUsd(total)} · {KIT_PRICE.amount} one-time per kit
-          </p>
-        </div>
-        <div className="flex flex-col items-start gap-2">
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-center text-sm font-semibold text-[#08111d] opacity-70"
-          >
-            Checkout — not connected to Stripe
-          </button>
-          <p className="text-xs text-[color:var(--text-muted)]">
-            No payment link is attached. Checkout is not open.
-          </p>
-        </div>
+        <button
+          type="button"
+          disabled
+          aria-disabled="true"
+          className="inline-flex h-9 w-fit cursor-not-allowed items-center justify-center self-start rounded-full bg-[color:var(--gold)] px-4 text-sm font-semibold text-[#08111d] opacity-70 sm:self-auto"
+        >
+          Checkout — not connected to Stripe
+        </button>
       </div>
 
       {root ? (
-        <div className="mt-10">
+        <div className="mt-8" id="agent-map">
           <div className="flex justify-center">
             <AgentKitCard agent={root} selected={selectedSet.has(root.slug)} onToggle={toggle} root />
           </div>
-          <div aria-hidden="true" className="mx-auto h-6 w-px bg-[color:var(--gold)]" />
-          <div className="ml-1 border-l border-[color:var(--gold)] pl-4 md:ml-0 md:border-0 md:pl-0">
-            <ul className="relative flex flex-col items-start gap-4 md:grid md:grid-cols-3 md:justify-items-center md:gap-8">
-              <li
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-0 hidden h-px w-2/3 -translate-x-1/2 bg-[color:var(--gold)] md:block"
-              />
-              {branches.map((agent) => (
-                <li key={agent.slug} id={agent.slug} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-4 top-8 h-px w-4 bg-[color:var(--gold)] md:left-1/2 md:top-0 md:h-6 md:w-px md:-translate-x-1/2"
-                  />
-                  <div className="md:pt-6">
-                    <AgentKitCard agent={agent} selected={selectedSet.has(agent.slug)} onToggle={toggle} />
-                  </div>
+          <div className="relative h-6" aria-hidden="true">
+            <span className="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-[color:var(--gold)]" />
+            <span className="absolute bottom-0 left-3 right-1/2 h-0.5 bg-[color:var(--gold)] md:hidden" />
+          </div>
+          <ul className="relative ml-3 flex flex-col md:ml-0 md:grid md:grid-cols-3 md:justify-items-center md:gap-8">
+            <li
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-0 hidden h-0.5 w-2/3 -translate-x-1/2 bg-[color:var(--gold)] md:block"
+            />
+            {branches.map((agent, index) => (
+              <li key={agent.slug} id={agent.slug} className="relative pb-4 pl-6 md:pb-0 md:pl-0 md:pt-6">
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 top-0 w-0.5 bg-[color:var(--gold)] md:hidden ${
+                    index < branches.length - 1 ? "h-full" : "h-8"
+                  }`}
+                />
+                <span aria-hidden="true" className="absolute left-0 top-8 h-0.5 w-6 bg-[color:var(--gold)] md:hidden" />
+                <span
+                  aria-hidden="true"
+                  className="absolute left-1/2 top-0 hidden h-6 w-0.5 -translate-x-1/2 bg-[color:var(--gold)] md:block"
+                />
+                <AgentKitCard agent={agent} selected={selectedSet.has(agent.slug)} onToggle={toggle} />
+              </li>
+            ))}
+          </ul>
+
+          <section className="mt-10 border-t border-[color:var(--line)] pt-8" aria-labelledby="more-agents-heading">
+            <h3
+              id="more-agents-heading"
+              className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--gold-bright)] md:text-center"
+            >
+              More agents
+            </h3>
+            <p className="mt-1 max-w-xl text-sm text-[color:var(--text-muted)] md:mx-auto md:text-center">
+              Not assigned to a branch.
+            </p>
+            <ul className="mt-4 flex flex-col items-start gap-3 md:flex-row md:flex-wrap md:justify-center">
+              {more.map((agent) => (
+                <li key={agent.slug} id={agent.slug}>
+                  <AgentKitCard agent={agent} selected={selectedSet.has(agent.slug)} onToggle={toggle} />
                 </li>
               ))}
             </ul>
-
-            <div aria-hidden="true" className="mx-auto mt-2 hidden h-8 w-px bg-[color:var(--gold)] md:block" />
-
-            <section className="relative mt-5 md:mt-0" aria-labelledby="more-agents-heading">
-              <span aria-hidden="true" className="absolute -left-4 top-3 h-px w-4 bg-[color:var(--gold)] md:hidden" />
-              <h3
-                id="more-agents-heading"
-                className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--gold-bright)] md:text-center"
-              >
-                More agents
-              </h3>
-              <p className="mt-1 max-w-xl text-sm text-[color:var(--text-muted)] md:mx-auto md:text-center">
-                Not assigned to a branch.
-              </p>
-              <ul className="mt-4 flex flex-col items-start gap-3 border-l border-[color:var(--gold)] pl-4 md:flex-row md:flex-wrap md:justify-center md:border-0 md:pl-0">
-                {more.map((agent) => (
-                  <li key={agent.slug} id={agent.slug} className="relative">
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-4 top-8 h-px w-4 bg-[color:var(--gold)] md:hidden"
-                    />
-                    <AgentKitCard agent={agent} selected={selectedSet.has(agent.slug)} onToggle={toggle} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
+          </section>
         </div>
       ) : null}
     </div>

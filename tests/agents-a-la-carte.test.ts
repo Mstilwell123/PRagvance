@@ -102,7 +102,10 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   const html = renderToStaticMarkup(createElement(HubPage));
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.equal(html.includes(ALACARTE_HEADLINE), true);
-  assert.match(html, /Practical AI\. Built to advance your business\./);
+  assert.match(html, /Agents à la Carte/);
+  assert.match(html, /Each kit is a one-time \$99 Grok Bot agent you install on your own account\./);
+  assert.equal(html.includes("Placeholder button"), false);
+  assert.equal(html.includes("The 20 agent kits"), true);
   assert.match(html, /Draft preview/);
   assert.match(html, /\$99 one-time kit/);
   assert.match(html, /AI Workforce by Pragvance on Skool/);

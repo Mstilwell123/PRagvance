@@ -10,7 +10,6 @@ import {
   ALACARTE_NAV_LABEL,
   ALACARTE_OG_IMAGE,
   DRAFT_APPROVAL_LABEL,
-  KIT_PRICE,
   agentCanonical,
 } from "@/lib/agents-a-la-carte";
 import { SITE } from "@/lib/site";
@@ -38,9 +37,6 @@ export const metadata: Metadata = {
     images: [ALACARTE_OG_IMAGE],
   },
 };
-
-const btnGhost =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-[color:var(--line)] px-6 py-3 text-sm font-semibold text-[color:var(--text)] transition hover:bg-[color:var(--bg-panel)]";
 
 export default function AgentsALaCartePage() {
   const itemList = {
@@ -100,27 +96,33 @@ export default function AgentsALaCartePage() {
         </p>
       </div>
 
-      <section className="section-pad mx-auto max-w-6xl py-12 md:py-20">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
-          {ALACARTE_NAV_LABEL}
-        </p>
-        <h1 className="mt-3 max-w-4xl text-3xl font-semibold leading-tight text-[color:var(--text)] md:text-5xl">
-          {ALACARTE_HEADLINE}
+      <section className="section-pad mx-auto max-w-6xl pb-16">
+        <div className="pt-12 pb-12">
+        <h1 className="flex flex-col items-start gap-1 md:flex-row md:flex-wrap md:items-baseline md:gap-x-4">
+          <span className="text-[30px] font-semibold leading-none text-[color:var(--text)] md:text-[40px]">
+            Agents à la Carte
+          </span>
+          <span className="text-[22px] font-medium leading-snug text-[color:var(--text-muted)] md:text-2xl">
+            {ALACARTE_HEADLINE}
+          </span>
         </h1>
-        <p className="mt-4 max-w-3xl text-[color:var(--text-muted)] md:text-lg">
-          Each kit is a one-time {KIT_PRICE.amount} Grok Bot agent you install on your own account.{" "}
-          {KIT_PRICE.credit} {SITE.tagline}
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[color:var(--text-muted)] md:text-base">
+          Each kit is a one-time $99 Grok Bot agent you install on your own account. The $99 also becomes a
+          30-day credit toward AI Workforce by Pragvance or Done-for-You.
         </p>
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
-          <KitCtaPlaceholder />
-          <a href="#offer-ladder" className={btnGhost}>
+        <div className="mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <KitCtaPlaceholder note={false} />
+          <a
+            href="#offer-ladder"
+            className="inline-flex w-fit items-center text-sm font-semibold text-[color:var(--electric-bright)] underline-offset-4 hover:underline sm:min-h-10 sm:rounded-full sm:border sm:border-[color:var(--line)] sm:px-4 sm:text-[color:var(--text)] sm:no-underline"
+          >
             See your path from one kit to a full AI department
           </a>
         </div>
-      </section>
-
-      <section id="kits" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
-        <AgentCatalog />
+        </div>
+        <div id="kits" className="-mt-4 scroll-mt-24">
+          <AgentCatalog />
+        </div>
       </section>
 
       <section
@@ -128,7 +130,7 @@ export default function AgentsALaCartePage() {
         className="border-y border-[color:var(--line)] bg-[color:var(--bg-space)]"
       >
         <div className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
-          <OfferLadder />
+          <OfferLadder kitNote={false} />
         </div>
       </section>
 
