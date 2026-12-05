@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import AgentPortrait from "@/components/agents/AgentPortrait";
 import {
+  ALACARTE_MAP_INTRO,
   KIT_PRICE,
   agentPath,
   agentsOnBranch,
@@ -42,7 +43,7 @@ function AgentKitCard({
         <button
           type="button"
           aria-pressed={selected}
-          aria-label={selected ? `Remove ${agent.title} from selection` : `Select ${agent.title} for checkout`}
+          aria-label={selected ? `Remove ${agent.title} from selection` : `Select ${agent.title}`}
           onClick={() => onToggle(agent.slug)}
           className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border text-lg font-semibold leading-none ${
             selected
@@ -64,7 +65,9 @@ function AgentKitCard({
       {agent.status === "role-pending" ? (
         <p className="mt-1 text-[11px] font-semibold text-[color:var(--gold-bright)]">{statusLabel("role-pending")}</p>
       ) : null}
-      <p className="mt-1 line-clamp-1 text-xs leading-snug text-[color:var(--text-muted)]">{agent.summary}</p>
+      <p data-card-blurb="" className="mt-1 line-clamp-2 text-xs leading-snug text-[color:var(--text-muted)]">
+        {agent.cardBlurb ?? agent.summary}
+      </p>
       <Link
         href={agentPath(agent.slug)}
         className="mt-auto inline-flex pt-2 text-xs font-semibold text-[color:var(--electric-bright)]"
@@ -107,12 +110,13 @@ export default function AgentCatalog() {
           aria-disabled="true"
           className="inline-flex h-9 w-fit cursor-not-allowed items-center justify-center self-start rounded-full bg-[color:var(--gold)] px-4 text-sm font-semibold text-[#08111d] opacity-70 sm:self-auto"
         >
-          Checkout — not connected to Stripe
+          Checkout opens soon
         </button>
       </div>
 
       {root ? (
         <div className="mt-8" id="agent-map">
+          <p className="mb-4 text-center text-sm leading-snug text-[color:var(--gold-bright)]">{ALACARTE_MAP_INTRO}</p>
           <div className="flex justify-center">
             <AgentKitCard agent={root} selected={selectedSet.has(root.slug)} onToggle={toggle} root />
           </div>

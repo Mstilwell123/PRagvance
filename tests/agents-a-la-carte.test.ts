@@ -45,7 +45,7 @@ const ROSTER = [
   ["subscript", "Subscript", "draft"],
   ["tiktokbot", "TikTokBot", "draft"],
   ["bot-builder", "Bot Builder", "draft"],
-  ["news-curator", "News Curator", "role-pending"],
+  ["news-curator", "MediaBot", "role-pending"],
 ] as const;
 
 const REMOVED = ["Hack Bot", "AI Video Producer", "Business Skills", "AppNanny"];
@@ -114,21 +114,25 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.match(html, /href="\/done-for-you"/);
   assert.match(html, /\$5,000/);
   assert.match(html, /\$199–\$249/);
-  assert.match(html, /Get the \$99 kit — checkout not open/);
+  assert.match(html, /Get the \$99 kit/);
+  assert.match(html, /Checkout opens soon/);
+  assert.equal(html.includes("checkout not open"), false);
+  assert.equal(html.includes("not connected to Stripe"), false);
+  assert.equal(html.includes("Checkout isn't open yet"), false);
   assert.equal(html.includes("stripe.com"), false);
   assert.equal(html.includes("/api/checkout"), false);
   assert.equal(html.includes("Coming Soon"), false);
   assert.equal(html.includes("Join the waitlist"), false);
   assert.equal(html.includes("not for sale yet"), false);
-  assert.equal(draftLabelCount(html) > 0, true);
+  assert.match(html, /Draft preview — not published\./);
+  assert.equal(draftLabelCount(html), 0);
   assert.match(html, /Get your time back from managing your AI team/);
   assert.match(html, /Look and sound professional on every OBS Studio recording/);
   assert.match(html, /first-slice brief/);
   assert.match(html, /Role to be decided/);
   assert.equal(html.includes("Monday brief"), false);
   assert.equal(html.includes("Coming Soon"), false);
-  // Label shows once per page (no per-card repeats).
-  assert.equal(draftLabelCount(html), 1);
+  assert.equal(html.includes(DRAFT_APPROVAL_LABEL), false);
   assert.match(html, /More agents/);
   assert.match(html, /Not assigned to a branch/);
   assert.equal(html.includes("Donna"), false);
@@ -215,7 +219,8 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   const news = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "news-curator" }) }),
   );
-  assert.match(news, /News Curator/);
+  assert.match(news, /MediaBot/);
+  assert.equal(news.includes("News Curator"), false);
   assert.match(news, /Role to be decided/);
   assert.equal(draftLabelCount(news), 1);
   assert.equal(news.toLowerCase().includes("newscast"), false);

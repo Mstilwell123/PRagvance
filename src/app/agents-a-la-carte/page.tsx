@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import AgentCatalog from "@/components/agents/AgentCatalog";
-import KitCtaPlaceholder from "@/components/agents/KitCtaPlaceholder";
 import OfferLadder from "@/components/agents/OfferLadder";
 import {
   AGENTS,
@@ -9,14 +8,13 @@ import {
   ALACARTE_INDEXABLE,
   ALACARTE_NAV_LABEL,
   ALACARTE_OG_IMAGE,
-  DRAFT_APPROVAL_LABEL,
   agentCanonical,
 } from "@/lib/agents-a-la-carte";
 import { SITE } from "@/lib/site";
 
 const TITLE = ALACARTE_NAV_LABEL;
 const DESCRIPTION =
-  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You. Draft preview, pending Mark's approval — kit checkout is not open.";
+  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You. Draft preview — not published.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -67,8 +65,8 @@ export default function AgentsALaCartePage() {
       priceCurrency: "USD",
       availability: "https://schema.org/PreOrder",
       url: ALACARTE_CANONICAL,
-      description:
-        "$99 one-time kit. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You. Checkout is not open.",
+        description:
+        "$99 one-time kit. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You.",
     },
   };
 
@@ -88,16 +86,14 @@ export default function AgentsALaCartePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kitProduct) }} />
 
       <div className="border-b border-[color:var(--line)] bg-[color:var(--bg-space)]">
-        <p className="section-pad mx-auto max-w-6xl py-3 text-sm text-[color:var(--text)]">
-          <span className="font-semibold text-[color:var(--gold-bright)]">Draft preview.</span> This
-          page is not published. Kit checkout is not open. All agent copy is {DRAFT_APPROVAL_LABEL}.
-          Eighteen kits use public summaries. App Builder keeps its earlier one-line blurb. News
-          Curator remains a role to be decided.
+        <p className="section-pad mx-auto max-w-6xl whitespace-nowrap py-3 text-sm text-[color:var(--text)]">
+          <span className="font-semibold text-[color:var(--gold-bright)]">Draft preview</span>
+          {" — not published."}
         </p>
       </div>
 
       <section className="section-pad mx-auto max-w-6xl pb-16">
-        <div className="pt-12 pb-12">
+        <div data-hero-block="" className="pt-12" style={{ paddingBottom: 48 }}>
         <h1 className="flex flex-col items-start gap-1 md:flex-row md:flex-wrap md:items-baseline md:gap-x-4">
           <span className="text-[30px] font-semibold leading-none text-[color:var(--text)] md:text-[40px]">
             Agents à la Carte
@@ -111,7 +107,12 @@ export default function AgentsALaCartePage() {
           30-day credit toward AI Workforce by Pragvance or Done-for-You.
         </p>
         <div className="mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-          <KitCtaPlaceholder note={false} />
+          <a
+            href="#kits"
+            className="inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-center text-sm font-semibold text-[#08111d] opacity-70"
+          >
+            Get the $99 kit
+          </a>
           <a
             href="#offer-ladder"
             className="inline-flex w-fit items-center text-sm font-semibold text-[color:var(--electric-bright)] underline-offset-4 hover:underline sm:min-h-10 sm:rounded-full sm:border sm:border-[color:var(--line)] sm:px-4 sm:text-[color:var(--text)] sm:no-underline"
@@ -130,7 +131,11 @@ export default function AgentsALaCartePage() {
         className="border-y border-[color:var(--line)] bg-[color:var(--bg-space)]"
       >
         <div className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
-          <OfferLadder kitNote={false} />
+          <OfferLadder
+            kitNote={false}
+            kitLabel="Get the $99 kit"
+            setupNote="A single price has not been set yet."
+          />
         </div>
       </section>
 

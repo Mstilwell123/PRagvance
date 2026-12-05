@@ -24,12 +24,18 @@ export default function OfferLadder({
   agent,
   kitCheckout = "placeholder",
   kitNote = true,
+  kitLabel,
+  setupNote,
 }: {
   agent?: Agent;
   /** "closed" replaces the kit button with a plain sentence. Other pages keep the placeholder. */
   kitCheckout?: "placeholder" | "closed";
   /** Hub hides the placeholder note. Detail pages keep it. */
   kitNote?: boolean;
+  /** Hub uses a label with no checkout wording. Detail pages keep the default. */
+  kitLabel?: string;
+  /** Hub can drop the checkout sentence. Detail pages keep the shared note. */
+  setupNote?: string;
 }) {
   const tier = agent ? TIERS[agent.tier] : undefined;
   const lead = (template: string | undefined) =>
@@ -65,7 +71,7 @@ export default function OfferLadder({
             {kitCheckout === "closed" ? (
               <p className="text-sm leading-relaxed text-[color:var(--text-muted)]">Checkout isn&apos;t open yet.</p>
             ) : (
-              <KitCtaPlaceholder note={kitNote} />
+              <KitCtaPlaceholder note={kitNote} label={kitLabel} />
             )}
           </div>
         </li>
@@ -109,7 +115,7 @@ export default function OfferLadder({
         <span className="font-semibold text-[color:var(--text)]">
           Optional live setup call, {SETUP_CALL_PRICE.range}.
         </span>{" "}
-        {SETUP_CALL_PRICE.note}
+        {setupNote ?? SETUP_CALL_PRICE.note}
       </p>
     </aside>
   );

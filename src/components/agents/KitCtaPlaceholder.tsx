@@ -4,14 +4,16 @@ const btnDisabled =
 export default function KitCtaPlaceholder({
   className,
   note = true,
+  label = "Get the $99 kit — checkout not open",
 }: {
   className?: string;
   note?: boolean;
+  label?: string;
 }) {
   return (
     <div className="flex flex-col items-start gap-2">
       <button type="button" disabled aria-disabled="true" className={className ?? btnDisabled}>
-        Get the $99 kit — checkout not open
+        {label}
       </button>
       {note ? (
         <p className="text-xs text-[color:var(--text-muted)]">
