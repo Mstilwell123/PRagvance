@@ -38,6 +38,7 @@ export default function OfferLadder({
   setupNote?: string;
 }) {
   const tier = agent ? TIERS[agent.tier] : undefined;
+  const resolvedSetupNote = setupNote ?? SETUP_CALL_PRICE.note;
   const lead = (template: string | undefined) =>
     tier && agent && template ? (
       <p className="mt-2 text-sm font-semibold leading-relaxed text-[color:var(--text)]">
@@ -114,8 +115,8 @@ export default function OfferLadder({
       <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[color:var(--text-muted)]">
         <span className="font-semibold text-[color:var(--text)]">
           Optional live setup call, {SETUP_CALL_PRICE.range}.
-        </span>{" "}
-        {setupNote ?? SETUP_CALL_PRICE.note}
+        </span>
+        {resolvedSetupNote ? <> {resolvedSetupNote}</> : null}
       </p>
     </aside>
   );

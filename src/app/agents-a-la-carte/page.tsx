@@ -92,7 +92,7 @@ export default function AgentsALaCartePage() {
         </p>
       </div>
 
-      <section className="section-pad mx-auto max-w-6xl pb-16">
+      <section className="section-pad mx-auto max-w-6xl pb-10">
         <div data-hero-block="" className="pt-12" style={{ paddingBottom: 48 }}>
         <h1 className="flex flex-col items-start gap-1 md:flex-row md:flex-wrap md:items-baseline md:gap-x-4">
           <span className="text-[30px] font-semibold leading-none text-[color:var(--text)] md:text-[40px]">
@@ -131,11 +131,7 @@ export default function AgentsALaCartePage() {
         className="border-y border-[color:var(--line)] bg-[color:var(--bg-space)]"
       >
         <div className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
-          <OfferLadder
-            kitNote={false}
-            kitLabel="Get the $99 kit"
-            setupNote="A single price has not been set yet."
-          />
+          <OfferLadder kitNote={false} kitLabel="Get the $99 kit" setupNote="" />
         </div>
       </section>
 

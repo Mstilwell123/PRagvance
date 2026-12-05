@@ -37,6 +37,8 @@ export const ALACARTE_CANONICAL = `https://www.pragvance.ai${ALACARTE_PATH}`;
 export const ALACARTE_NAV_LABEL = "Agents a la Carte";
 export const ALACARTE_HEADLINE = "Build your business with AI agents, $99 a piece";
 export const ALACARTE_MAP_INTRO = "These AI agents have skills baked in from months of hands-on builds.";
+export const ALACARTE_MAP_NOTE =
+  "Every agent has its own page and description. For help laying out what an agent does without giving too much away, contact Bot Builder.";
 export const ALACARTE_INDEXABLE = false;
 export const ALACARTE_OG_IMAGE =
   "https://www.pragvance.ai/brand/pragvance-banner-1280.webp";

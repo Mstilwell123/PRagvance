@@ -5,6 +5,7 @@ import Link from "next/link";
 import AgentPortrait from "@/components/agents/AgentPortrait";
 import {
   ALACARTE_MAP_INTRO,
+  ALACARTE_MAP_NOTE,
   KIT_PRICE,
   agentPath,
   agentsOnBranch,
@@ -108,7 +109,9 @@ export default function AgentCatalog() {
 
       {root ? (
         <div className="mt-8" id="agent-map">
-          <p className="mb-4 text-center text-sm leading-snug text-[color:var(--gold-bright)]">{ALACARTE_MAP_INTRO}</p>
+          <p className="mb-5 text-balance text-center text-[20px] font-bold leading-[1.25] text-[color:var(--gold-bright)] md:text-[28px]">
+            {ALACARTE_MAP_INTRO}
+          </p>
           <div className="flex justify-center">
             <AgentKitCard agent={root} selected={selectedSet.has(root.slug)} onToggle={toggle} root />
           </div>
@@ -157,6 +160,13 @@ export default function AgentCatalog() {
               ))}
             </ul>
           </section>
+          <p className="mx-auto mt-10 max-w-[760px] text-balance text-center text-[18px] font-medium leading-snug text-[#e8ecf1] md:text-[24px]">
+            {ALACARTE_MAP_NOTE.split("Bot Builder")[0]}
+            <Link href={agentPath("bot-builder")} className="font-semibold text-[color:var(--electric-bright)] hover:underline">
+              Bot Builder
+            </Link>
+            {ALACARTE_MAP_NOTE.split("Bot Builder")[1]}
+          </p>
         </div>
       ) : null}
     </div>
