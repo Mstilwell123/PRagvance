@@ -14,7 +14,7 @@ import { SITE } from "@/lib/site";
 
 const TITLE = ALACARTE_NAV_LABEL;
 const DESCRIPTION =
-  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You. Draft preview — not published.";
+  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -84,13 +84,6 @@ export default function AgentsALaCartePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kitProduct) }} />
-
-      <div className="border-b border-[color:var(--line)] bg-[color:var(--bg-space)]">
-        <p className="section-pad mx-auto max-w-6xl whitespace-nowrap py-3 text-sm text-[color:var(--text)]">
-          <span className="font-semibold text-[color:var(--gold-bright)]">Draft preview</span>
-          {" — not published."}
-        </p>
-      </div>
 
       <section className="section-pad mx-auto max-w-6xl pb-10">
         <div data-hero-block="" className="pt-12" style={{ paddingBottom: 48 }}>

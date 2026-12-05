@@ -52,15 +52,6 @@ const nextConfig: NextConfig = {
         source: "/access/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
-      {
-        // Draft à la carte pages. Remove when ALACARTE_INDEXABLE is flipped on.
-        source: "/agents-a-la-carte",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/agents-a-la-carte/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
     ];
   },
 };
