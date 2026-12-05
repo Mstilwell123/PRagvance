@@ -126,9 +126,10 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.equal(html.includes("Coming Soon"), false);
   // Label shows once per page (no per-card repeats).
   assert.equal(draftLabelCount(html), 1);
-  for (const label of ["Single-task specialists", "Sales and marketing specialists", "Coordination agents", "Builders"]) {
-    assert.ok(html.includes(label), label);
-  }
+  assert.match(html, /More agents/);
+  assert.match(html, /Not assigned to a branch/);
+  assert.equal(html.includes("Donna"), false);
+  assert.equal(html.toLowerCase().includes("replace your team"), false);
   assert.match(html, /"@type":"ItemList"/);
   assert.match(html, /"numberOfItems":20/);
   assert.match(html, /"@type":"Product"/);
@@ -176,6 +177,11 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS.find((agent) => agent.slug === "tiktokbot")?.status, "draft");
   assert.equal(AGENTS[0].status, "draft");
   assert.equal(AGENTS[19].status, "role-pending");
+  assert.equal(AGENTS.find((agent) => agent.slug === "chief-of-staff")?.parent, undefined);
+  assert.equal(AGENTS.find((agent) => agent.slug === "coo")?.parent, "chief-of-staff");
+  assert.equal(AGENTS.find((agent) => agent.slug === "bot-builder")?.parent, "chief-of-staff");
+  assert.equal(AGENTS.find((agent) => agent.slug === "opportunity-analyst")?.parent, "chief-of-staff");
+  assert.equal(AGENTS.filter((agent) => agent.parent).length, 3);
   assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 19);
   assert.deepEqual(
     generateStaticParams().map((item) => item.slug),
