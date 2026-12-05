@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import AgentCatalog from "@/components/agents/AgentCatalog";
-import KitCtaPlaceholder from "@/components/agents/KitCtaPlaceholder";
 import OfferLadder from "@/components/agents/OfferLadder";
 import {
   AGENTS,
@@ -9,15 +8,13 @@ import {
   ALACARTE_INDEXABLE,
   ALACARTE_NAV_LABEL,
   ALACARTE_OG_IMAGE,
-  DRAFT_APPROVAL_LABEL,
-  KIT_PRICE,
   agentCanonical,
 } from "@/lib/agents-a-la-carte";
 import { SITE } from "@/lib/site";
 
 const TITLE = ALACARTE_NAV_LABEL;
 const DESCRIPTION =
-  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You. Draft preview, pending Mark's approval — kit checkout is not open.";
+  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You. Draft preview — not published.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -38,9 +35,6 @@ export const metadata: Metadata = {
     images: [ALACARTE_OG_IMAGE],
   },
 };
-
-const btnGhost =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-[color:var(--line)] px-6 py-3 text-sm font-semibold text-[color:var(--text)] transition hover:bg-[color:var(--bg-panel)]";
 
 export default function AgentsALaCartePage() {
   const itemList = {
@@ -71,8 +65,8 @@ export default function AgentsALaCartePage() {
       priceCurrency: "USD",
       availability: "https://schema.org/PreOrder",
       url: ALACARTE_CANONICAL,
-      description:
-        "$99 one-time kit. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You. Checkout is not open.",
+        description:
+        "$99 one-time kit. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You.",
     },
   };
 
@@ -92,35 +86,45 @@ export default function AgentsALaCartePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kitProduct) }} />
 
       <div className="border-b border-[color:var(--line)] bg-[color:var(--bg-space)]">
-        <p className="section-pad mx-auto max-w-6xl py-3 text-sm text-[color:var(--text)]">
-          <span className="font-semibold text-[color:var(--gold-bright)]">Draft preview.</span> This
-          page is not published. Kit checkout is not open. All agent copy is {DRAFT_APPROVAL_LABEL}.
-          Eighteen kits use public summaries. App Builder keeps its earlier one-line blurb. News
-          Curator remains a role to be decided.
+        <p className="section-pad mx-auto max-w-6xl whitespace-nowrap py-3 text-sm text-[color:var(--text)]">
+          <span className="font-semibold text-[color:var(--gold-bright)]">Draft preview</span>
+          {" — not published."}
         </p>
       </div>
 
-      <section className="section-pad mx-auto max-w-6xl py-12 md:py-20">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
-          {ALACARTE_NAV_LABEL}
-        </p>
-        <h1 className="mt-3 max-w-4xl text-3xl font-semibold leading-tight text-[color:var(--text)] md:text-5xl">
-          {ALACARTE_HEADLINE}
+      <section className="section-pad mx-auto max-w-6xl pb-10">
+        <div data-hero-block="" className="pt-12" style={{ paddingBottom: 48 }}>
+        <h1 className="flex flex-col items-start gap-1 md:flex-row md:flex-wrap md:items-baseline md:gap-x-4">
+          <span className="text-[30px] font-semibold leading-none text-[color:var(--text)] md:text-[40px]">
+            Agents à la Carte
+          </span>
+          <span className="text-[22px] font-medium leading-snug text-[color:var(--text-muted)] md:text-2xl">
+            {ALACARTE_HEADLINE}
+          </span>
         </h1>
-        <p className="mt-4 max-w-3xl text-[color:var(--text-muted)] md:text-lg">
-          Each kit is a one-time {KIT_PRICE.amount} Grok Bot agent you install on your own account.{" "}
-          {KIT_PRICE.credit} {SITE.tagline}
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[color:var(--text-muted)] md:text-base">
+          Each kit is a one-time $99 Grok Bot agent you install on your own account. The $99 also becomes a
+          30-day credit toward AI Workforce by Pragvance or Done-for-You.
         </p>
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
-          <KitCtaPlaceholder />
-          <a href="#offer-ladder" className={btnGhost}>
-            See your path from one kit to a full AI department
+        <div className="mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href="#kits"
+            className="inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-center text-sm font-semibold text-[#08111d] opacity-70"
+          >
+            Get the $99 kit
+          </a>
+          <a
+            href="#offer-ladder"
+            className="inline-flex min-h-10 w-fit items-center justify-center rounded-full border border-[color:var(--line)] px-4 text-sm font-semibold text-[color:var(--text)] no-underline"
+          >
+            <span className="sm:hidden">See your path to a full AI department</span>
+            <span className="hidden sm:inline">See your path from one kit to a full AI department</span>
           </a>
         </div>
-      </section>
-
-      <section id="kits" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
-        <AgentCatalog />
+        </div>
+        <div id="kits" className="-mt-4 scroll-mt-24">
+          <AgentCatalog />
+        </div>
       </section>
 
       <section
@@ -128,7 +132,7 @@ export default function AgentsALaCartePage() {
         className="border-y border-[color:var(--line)] bg-[color:var(--bg-space)]"
       >
         <div className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
-          <OfferLadder />
+          <OfferLadder kitNote={false} kitLabel="Get the $99 kit" setupNote="" />
         </div>
       </section>
 

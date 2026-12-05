@@ -45,7 +45,7 @@ const ROSTER = [
   ["subscript", "Subscript", "draft"],
   ["tiktokbot", "TikTokBot", "draft"],
   ["bot-builder", "Bot Builder", "draft"],
-  ["news-curator", "News Curator", "role-pending"],
+  ["news-curator", "MediaBot", "role-pending"],
 ] as const;
 
 const REMOVED = ["Hack Bot", "AI Video Producer", "Business Skills", "AppNanny"];
@@ -102,7 +102,10 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   const html = renderToStaticMarkup(createElement(HubPage));
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.equal(html.includes(ALACARTE_HEADLINE), true);
-  assert.match(html, /Practical AI\. Built to advance your business\./);
+  assert.match(html, /Agents à la Carte/);
+  assert.match(html, /Each kit is a one-time \$99 Grok Bot agent you install on your own account\./);
+  assert.equal(html.includes("Placeholder button"), false);
+  assert.equal(html.includes("The 20 agent kits"), true);
   assert.match(html, /Draft preview/);
   assert.match(html, /\$99 one-time kit/);
   assert.match(html, /AI Workforce by Pragvance on Skool/);
@@ -111,24 +114,31 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.match(html, /href="\/done-for-you"/);
   assert.match(html, /\$5,000/);
   assert.match(html, /\$199–\$249/);
-  assert.match(html, /Get the \$99 kit — checkout not open/);
+  assert.equal(html.includes("A single price has not been set yet."), false);
+  assert.match(html, /Get the \$99 kit/);
+  assert.equal(html.includes("Checkout opens soon"), false);
+  assert.equal(html.includes("checkout not open"), false);
+  assert.equal(html.includes("not connected to Stripe"), false);
+  assert.equal(html.includes("Checkout isn't open yet"), false);
   assert.equal(html.includes("stripe.com"), false);
   assert.equal(html.includes("/api/checkout"), false);
   assert.equal(html.includes("Coming Soon"), false);
   assert.equal(html.includes("Join the waitlist"), false);
   assert.equal(html.includes("not for sale yet"), false);
-  assert.equal(draftLabelCount(html) > 0, true);
+  assert.match(html, /Draft preview — not published\./);
+  assert.equal(draftLabelCount(html), 0);
   assert.match(html, /Get your time back from managing your AI team/);
   assert.match(html, /Look and sound professional on every OBS Studio recording/);
   assert.match(html, /first-slice brief/);
-  assert.match(html, /Role to be decided/);
+  assert.match(html, /Turn your business news into a short, branded video update/);
+  assert.equal(html.includes("Role to be decided"), false);
   assert.equal(html.includes("Monday brief"), false);
   assert.equal(html.includes("Coming Soon"), false);
-  // Label shows once per page (no per-card repeats).
-  assert.equal(draftLabelCount(html), 1);
-  for (const label of ["Single-task specialists", "Sales and marketing specialists", "Coordination agents", "Builders"]) {
-    assert.ok(html.includes(label), label);
-  }
+  assert.equal(html.includes(DRAFT_APPROVAL_LABEL), false);
+  assert.match(html, /More agents/);
+  assert.match(html, /Not assigned to a branch/);
+  assert.equal(html.includes("Donna"), false);
+  assert.equal(html.toLowerCase().includes("replace your team"), false);
   assert.match(html, /"@type":"ItemList"/);
   assert.match(html, /"numberOfItems":20/);
   assert.match(html, /"@type":"Product"/);
@@ -176,6 +186,11 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS.find((agent) => agent.slug === "tiktokbot")?.status, "draft");
   assert.equal(AGENTS[0].status, "draft");
   assert.equal(AGENTS[19].status, "role-pending");
+  assert.equal(AGENTS.find((agent) => agent.slug === "chief-of-staff")?.parent, undefined);
+  assert.equal(AGENTS.find((agent) => agent.slug === "coo")?.parent, "chief-of-staff");
+  assert.equal(AGENTS.find((agent) => agent.slug === "bot-builder")?.parent, "chief-of-staff");
+  assert.equal(AGENTS.find((agent) => agent.slug === "opportunity-analyst")?.parent, "chief-of-staff");
+  assert.equal(AGENTS.filter((agent) => agent.parent).length, 3);
   assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 19);
   assert.deepEqual(
     generateStaticParams().map((item) => item.slug),
@@ -206,8 +221,9 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   const news = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "news-curator" }) }),
   );
-  assert.match(news, /News Curator/);
-  assert.match(news, /Role to be decided/);
+  assert.match(news, /MediaBot/);
+  assert.equal(news.includes("News Curator"), false);
+  assert.match(news, /Turn your business news into a short, branded video update/);
   assert.equal(draftLabelCount(news), 1);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);
