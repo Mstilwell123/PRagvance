@@ -19,6 +19,26 @@ export const CHIEF_OF_STAFF_CAPABILITIES = [
   "You stay in control",
 ] as const;
 
+/** One object per line. Drop a scenario by deleting that object. */
+export type ChiefOfStaffExample = {
+  prompt: string;
+  answer?: string;
+};
+
+export const CHIEF_OF_STAFF_EXAMPLES: readonly ChiefOfStaffExample[] = [
+  {
+    prompt: "Have you ever forgotten which AI agent you assigned to a job?",
+    answer: "Your chief of staff never forgets. He'll redirect you to the right agent.",
+  },
+  {
+    prompt:
+      "I really like when my chief of staff gives me an update at the end of the day, and in the morning I get a briefing of what is on my to-do list.",
+  },
+  { prompt: "Your chief of staff remembers and sees it all." },
+  { prompt: "What's done today? What's still waiting on you?" },
+  { prompt: "Tired of keeping every AI on the same page?" },
+];
+
 export const CHIEF_OF_STAFF_AUDIENCE =
   "Founders and operators running three or more AI agents who spend too much time managing them.";
 

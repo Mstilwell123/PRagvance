@@ -17,6 +17,7 @@ import {
   CHIEF_OF_STAFF_CAPABILITIES,
   CHIEF_OF_STAFF_COORDINATION,
   CHIEF_OF_STAFF_DESCRIPTION,
+  CHIEF_OF_STAFF_EXAMPLES,
   CHIEF_OF_STAFF_PROMISE,
 } from "@/lib/chief-of-staff-page";
 import { SITE } from "@/lib/site";
@@ -133,6 +134,27 @@ export default function ChiefOfStaffDetail() {
                 <li key={item} className="flex gap-3 text-lg leading-relaxed text-[color:var(--text)]">
                   <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--gold)]" />
                   <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <hr className="my-14 h-px max-w-3xl border-0 bg-[color:var(--gold)]" />
+
+          <section className="max-w-3xl" aria-labelledby="sound-familiar-heading">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
+              Real-life scenarios
+            </p>
+            <h2 id="sound-familiar-heading" className="mt-3 text-2xl font-semibold text-[color:var(--text)] md:text-3xl">
+              Sound familiar?
+            </h2>
+            <ul className="mt-6 space-y-5">
+              {CHIEF_OF_STAFF_EXAMPLES.map((example) => (
+                <li key={example.prompt} className="text-lg leading-relaxed text-[color:var(--text)]">
+                  <p>{example.prompt}</p>
+                  {example.answer ? (
+                    <p className="mt-1 font-semibold text-[color:var(--gold-bright)]">{example.answer}</p>
+                  ) : null}
                 </li>
               ))}
             </ul>

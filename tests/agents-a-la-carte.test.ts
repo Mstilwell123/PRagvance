@@ -236,6 +236,17 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(staff, /Brings you what needs your decision/);
   assert.match(staff, /Keeps work moving between agents/);
   assert.match(staff, /You stay in control/);
+  assert.match(staff, /<h2\b[^>]*>\s*What you get\s*<\/h2>/);
+  assert.match(staff, /Real-life scenarios/);
+  assert.match(staff, /<h2\b[^>]*>\s*Sound familiar\?\s*<\/h2>/);
+  assert.match(staff, /Have you ever forgotten which AI agent you assigned to a job\?/);
+  assert.match(staff, /Your chief of staff never forgets\. He(?:'|&#x27;|&apos;)ll redirect you to the right agent\./);
+  assert.match(staff, /I really like when my chief of staff gives me an update at the end of the day, and in the morning I get a briefing of what is on my to-do list\./);
+  assert.match(staff, /Your chief of staff remembers and sees it all\./);
+  assert.match(staff, /What(?:'|&#x27;|&apos;)s done today\? What(?:'|&#x27;|&apos;)s still waiting on you\?/);
+  assert.match(staff, /Tired of keeping every AI on the same page\?/);
+  assert.equal(staff.includes("Do you ever forget"), false);
+  assert.equal((staff.match(/<h1\b/g) || []).length, 1);
   assert.equal(staff.includes("You chase agents less"), false);
   assert.equal(staff.includes("nothing goes out"), false);
   assert.equal(staff.includes("no work done twice"), false);
