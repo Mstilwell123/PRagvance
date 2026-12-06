@@ -5,7 +5,25 @@ import { useState } from "react";
 import { AI_SPIN_UP_PRICING_URL, HEADER_NAV } from "@/lib/site";
 
 const textLink =
-  "whitespace-nowrap rounded-lg px-1.5 py-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)]";
+  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-1 py-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)]";
+
+function NavLabel({ label }: { label: string }) {
+  if (label !== "AI Spin Up") return label;
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logos/aispinup-mark.svg"
+        alt=""
+        width={38}
+        height={22}
+        className="h-[22px] w-auto shrink-0"
+        style={{ height: 22, width: "auto" }}
+      />
+      {label}
+    </>
+  );
+}
 const bookButton =
   "whitespace-nowrap rounded-full border border-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-[color:var(--gold)] transition hover:bg-[rgba(208,162,86,0.12)]";
 const buyButton =
@@ -36,11 +54,11 @@ export default function Header() {
                 rel="noopener noreferrer"
                 className={textLink}
               >
-                {item.label}
+                <NavLabel label={item.label} />
               </a>
             ) : (
               <Link key={item.href} href={item.href} className={textLink}>
-                {item.label}
+                <NavLabel label={item.label} />
               </Link>
             ),
           )}
@@ -76,19 +94,19 @@ export default function Header() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg px-3 py-3 text-[color:var(--text)] hover:bg-[color:var(--bg-panel)] hover:text-[color:var(--electric-bright)]"
+                  className="flex items-center gap-2 rounded-lg px-3 py-3 text-[color:var(--text)] hover:bg-[color:var(--bg-panel)] hover:text-[color:var(--electric-bright)]"
                   onClick={() => setOpen(false)}
                 >
-                  {item.label}
+                  <NavLabel label={item.label} />
                 </a>
               ) : (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-lg px-3 py-3 text-[color:var(--text)] hover:bg-[color:var(--bg-panel)] hover:text-[color:var(--electric-bright)]"
+                  className="flex items-center gap-2 rounded-lg px-3 py-3 text-[color:var(--text)] hover:bg-[color:var(--bg-panel)] hover:text-[color:var(--electric-bright)]"
                   onClick={() => setOpen(false)}
                 >
-                  {item.label}
+                  <NavLabel label={item.label} />
                 </Link>
               ),
             )}

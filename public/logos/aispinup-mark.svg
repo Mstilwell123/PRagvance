@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="256" viewBox="36 76 440 256" role="img" aria-label="AiSpinUp.io by Pragvance">
+<defs>
+<linearGradient id="gold" x2="0.8" y2="1"><stop stop-color="#fff1b0"/><stop offset=".35" stop-color="#e5b84d"/><stop offset=".7" stop-color="#9e691a"/><stop offset="1" stop-color="#f7d77b"/></linearGradient>
+<radialGradient id="iris"><stop stop-color="#071425"/><stop offset=".48" stop-color="#071425"/><stop offset=".55" stop-color="#27c6ff"/><stop offset=".82" stop-color="#1879db"/><stop offset="1" stop-color="#09244e"/></radialGradient>
+<clipPath id="eye"><path d="M83 204 Q256 43 429 204 Q256 365 83 204Z"/></clipPath>
+<style>@keyframes blink{0%,94%,100%{transform:scaleY(1)} 97%{transform:scaleY(.035)}} #blinking-eye{transform-origin:256px 204px;animation:blink 10s infinite} @media(prefers-reduced-motion:reduce){#blinking-eye{animation:none}}</style>
+</defs>
+<g id="stationary-orbit" fill="none" stroke="url(#gold)"><ellipse cx="256" cy="204" rx="198" ry="99" transform="rotate(-19 256 204)" stroke-width="5"/><ellipse cx="256" cy="204" rx="198" ry="99" transform="rotate(19 256 204)" stroke-width="2" opacity=".75"/></g>
+<g id="blinking-eye"><path d="M83 204 Q256 43 429 204 Q256 365 83 204Z" fill="#071b36" stroke="url(#gold)" stroke-width="7"/><g clip-path="url(#eye)"><circle cx="256" cy="204" r="73" fill="url(#iris)"/><circle cx="256" cy="204" r="29" fill="#030b17"/><ellipse cx="238" cy="180" rx="13" ry="8" fill="#c8efff" opacity=".85"/></g></g>
+</svg>

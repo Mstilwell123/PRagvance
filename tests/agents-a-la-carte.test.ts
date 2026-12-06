@@ -122,6 +122,12 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.ok(spin);
   assert.match(spin[0], /target="_blank"/);
   assert.match(spin[0], /rel="noopener noreferrer"/);
+  const spinClose = primary.indexOf("</a>", primary.indexOf(spin[0]));
+  const spinBody = primary.slice(primary.indexOf(spin[0]), spinClose);
+  assert.match(spinBody, /src="\/logos\/aispinup-mark\.svg"/);
+  assert.match(spinBody, /alt=""/);
+  assert.match(spinBody, /height:22px/);
+  assert.match(spinBody, /AI Spin Up$/);
   assert.equal(primary.includes(">Home<"), false);
   const saas = primary.match(/<a\b[^>]*href="\/apps#b2b"[^>]*>/);
   assert.ok(saas);
