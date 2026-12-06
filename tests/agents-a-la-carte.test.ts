@@ -12,7 +12,7 @@ import AgentPage, {
 import Header from "../src/components/Header.tsx";
 import Footer from "../src/components/Footer.tsx";
 import { portraitSlugs } from "../src/components/agents/AgentPortrait.tsx";
-import { NAV } from "../src/lib/site.ts";
+import { HEADER_NAV, NAV, SITE } from "../src/lib/site.ts";
 import sitemap from "../src/app/sitemap.ts";
 import {
   AGENTS,
@@ -87,6 +87,39 @@ test("the nav keeps existing links and includes Agents a la Carte", () => {
     assert.match(html, /href="\/agents-a-la-carte"/);
     assert.match(html, /Agents a la Carte/);
   }
+});
+
+const HEADER_ORDER = [
+  ["AI Spin Up", "https://www.aispinup.io"],
+  ["Agents a la Carte", "/agents-a-la-carte"],
+  ["App / Saas", "/apps"],
+  ["Pricing", "/pricing"],
+  ["AI Assessment", "/assessment"],
+  ["Contact", "/contact"],
+] as const;
+
+test("the header and phone menu lead with AI Spin Up and place AI Assessment between Pricing and Contact", () => {
+  assert.deepEqual(
+    HEADER_NAV.map((item) => [item.label, item.href]),
+    HEADER_ORDER.map((row) => [...row]),
+  );
+  assert.equal(HEADER_NAV.filter((item) => item.href === "/assessment").length, 1);
+  assert.equal(HEADER_NAV.some((item) => item.href === "/aiworkforce"), false);
+  assert.equal(HEADER_NAV[0].href, "https://www.aispinup.io");
+
+  const header = renderToStaticMarkup(createElement(Header));
+  const primaryStart = header.indexOf('aria-label="Primary"');
+  const primary = header.slice(primaryStart, header.indexOf("</nav>", primaryStart));
+  const primaryHrefs = [...primary.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(primaryHrefs, [...HEADER_ORDER.map((row) => row[1]), SITE.skoolUrl]);
+  const spin = primary.match(/<a\b[^>]*href="https:\/\/www\.aispinup\.io"[^>]*>/);
+  assert.ok(spin);
+  assert.match(spin[0], /target="_blank"/);
+  assert.match(spin[0], /rel="noopener noreferrer"/);
+  assert.equal(primary.includes(">Home<"), false);
+
+  const source = readFileSync("src/components/Header.tsx", "utf8");
+  assert.equal((source.match(/HEADER_NAV\.map/g) || []).length, 2);
 });
 
 test("the hub is an indexable catalog of 20 agents in one set, with the locked headline", () => {
