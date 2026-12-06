@@ -34,7 +34,7 @@ function AgentKitCard({
   return (
     <div
       data-agent-card=""
-      className={`panel flex h-[219px] w-[233px] max-w-full flex-col overflow-hidden p-3 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[color:var(--gold)] hover:shadow-[0_10px_28px_rgba(208,162,86,0.28)] focus-within:border-[color:var(--gold)] focus-within:shadow-[0_10px_28px_rgba(208,162,86,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none md:w-[226px] ${
+      className={`panel relative flex h-[219px] w-[233px] max-w-full cursor-pointer flex-col overflow-hidden p-3 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[color:var(--gold)] hover:shadow-[0_10px_28px_rgba(208,162,86,0.28)] focus-within:border-[color:var(--gold)] focus-within:shadow-[0_10px_28px_rgba(208,162,86,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none md:w-[226px] ${
         root ? "gold-glow border-[color:var(--gold)]" : ""
       }`}
     >
@@ -45,7 +45,7 @@ function AgentKitCard({
           aria-pressed={selected}
           aria-label={selected ? `Remove ${agent.title} from selection` : `Select ${agent.title}`}
           onClick={() => onToggle(agent.slug)}
-          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border text-lg font-semibold leading-none ${
+          className={`relative z-20 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border text-lg font-semibold leading-none ${
             selected
               ? "border-[color:var(--gold)] bg-[color:var(--gold)] text-[#08111d]"
               : "border-[color:var(--line)] bg-transparent text-transparent"
@@ -56,8 +56,9 @@ function AgentKitCard({
       </div>
       <h4 className="mt-2 text-sm font-semibold leading-snug text-[color:var(--text)]">
         <Link
+          data-card-link=""
           href={agentPath(agent.slug)}
-          className="hover:text-[color:var(--gold-bright)] focus-visible:text-[color:var(--gold-bright)]"
+          className="agent-card-link hover:text-[color:var(--gold-bright)] after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:text-[color:var(--gold-bright)]"
         >
           {agent.title}
         </Link>
@@ -67,7 +68,7 @@ function AgentKitCard({
       </p>
       <Link
         href={agentPath(agent.slug)}
-        className="mt-auto inline-flex pt-3 text-xs font-semibold text-[color:var(--electric-bright)]"
+        className="relative z-20 mt-auto inline-flex pt-3 text-xs font-semibold text-[color:var(--electric-bright)]"
       >
         View this agent
       </Link>
