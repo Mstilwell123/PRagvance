@@ -6,7 +6,6 @@ import {
   AGENTS,
   ALACARTE_INDEXABLE,
   ALACARTE_OG_IMAGE,
-  DRAFT_APPROVAL_LABEL,
   agentBySlug,
   agentCanonical,
 } from "@/lib/agents-a-la-carte";
@@ -29,7 +28,7 @@ export async function generateMetadata({
     return { title: "Agent | Pragvance", robots: { index: false, follow: false } };
   }
   if (agent.slug === "chief-of-staff") return chiefOfStaffMetadata();
-  const description = `${DRAFT_APPROVAL_LABEL}. ${agent.summary}`;
+  const description = agent.summary;
   const canonical = agentCanonical(agent.slug);
   return {
     title: `${agent.title} | Agents a la Carte`,

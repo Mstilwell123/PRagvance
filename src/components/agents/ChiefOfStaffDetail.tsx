@@ -6,7 +6,6 @@ import {
   AGENTS,
   ALACARTE_NAV_LABEL,
   ALACARTE_PATH,
-  DRAFT_APPROVAL_LABEL,
   type AgentTier,
   agentBySlug,
   agentPath,
@@ -75,13 +74,6 @@ export default function ChiefOfStaffDetail() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
-
-      <div className="border-b border-[color:var(--line)] bg-[color:var(--bg-space)]">
-        <p className="section-pad mx-auto max-w-6xl py-2.5 text-sm text-[color:var(--text)]">
-          <span className="font-semibold text-[color:var(--gold-bright)]">Draft preview.</span>{" "}
-          {DRAFT_APPROVAL_LABEL}.
-        </p>
-      </div>
 
       <article>
         <header className="relative overflow-hidden border-b border-[color:var(--line)] bg-[color:var(--bg-space)]">

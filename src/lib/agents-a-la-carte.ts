@@ -9,8 +9,8 @@
  * and capabilities, no recipe or implementation details) in
  * /workspace/desc-pass/public/public.md. Do not read or paste Bot
  * Builder's internal description Google Doc. Mark has not approved this
- * copy: every card and detail page stays labeled
- * "Draft copy, pending Mark's approval", and the page stays noindex.
+ * copy. Mark approved publishing on Dec 5, 2026: the hub and detail
+ * pages are indexable, and the draft banner is not shown.
  *
  * Eighteen of the twenty kits have a public summary. App Builder has no
  * summary in that set, so it keeps its existing verified one-line blurb.
@@ -39,7 +39,7 @@ export const ALACARTE_HEADLINE = "Build your business with AI agents, $99 a piec
 export const ALACARTE_MAP_INTRO = "These AI agents have skills baked in from months of hands-on builds.";
 export const ALACARTE_MAP_NOTE =
   "Every agent has its own page and description. For help laying out what an agent does without giving too much away, contact Bot Builder.";
-export const ALACARTE_INDEXABLE = false;
+export const ALACARTE_INDEXABLE = true;
 export const ALACARTE_OG_IMAGE =
   "https://www.pragvance.ai/brand/pragvance-banner-1280.webp";
 

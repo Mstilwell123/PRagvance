@@ -89,11 +89,11 @@ test("the nav keeps existing links and includes Agents a la Carte", () => {
   }
 });
 
-test("the hub is a noindex draft of 20 agents in one set, with the locked headline", () => {
+test("the hub is an indexable catalog of 20 agents in one set, with the locked headline", () => {
   assert.equal(hubMetadata.title, ALACARTE_NAV_LABEL);
   assert.equal(hubMetadata.alternates?.canonical, ALACARTE_CANONICAL);
   const robots = hubMetadata.robots;
-  assert.equal(robots && typeof robots === "object" && !Array.isArray(robots) && robots.index, false);
+  assert.equal(robots && typeof robots === "object" && !Array.isArray(robots) && robots.index, true);
   const ogImages = hubMetadata.openGraph?.images;
   const ogUrl = Array.isArray(ogImages) ? ogImages[0] : ogImages;
   const ogHref = typeof ogUrl === "string" ? ogUrl : ogUrl && "url" in ogUrl ? String(ogUrl.url) : "";
@@ -106,7 +106,7 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.match(html, /Each kit is a one-time \$99 Grok Bot agent you install on your own account\./);
   assert.equal(html.includes("Placeholder button"), false);
   assert.equal(html.includes("The 20 agent kits"), true);
-  assert.match(html, /Draft preview/);
+  assert.equal(html.includes("Draft preview"), false);
   assert.match(html, /\$99 one-time kit/);
   assert.match(html, /AI Workforce by Pragvance on Skool/);
   assert.match(html, /Done-for-You Complete Setup/);
@@ -125,7 +125,7 @@ test("the hub is a noindex draft of 20 agents in one set, with the locked headli
   assert.equal(html.includes("Coming Soon"), false);
   assert.equal(html.includes("Join the waitlist"), false);
   assert.equal(html.includes("not for sale yet"), false);
-  assert.match(html, /Draft preview — not published\./);
+  assert.equal(html.includes("Draft preview — not published."), false);
   assert.equal(draftLabelCount(html), 0);
   assert.match(html, /Get your time back from managing your AI team/);
   assert.match(html, /Look and sound professional on every OBS Studio recording/);
@@ -204,7 +204,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
     await AgentPage({ params: Promise.resolve({ slug: "vidbot" }) }),
   );
   assert.match(vidbot, /<h1\b[^>]*>\s*VidBot\s*<\/h1>/);
-  assert.equal(draftLabelCount(vidbot), 1);
+  assert.equal(draftLabelCount(vidbot), 0);
   assert.equal(vidbot.includes("minutes, not hours"), false);
   assert.equal(vidbot.includes("the fix gets made for you"), false);
   assert.match(vidbot, /Who it(?:'|&#x27;|&apos;)s for:/);
@@ -224,7 +224,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(news, /MediaBot/);
   assert.equal(news.includes("News Curator"), false);
   assert.match(news, /Turn your business news into a short, branded video update/);
-  assert.equal(draftLabelCount(news), 1);
+  assert.equal(draftLabelCount(news), 0);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);
   assert.equal(news.includes("Week-1"), false);
@@ -233,7 +233,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
     await AgentPage({ params: Promise.resolve({ slug: "app-builder" }) }),
   );
   assert.match(app, /App Builder/);
-  assert.equal(draftLabelCount(app), 1);
+  assert.equal(draftLabelCount(app), 0);
   assert.match(app, /Start building with App Builder/);
   assert.match(app, /first-slice brief/);
   assert.equal(app.includes("Week-1"), false);
@@ -246,7 +246,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   );
   assert.equal((staff.match(/<h1\b/g) || []).length, 1);
   assert.match(staff, /<h1\b[^>]*>\s*Chief of Staff\s*<\/h1>/);
-  assert.equal(draftLabelCount(staff), 1);
+  assert.equal(draftLabelCount(staff), 0);
   assert.match(staff, /Get your time back from managing your AI team/);
   assert.match(staff, /Keeps your AI team pointed at the same goals/);
   assert.match(staff, /Brings you what needs your decision/);
@@ -290,12 +290,12 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(String(cosMeta.description), /Checkout isn't open yet/);
   assert.equal(String(cosMeta.description).includes("each request gets an owner"), false);
   const cosRobots = cosMeta.robots;
-  assert.equal(cosRobots && typeof cosRobots === "object" && !Array.isArray(cosRobots) && cosRobots.index, false);
+  assert.equal(cosRobots && typeof cosRobots === "object" && !Array.isArray(cosRobots) && cosRobots.index, true);
 
   const social = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "social-bot" }) }),
   );
-  assert.equal(draftLabelCount(social), 1);
+  assert.equal(draftLabelCount(social), 0);
   assert.match(social, /Your finished content shows up on LinkedIn/);
   assert.equal(social.includes("Coming Soon"), false);
   assert.equal(social.includes("Join the waitlist"), false);
@@ -341,7 +341,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   );
   assert.equal(meta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/vidbot");
   const robots = meta.robots;
-  assert.equal(robots && typeof robots === "object" && !Array.isArray(robots) && robots.index, false);
+  assert.equal(robots && typeof robots === "object" && !Array.isArray(robots) && robots.index, true);
 
   await assert.rejects(() => AgentPage({ params: Promise.resolve({ slug: "hack-bot" }) }));
   await assert.rejects(() => AgentPage({ params: Promise.resolve({ slug: "not-an-agent" }) }));
@@ -379,7 +379,9 @@ test("retired slugs redirect, and public copy stays commercially safe", () => {
   const urls = sitemap().map((entry) => entry.url);
   assert.equal(urls.some((url) => url.endsWith("/agents-a-la-carte")), true);
   assert.equal(urls.some((url) => url.endsWith("/done-for-you")), true);
-  assert.equal(urls.some((url) => url.includes("/agents-a-la-carte/")), false);
+  for (const agent of AGENTS) {
+    assert.equal(urls.some((url) => url.endsWith(`/agents-a-la-carte/${agent.slug}`)), true, agent.slug);
+  }
 
   const llms = readFileSync("public/llms.txt", "utf8");
   assert.match(llms, /www\.pragvance\.ai\/agents-a-la-carte/);

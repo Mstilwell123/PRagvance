@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
+import { AGENTS, ALACARTE_CANONICAL, agentCanonical } from "@/lib/agents-a-la-carte";
+import { CHIEF_OF_STAFF_CANONICAL } from "@/lib/chief-of-staff-page";
 import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Preview pages stay out until approved: /consultation, /custom-app.
-  // /agents-a-la-carte is listed for this draft PR. The page itself is noindex
-  // until Mark says go. Individual agent URLs stay out of the sitemap while
-  // descriptions are still draft.
   const paths = [
     "",
     "/aiworkforce",
@@ -14,16 +13,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/gift",
     "/assessment",
     "/apps",
-    "/agents-a-la-carte",
     "/contact",
     "/privacy",
     "/terms",
   ];
   const now = new Date();
-  return paths.map((path) => ({
+  const pages = paths.map((path) => ({
     url: `${SITE.url}${path || "/"}`,
     lastModified: now,
     changeFrequency: path === "" ? "weekly" : "monthly",
     priority: path === "" ? 1 : 0.7,
+  })) satisfies MetadataRoute.Sitemap;
+  const alacarte = [ALACARTE_CANONICAL, ...AGENTS.map((agent) =>
+    agent.slug === "chief-of-staff" ? CHIEF_OF_STAFF_CANONICAL : agentCanonical(agent.slug),
+  )].map((url) => ({
+    url,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
   }));
+  return [...pages, ...alacarte];
 }

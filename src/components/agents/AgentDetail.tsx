@@ -4,7 +4,6 @@ import KitCtaPlaceholder from "@/components/agents/KitCtaPlaceholder";
 import OfferLadder from "@/components/agents/OfferLadder";
 import {
   ALACARTE_NAV_LABEL,
-  DRAFT_APPROVAL_LABEL,
   TIERS,
   agentCanonical,
   type Agent,
@@ -64,11 +63,6 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
               <h1 className="mt-2 text-3xl font-semibold text-[color:var(--text)] md:text-5xl">
                 {agent.title}
               </h1>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <p className="inline-flex rounded-full border border-[color:var(--line)] px-3 py-1 text-sm font-semibold text-[color:var(--gold-bright)]">
-                  {DRAFT_APPROVAL_LABEL}
-                </p>
-              </div>
             </div>
           </header>
 
