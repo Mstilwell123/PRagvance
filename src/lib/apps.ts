@@ -34,16 +34,16 @@ export const B2B_APPS: ShowcaseApp[] = [
     logo: "/apps/ai-intellectual-capital.png",
     description: "Training and certification for working with Grok Bot.",
   },
-];
-
-/** Display order. The first card is the featured lead. */
-export const B2C_APPS: ShowcaseApp[] = [
   {
     name: "App N Saas Builder",
     url: "https://www.appnsaasbuilder.com/",
     logo: "/apps/appnsaasbuilder.png",
     description: "Know how close your app is to shipping.",
   },
+];
+
+/** Display order. Four compact cards, left to right. */
+export const B2C_APPS: ShowcaseApp[] = [
   {
     name: "AI Spin Up",
     url: "https://aispinup.io",

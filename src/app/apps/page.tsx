@@ -23,22 +23,14 @@ const appCard =
 const logoMotion =
   "motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105";
 
-function AppCard({
-  app,
-  featured = false,
-  compact = false,
-}: {
-  app: ShowcaseApp;
-  featured?: boolean;
-  compact?: boolean;
-}) {
+function AppCard({ app }: { app: ShowcaseApp }) {
   const lockup = Boolean(app.still);
   return (
     <a
       href={app.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${featured ? `${appCard} ${featuredCard}` : appCard} justify-center${lockup ? " min-w-0" : ""}${compact ? " min-h-[170px]" : ""}`}
+      className={`${appCard} min-h-[170px] justify-center${lockup ? " min-w-0" : ""}`}
     >
       {lockup && app.logo ? (
         <picture className="block w-full min-w-0 max-w-[240px]">
@@ -85,12 +77,9 @@ function AppCard({
   );
 }
 
-const rowGrid = "grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-4";
-const compactGrid = "mt-3 grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:grid-cols-4";
+const cardRow = "grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:grid-cols-4";
 const rowTitle = "text-4xl font-bold tracking-tight md:text-5xl";
 const rowSubtitle = "mt-1 text-xs text-[color:var(--text-muted)]";
-const featuredCard =
-  "lg:col-span-3 !border-2 !border-[color:var(--gold)] !bg-[rgba(208,162,86,0.12)] !shadow-[0_0_0_1px_var(--gold),0_10px_40px_rgba(208,162,86,0.28)]";
 
 function RowLabel({
   id,
@@ -135,13 +124,14 @@ export default function AppsPage() {
         </p>
 
         <section id="b2b" className="mt-10 scroll-mt-24" aria-labelledby="b2b-heading">
-          <div className={rowGrid}>
-            <RowLabel
-              id="b2b-heading"
-              title="B2B"
-              subtitle="Business to business"
-              titleColor="text-[color:var(--text)]"
-            />
+          <RowLabel
+            id="b2b-heading"
+            title="B2B"
+            subtitle="Business to business"
+            titleColor="text-[color:var(--text)]"
+            className="mb-3 !px-0 !text-left"
+          />
+          <div className={cardRow}>
             {B2B_APPS.map((app) => (
               <AppCard key={app.name} app={app} />
             ))}
@@ -151,18 +141,16 @@ export default function AppsPage() {
         <hr className="my-12 h-[2px] w-full border-0 bg-[rgba(208,162,86,0.6)]" />
 
         <section id="b2c" className="scroll-mt-24" aria-labelledby="b2c-heading">
-          <div className={rowGrid}>
-            <RowLabel
-              id="b2c-heading"
-              title="B2C"
-              subtitle="Business to consumer"
-              titleColor="text-[color:var(--gold-bright)]"
-            />
-            <AppCard app={B2C_APPS[0]} featured />
-          </div>
-          <div className={compactGrid}>
-            {B2C_APPS.slice(1).map((app) => (
-              <AppCard key={app.name} app={app} compact />
+          <RowLabel
+            id="b2c-heading"
+            title="B2C"
+            subtitle="Business to consumer"
+            titleColor="text-[color:var(--gold-bright)]"
+            className="mb-3 !px-0 !text-left"
+          />
+          <div className={cardRow}>
+            {B2C_APPS.map((app) => (
+              <AppCard key={app.name} app={app} />
             ))}
           </div>
         </section>
