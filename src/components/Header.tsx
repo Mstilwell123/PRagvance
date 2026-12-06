@@ -11,15 +11,18 @@ function NavLabel({ label }: { label: string }) {
   if (label !== "AI Spin Up") return label;
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/logos/aispinup-mark.svg"
-        alt=""
-        width={38}
-        height={22}
-        className="h-[22px] w-auto shrink-0"
-        style={{ height: 22, width: "auto" }}
-      />
+      <picture>
+        <source srcSet="/logos/aispinup-mark.png" media="(prefers-reduced-motion: reduce)" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logos/aispinup-mark.webp"
+          alt=""
+          width={24}
+          height={22}
+          className="h-[22px] w-auto shrink-0"
+          style={{ height: 22, width: "auto" }}
+        />
+      </picture>
       {label}
     </>
   );
