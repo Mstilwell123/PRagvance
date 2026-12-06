@@ -24,14 +24,28 @@ const logoMotion =
   "motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105";
 
 function AppCard({ app, featured = false }: { app: ShowcaseApp; featured?: boolean }) {
+  const lockup = Boolean(app.still);
   return (
     <a
       href={app.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={featured ? `${appCard} ${featuredCard}` : appCard}
+      className={`${featured ? `${appCard} ${featuredCard}` : appCard} justify-center${lockup ? " min-w-0" : ""}`}
     >
-      {app.logo ? (
+      {lockup && app.logo ? (
+        <picture className="block w-full min-w-0 max-w-[240px]">
+          <source srcSet={app.still} media="(prefers-reduced-motion: reduce)" />
+          <img
+            src={app.logo}
+            alt="AI Spin Up by Pragvance"
+            width={507}
+            height={335}
+            loading="lazy"
+            decoding="async"
+            className={`h-auto w-full max-w-full rounded-xl object-contain ${logoMotion}`}
+          />
+        </picture>
+      ) : app.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={app.logo}
@@ -54,7 +68,7 @@ function AppCard({ app, featured = false }: { app: ShowcaseApp; featured?: boole
           {app.tag}
         </span>
       ) : null}
-      <h3 className="mt-2 text-sm font-semibold text-[color:var(--gold-bright)]">{app.name}</h3>
+      <h3 className={lockup ? "sr-only" : "mt-2 text-sm font-semibold text-[color:var(--gold-bright)]"}>{app.name}</h3>
       <p className="mt-1 text-xs text-[color:var(--text-muted)]">{app.description}</p>
       <span className="mt-2 block text-center text-xs text-[color:var(--electric-bright)] hover:underline">
         Start Here
@@ -64,6 +78,7 @@ function AppCard({ app, featured = false }: { app: ShowcaseApp; featured?: boole
 }
 
 const rowGrid = "grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-4";
+const b2bGrid = "grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-5 lg:items-stretch";
 const rowTitle = "text-4xl font-bold tracking-tight md:text-5xl";
 const rowSubtitle = "mt-1 text-xs text-[color:var(--text-muted)]";
 const featuredCard =
@@ -112,12 +127,13 @@ export default function AppsPage() {
         </p>
 
         <section id="b2b" className="mt-10 scroll-mt-24" aria-labelledby="b2b-heading">
-          <div className={rowGrid}>
+          <div className={b2bGrid}>
             <RowLabel
               id="b2b-heading"
               title="B2B"
               subtitle="Business to business"
               titleColor="text-[color:var(--text)]"
+              className="lg:self-center"
             />
             {B2B_APPS.map((app) => (
               <AppCard key={app.name} app={app} />

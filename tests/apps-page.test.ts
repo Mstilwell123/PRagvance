@@ -11,6 +11,7 @@ import { APPS, B2B_APPS, B2C_APPS } from "../src/lib/apps.ts";
 import { AI_INTELLECTUAL_CAPITAL_URL, NAV } from "../src/lib/site.ts";
 
 const B2B = [
+  ["AI Spin Up", "https://aispinup.io"],
   ["MinutesIntel.ai", "https://www.minutesintel.ai/"],
   ["ShowPiece.Pro", "https://showpiece.pro/"],
   ["AI Intellectual Capital", AI_INTELLECTUAL_CAPITAL_URL],
@@ -32,7 +33,7 @@ test("/apps lists B2B then B2C in Mark's order", () => {
     B2C_APPS.map((app) => [app.name, app.url]),
     B2C.map((row) => [...row]),
   );
-  assert.equal(APPS.length, 7);
+  assert.equal(APPS.length, 8);
   assert.equal(APPS.filter((app) => app.tag).length, 0);
   assert.deepEqual(APPS.map((app) => app.name), [...B2B, ...B2C].map((row) => row[0]));
 });
@@ -43,8 +44,9 @@ test("each /apps card is one external link covering the whole card", () => {
   assert.match(html, /<h1[^>]*>\s*Apps \/ Saas\s*<\/h1>/);
   assert.equal(
     (html.match(/grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-4/g) || []).length,
-    2,
+    1,
   );
+  assert.match(html, /grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-5 lg:items-stretch/);
   assert.match(html, /<section id="b2b" class="mt-10 scroll-mt-24" aria-labelledby="b2b-heading">/);
   assert.match(html, /<section id="b2c" class="scroll-mt-24" aria-labelledby="b2c-heading">/);
   assert.match(html, /<h2 id="b2b-heading" class="text-4xl font-bold tracking-tight md:text-5xl text-\[color:var\(--text\)\]">\s*B2B\s*<\/h2>/);
@@ -69,11 +71,12 @@ test("each /apps card is one external link covering the whole card", () => {
     assert.ok(at > cursor, name);
     cursor = at;
   }
+  const spinAt = html.indexOf(">AI Spin Up<");
   const minutesAt = html.indexOf(">MinutesIntel.ai<");
   const showAt = html.indexOf(">ShowPiece.Pro<");
   const capitalAt = html.indexOf(">AI Intellectual Capital<");
   const builderAt = html.indexOf(">App N Saas Builder<");
-  assert.ok(b2bAt < minutesAt && minutesAt < showAt && showAt < capitalAt && capitalAt < ruleAt);
+  assert.ok(b2bAt < spinAt && spinAt < minutesAt && minutesAt < showAt && showAt < capitalAt && capitalAt < ruleAt);
   const briefAt = html.indexOf(">My Briefing<");
   const voiceAt = html.indexOf(">VoiceTalk.app<");
   const clareAt = html.indexOf(">ID-Clare<");
@@ -93,12 +96,29 @@ test("each /apps card is one external link covering the whole card", () => {
     assert.match(card, /motion-safe:hover:-translate-y-0\.5/);
     assert.match(card, /focus-visible:outline/);
     assert.equal((card.match(/<a\b/g) || []).length, 1);
-    assert.match(card, new RegExp(`alt="${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
     assert.match(card, />Start Here</);
     assert.equal(card.includes("<h2"), false);
     assert.match(card, /<h3/);
     assert.match(card, /p-3/);
-    assert.match(card, /h-14 w-14/);
+    if (name === "AI Spin Up") {
+      assert.match(card, /src="\/logos\/aispinup-logo\.webp"/);
+      assert.match(card, /srcSet="\/logos\/aispinup-logo\.png"/);
+      assert.match(card, /prefers-reduced-motion: reduce/);
+      assert.match(card, /alt="AI Spin Up by Pragvance"/);
+      assert.match(card, /loading="lazy"/);
+      assert.match(card, /width="507"/);
+      assert.match(card, /height="335"/);
+      assert.match(card, /max-w-\[240px\]/);
+      assert.match(card, /rounded-xl/);
+      assert.match(card, /<h3 class="sr-only">AI Spin Up<\/h3>/);
+      assert.match(card, /AI agents that support your team, not replace it\./);
+      assert.equal(card.includes("h-14 w-14"), false);
+      assert.equal(card.includes("lg:col-span-"), false);
+      assert.equal(card.includes("text-[color:var(--gold-bright)]\">AI Spin Up"), false);
+    } else {
+      assert.match(card, /h-14 w-14/);
+      assert.match(card, new RegExp(`alt="${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+    }
     if (name === "AI Intellectual Capital") {
       assert.equal(card.includes(">Saas<"), false);
       assert.match(card, /Training and certification for working with Grok Bot\./);
