@@ -364,6 +364,10 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(news, /MediaBot/);
   assert.equal(news.includes("News Curator"), false);
   assert.match(news, /Turn your business news into a short, branded video update/);
+  assert.equal(news.includes("The MediaBot role is still being decided"), false);
+  assert.equal(news.includes("the same $99 kit terms apply"), false);
+  assert.match(news, /The membership is open now, whatever kit you start with/);
+  assert.match(news, /Done-for-You is open now, whatever kit you start with/);
   assert.equal(draftLabelCount(news), 0);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);

@@ -125,7 +125,7 @@ export const TIERS: Record<AgentTier, TierCopy> = {
   pending: {
     label: "Role to be decided",
     blurb: "This kit's job has not been chosen yet.",
-    kit: "The {title} role is still being decided. When it is, the same $99 kit terms apply.",
+    kit: "",
     skool: "The membership is open now, whatever kit you start with.",
     dfy: "Done-for-You is open now, whatever kit you start with.",
   },
