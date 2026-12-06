@@ -21,12 +21,6 @@ export const B2B_APPS: ShowcaseApp[] = [
       "Privacy-first, on-device meeting recording and AI-generated board-quality minutes for CEOs and business consultants.",
   },
   {
-    name: "App N Saas Builder",
-    url: "https://www.appnsaasbuilder.com/",
-    logo: "/apps/appnsaasbuilder.png",
-    description: "Know how close your app is to shipping.",
-  },
-  {
     name: "ShowPiece.Pro",
     url: "https://showpiece.pro/",
     logo: "/apps/showpiece.png",
@@ -40,8 +34,14 @@ export const B2B_APPS: ShowcaseApp[] = [
   },
 ];
 
-/** Bottom-row order, left to right. Reorder this list to change the row. */
+/** Display order. The first card is the featured lead. */
 export const B2C_APPS: ShowcaseApp[] = [
+  {
+    name: "App N Saas Builder",
+    url: "https://www.appnsaasbuilder.com/",
+    logo: "/apps/appnsaasbuilder.png",
+    description: "Know how close your app is to shipping.",
+  },
   {
     name: "My Briefing",
     url: "https://mybriefing.us/",

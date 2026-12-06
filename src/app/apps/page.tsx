@@ -23,9 +23,14 @@ const appCard =
 const logoMotion =
   "motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105";
 
-function AppCard({ app }: { app: ShowcaseApp }) {
+function AppCard({ app, featured = false }: { app: ShowcaseApp; featured?: boolean }) {
   return (
-    <a href={app.url} target="_blank" rel="noopener noreferrer" className={appCard}>
+    <a
+      href={app.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={featured ? `${appCard} ${featuredCard}` : appCard}
+    >
       {app.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -58,23 +63,27 @@ function AppCard({ app }: { app: ShowcaseApp }) {
   );
 }
 
-const rowGrid = "grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-5";
+const rowGrid = "grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-4";
 const rowTitle = "text-4xl font-bold tracking-tight md:text-5xl";
 const rowSubtitle = "mt-1 text-xs text-[color:var(--text-muted)]";
+const featuredCard =
+  "lg:col-span-3 !border-2 !border-[color:var(--gold)] !bg-[rgba(208,162,86,0.12)] !shadow-[0_0_0_1px_var(--gold),0_10px_40px_rgba(208,162,86,0.28)]";
 
 function RowLabel({
   id,
   title,
   subtitle,
   titleColor,
+  className = "",
 }: {
   id: string;
   title: string;
   subtitle: string;
   titleColor: string;
+  className?: string;
 }) {
   return (
-    <div className="px-2 text-center">
+    <div className={`px-2 text-center ${className}`}>
       <h2 id={id} className={`${rowTitle} ${titleColor}`}>
         {title}
       </h2>
@@ -102,7 +111,7 @@ export default function AppsPage() {
           waiting on a traditional PM.
         </p>
 
-        <section className="mt-10" aria-labelledby="b2b-heading">
+        <section id="b2b" className="mt-10 scroll-mt-24" aria-labelledby="b2b-heading">
           <div className={rowGrid}>
             <RowLabel
               id="b2b-heading"
@@ -118,16 +127,17 @@ export default function AppsPage() {
 
         <hr className="my-12 h-[2px] w-full border-0 bg-[rgba(208,162,86,0.6)]" />
 
-        <section aria-labelledby="b2c-heading">
+        <section id="b2c" className="scroll-mt-24" aria-labelledby="b2c-heading">
           <div className={rowGrid}>
             <RowLabel
               id="b2c-heading"
               title="B2C"
               subtitle="Business to consumer"
               titleColor="text-[color:var(--gold-bright)]"
+              className="lg:row-span-2"
             />
             {B2C_APPS.map((app) => (
-              <AppCard key={app.name} app={app} />
+              <AppCard key={app.name} app={app} featured={app.name === "App N Saas Builder"} />
             ))}
           </div>
         </section>

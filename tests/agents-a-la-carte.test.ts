@@ -91,6 +91,7 @@ test("the nav keeps existing links and includes Agents a la Carte", () => {
 
 const HEADER_ORDER = [
   ["AI Spin Up", "https://www.aispinup.io"],
+  ["SaaS B2B / B2C", "/apps#b2b"],
   ["Agents a la Carte", "/agents-a-la-carte"],
   ["App / Saas", "/apps"],
   ["Pricing", "/pricing"],
@@ -117,6 +118,12 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.match(spin[0], /target="_blank"/);
   assert.match(spin[0], /rel="noopener noreferrer"/);
   assert.equal(primary.includes(">Home<"), false);
+  const saas = primary.match(/<a\b[^>]*href="\/apps#b2b"[^>]*>/);
+  assert.ok(saas);
+  assert.equal(saas[0].includes("target="), false);
+
+  const footerHtml = renderToStaticMarkup(createElement(Footer));
+  assert.equal(footerHtml.includes("SaaS B2B / B2C"), false);
 
   const source = readFileSync("src/components/Header.tsx", "utf8");
   assert.equal((source.match(/HEADER_NAV\.map/g) || []).length, 2);

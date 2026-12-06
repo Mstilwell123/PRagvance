@@ -12,12 +12,12 @@ import { AI_INTELLECTUAL_CAPITAL_URL, NAV } from "../src/lib/site.ts";
 
 const B2B = [
   ["MinutesIntel.ai", "https://www.minutesintel.ai/"],
-  ["App N Saas Builder", "https://www.appnsaasbuilder.com/"],
   ["ShowPiece.Pro", "https://showpiece.pro/"],
   ["AI Intellectual Capital", AI_INTELLECTUAL_CAPITAL_URL],
 ] as const;
 
 const B2C = [
+  ["App N Saas Builder", "https://www.appnsaasbuilder.com/"],
   ["My Briefing", "https://mybriefing.us/"],
   ["VoiceTalk.app", "https://voicetalk.app/"],
   ["ID-Clare", "https://id-clare.vercel.app/"],
@@ -42,9 +42,11 @@ test("each /apps card is one external link covering the whole card", () => {
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.match(html, /<h1[^>]*>\s*Apps \/ Saas\s*<\/h1>/);
   assert.equal(
-    (html.match(/grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-5/g) || []).length,
+    (html.match(/grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-4/g) || []).length,
     2,
   );
+  assert.match(html, /<section id="b2b" class="mt-10 scroll-mt-24" aria-labelledby="b2b-heading">/);
+  assert.match(html, /<section id="b2c" class="scroll-mt-24" aria-labelledby="b2c-heading">/);
   assert.match(html, /<h2 id="b2b-heading" class="text-4xl font-bold tracking-tight md:text-5xl text-\[color:var\(--text\)\]">\s*B2B\s*<\/h2>/);
   assert.match(html, /<h2 id="b2c-heading" class="text-4xl font-bold tracking-tight md:text-5xl text-\[color:var\(--gold-bright\)\]">\s*B2C\s*<\/h2>/);
   assert.equal(html.includes("lg:col-start-"), false);
@@ -68,12 +70,14 @@ test("each /apps card is one external link covering the whole card", () => {
     cursor = at;
   }
   const minutesAt = html.indexOf(">MinutesIntel.ai<");
+  const showAt = html.indexOf(">ShowPiece.Pro<");
+  const capitalAt = html.indexOf(">AI Intellectual Capital<");
   const builderAt = html.indexOf(">App N Saas Builder<");
-  assert.ok(b2bAt < minutesAt && minutesAt < builderAt);
-  assert.ok(minutesAt < ruleAt);
+  assert.ok(b2bAt < minutesAt && minutesAt < showAt && showAt < capitalAt && capitalAt < ruleAt);
   const briefAt = html.indexOf(">My Briefing<");
-  assert.ok(ruleAt < b2cAt && b2cAt < briefAt);
-  assert.ok(html.indexOf(">VoiceTalk.app<") > briefAt);
+  const voiceAt = html.indexOf(">VoiceTalk.app<");
+  const clareAt = html.indexOf(">ID-Clare<");
+  assert.ok(ruleAt < b2cAt && b2cAt < builderAt && builderAt < briefAt && briefAt < voiceAt && voiceAt < clareAt);
 
   for (const [name, url] of [...B2B, ...B2C]) {
     const heading = html.indexOf(`>${name}<`);
@@ -101,6 +105,15 @@ test("each /apps card is one external link covering the whole card", () => {
     } else {
       assert.equal(card.includes(">Saas<"), false);
     }
+    if (name === "App N Saas Builder") {
+      assert.match(card, /lg:col-span-3/);
+      assert.match(card, /!border-2/);
+      assert.match(card, /!border-\[color:var\(--gold\)\]/);
+      assert.match(card, /Know how close your app is to shipping\./);
+    } else {
+      assert.equal(card.includes("lg:col-span-"), false);
+      assert.equal(card.includes("!border-2"), false);
+    }
   }
 
   assert.equal(html.includes("AppDemo"), false);
@@ -120,6 +133,8 @@ test("the nav label is App / Saas and page titles stay Apps / Saas", () => {
   const header = renderToStaticMarkup(createElement(Header));
   const footer = renderToStaticMarkup(createElement(Footer));
   assert.match(header, /href="\/apps"[^>]*>App \/ Saas</);
+  assert.match(header, /href="\/apps#b2b"[^>]*>SaaS B2B \/ B2C</);
+  assert.equal(footer.includes("SaaS B2B / B2C"), false);
   assert.match(footer, /href="\/apps"[^>]*>App \/ Saas</);
 });
 
