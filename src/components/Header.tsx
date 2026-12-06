@@ -13,7 +13,6 @@ function NavLabel({ label }: { label: string }) {
     <>
       <picture>
         <source srcSet="/logos/aispinup-mark.png" media="(prefers-reduced-motion: reduce)" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/logos/aispinup-mark.webp"
           alt=""
