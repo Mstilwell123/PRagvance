@@ -16,13 +16,6 @@ export type ShowcaseApp = {
 /** Business-to-business cards, in display order. */
 export const B2B_APPS: ShowcaseApp[] = [
   {
-    name: "AI Spin Up",
-    url: "https://aispinup.io",
-    logo: "/logos/aispinup-logo.webp",
-    still: "/logos/aispinup-logo.png",
-    description: "AI agents that support your team, not replace it.",
-  },
-  {
     name: "MinutesIntel.ai",
     url: "https://www.minutesintel.ai/",
     logo: "/apps/minutesintel.png",
@@ -50,6 +43,13 @@ export const B2C_APPS: ShowcaseApp[] = [
     url: "https://www.appnsaasbuilder.com/",
     logo: "/apps/appnsaasbuilder.png",
     description: "Know how close your app is to shipping.",
+  },
+  {
+    name: "AI Spin Up",
+    url: "https://aispinup.io",
+    logo: "/logos/aispinup-logo.webp",
+    still: "/logos/aispinup-logo.png",
+    description: "AI agents that support your team, not replace it.",
   },
   {
     name: "My Briefing",

@@ -91,7 +91,6 @@ test("the nav keeps existing links and includes Agents a la Carte", () => {
 
 const HEADER_ORDER = [
   ["AI Spin Up", "https://www.aispinup.io"],
-  ["SaaS B2B / B2C", "/apps#b2b"],
   ["Agents a la Carte", "/agents-a-la-carte"],
   ["App / Saas", "/apps"],
   ["Pricing", "/pricing"],
@@ -132,9 +131,8 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.match(spinBody, /height:22px/);
   assert.match(spinBody, /AI Spin Up$/);
   assert.equal(primary.includes(">Home<"), false);
-  const saas = primary.match(/<a\b[^>]*href="\/apps#b2b"[^>]*>/);
-  assert.ok(saas);
-  assert.equal(saas[0].includes("target="), false);
+  assert.equal(primary.includes("SaaS B2B / B2C"), false);
+  assert.equal(header.includes("/apps#b2b"), false);
   const join = primary.match(/<a\b[^>]*href="https:\/\/www\.skool\.com\/aiworkforce"[^>]*>/);
   assert.ok(join);
   assert.match(join[0], /target="_blank"/);
@@ -145,7 +143,7 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.ok(book);
   assert.match(book[0], /border-\[color:var\(--gold\)\]/);
   assert.equal(book[0].includes("bg-[color:var(--gold)]"), false);
-  const buy = primary.match(/<a\b[^>]*href="https:\/\/aispinup\.io\/#pricing"[^>]*>/);
+  const buy = primary.match(/<a\b[^>]*href="https:\/\/aispinup\.io\/#pricing-h"[^>]*>/);
   assert.ok(buy);
   assert.match(buy[0], /target="_blank"/);
   assert.match(buy[0], /rel="noopener"/);
