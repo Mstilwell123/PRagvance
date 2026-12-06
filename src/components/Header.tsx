@@ -16,7 +16,7 @@ function NavLabel({ label }: { label: string }) {
         <img
           src="/logos/aispinup-mark.webp"
           alt=""
-          width={24}
+          width={23}
           height={22}
           className="h-[22px] w-auto shrink-0"
           style={{ height: 22, width: "auto" }}
