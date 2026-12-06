@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { NAV, SITE } from "@/lib/site";
+import { HEADER_NAV, SITE } from "@/lib/site";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -20,15 +20,27 @@ export default function Header() {
           className="hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-x-1 gap-y-2 lg:flex"
           aria-label="Primary"
         >
-          {NAV.filter((n) => n.href !== "/").map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-lg px-3 py-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)]"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {HEADER_NAV.map((item) =>
+            item.external ? (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg px-3 py-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)]"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-lg px-3 py-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)]"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
           <a
             href={SITE.skoolUrl}
             target="_blank"
@@ -56,16 +68,29 @@ export default function Header() {
           className="border-t border-[color:var(--line)] bg-[color:var(--bg-space)] lg:hidden"
         >
           <nav className="section-pad flex flex-col gap-1 py-3" aria-label="Mobile">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-lg px-3 py-3 text-[color:var(--text)] hover:bg-[color:var(--bg-panel)] hover:text-[color:var(--electric-bright)]"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {HEADER_NAV.map((item) =>
+              item.external ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg px-3 py-3 text-[color:var(--text)] hover:bg-[color:var(--bg-panel)] hover:text-[color:var(--electric-bright)]"
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-lg px-3 py-3 text-[color:var(--text)] hover:bg-[color:var(--bg-panel)] hover:text-[color:var(--electric-bright)]"
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
             <a
               href={SITE.skoolUrl}
               target="_blank"

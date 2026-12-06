@@ -85,6 +85,16 @@ img {
   outline-offset: 3px;
 }
 
+/* The stretched title link's focus ring is the card, not the title text. */
+[data-agent-card]:has(.agent-card-link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.agent-card-link:focus-visible {
+  outline: none;
+}
+
 .panel {
   background: linear-gradient(160deg, rgba(0, 16, 32, 0.92), rgba(10, 22, 40, 0.88));
   border: 1px solid var(--line);

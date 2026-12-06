@@ -50,9 +50,6 @@ export default function SwarmPage() {
         >
           Join AI Workforce — {SITE.swarmPrice}
         </a>
-        <p className="mt-6 text-sm text-[color:var(--text-muted)]">
-          Site job: explain + outbound CTA. Classroom stays on Skool — not hosted here.
-        </p>
       </section>
     </>
   );

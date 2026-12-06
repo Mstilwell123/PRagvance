@@ -12,7 +12,7 @@ import AgentPage, {
 import Header from "../src/components/Header.tsx";
 import Footer from "../src/components/Footer.tsx";
 import { portraitSlugs } from "../src/components/agents/AgentPortrait.tsx";
-import { NAV } from "../src/lib/site.ts";
+import { HEADER_NAV, NAV, SITE } from "../src/lib/site.ts";
 import sitemap from "../src/app/sitemap.ts";
 import {
   AGENTS,
@@ -89,6 +89,39 @@ test("the nav keeps existing links and includes Agents a la Carte", () => {
   }
 });
 
+const HEADER_ORDER = [
+  ["AI Spin Up", "https://www.aispinup.io"],
+  ["Agents a la Carte", "/agents-a-la-carte"],
+  ["App / Saas", "/apps"],
+  ["Pricing", "/pricing"],
+  ["AI Assessment", "/assessment"],
+  ["Contact", "/contact"],
+] as const;
+
+test("the header and phone menu lead with AI Spin Up and place AI Assessment between Pricing and Contact", () => {
+  assert.deepEqual(
+    HEADER_NAV.map((item) => [item.label, item.href]),
+    HEADER_ORDER.map((row) => [...row]),
+  );
+  assert.equal(HEADER_NAV.filter((item) => item.href === "/assessment").length, 1);
+  assert.equal(HEADER_NAV.some((item) => item.href === "/aiworkforce"), false);
+  assert.equal(HEADER_NAV[0].href, "https://www.aispinup.io");
+
+  const header = renderToStaticMarkup(createElement(Header));
+  const primaryStart = header.indexOf('aria-label="Primary"');
+  const primary = header.slice(primaryStart, header.indexOf("</nav>", primaryStart));
+  const primaryHrefs = [...primary.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(primaryHrefs, [...HEADER_ORDER.map((row) => row[1]), SITE.skoolUrl]);
+  const spin = primary.match(/<a\b[^>]*href="https:\/\/www\.aispinup\.io"[^>]*>/);
+  assert.ok(spin);
+  assert.match(spin[0], /target="_blank"/);
+  assert.match(spin[0], /rel="noopener noreferrer"/);
+  assert.equal(primary.includes(">Home<"), false);
+
+  const source = readFileSync("src/components/Header.tsx", "utf8");
+  assert.equal((source.match(/HEADER_NAV\.map/g) || []).length, 2);
+});
+
 test("the hub is an indexable catalog of 20 agents in one set, with the locked headline", () => {
   assert.equal(hubMetadata.title, ALACARTE_NAV_LABEL);
   assert.equal(hubMetadata.alternates?.canonical, ALACARTE_CANONICAL);
@@ -153,6 +186,146 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
     assert.equal(html.includes(name), false, name);
   }
   assert.equal((html.match(/View this agent/g) || []).length, 20);
+});
+
+function extractAgentCards(html: string): string[] {
+  const cards: string[] = [];
+  const marker = '<div data-agent-card=""';
+  let from = 0;
+  while (from < html.length) {
+    const start = html.indexOf(marker, from);
+    if (start < 0) break;
+    let depth = 0;
+    let i = start;
+    while (i < html.length) {
+      if (html.startsWith("<div", i)) {
+        depth += 1;
+        i = html.indexOf(">", i) + 1;
+        continue;
+      }
+      if (html.startsWith("</div>", i)) {
+        depth -= 1;
+        i += "</div>".length;
+        if (depth === 0) {
+          cards.push(html.slice(start, i));
+          from = i;
+          break;
+        }
+        continue;
+      }
+      i += 1;
+    }
+  }
+  return cards;
+}
+
+test("each hub card stretches one link over the card and the checkbox does not navigate", async () => {
+  const html = renderToStaticMarkup(createElement(HubPage));
+  const cards = extractAgentCards(html);
+  assert.equal(cards.length, 20);
+  for (const agent of AGENTS) {
+    const href = `/agents-a-la-carte/${agent.slug}`;
+    const card = cards.find((item) => item.includes(`href="${href}"`));
+    assert.ok(card, agent.slug);
+    assert.match(card, /^<div data-agent-card="" class="[^"]*\brelative\b/);
+    assert.match(card, /\bcursor-pointer\b/);
+    const overlay = card.match(/<a\b[^>]*data-card-link=""[^>]*>/);
+    assert.ok(overlay, agent.slug);
+    assert.match(overlay[0], new RegExp(`href="${href}"`));
+    assert.match(overlay[0], /\bafter:absolute\b/);
+    assert.match(overlay[0], /\bafter:inset-0\b/);
+    assert.match(overlay[0], /\bafter:z-10\b/);
+    const button = card.match(/<button\b[^>]*>/);
+    assert.ok(button, agent.slug);
+    assert.match(button[0], /type="button"/);
+    assert.match(button[0], /\brelative\b/);
+    assert.match(button[0], /\bz-20\b/);
+    const linkAt = card.indexOf('data-card-link=""');
+    const linkOpen = card.lastIndexOf("<a", linkAt);
+    const linkClose = card.indexOf("</a>", linkAt);
+    const buttonAt = card.indexOf("<button");
+    assert.ok(buttonAt < linkOpen || buttonAt > linkClose, `${agent.slug} checkbox is outside the link`);
+    assert.match(card, new RegExp(`<a\\b[^>]*href="${href}"[^>]*>\\s*View this agent\\s*</a>`));
+    assert.match(card, /\brelative z-20 mt-auto\b/);
+  }
+  const css = readFileSync("src/app/globals.css", "utf8");
+  assert.match(css, /\[data-agent-card\]:has\(\.agent-card-link:focus-visible\)\s*\{[^}]*outline:\s*2px solid var\(--focus\)/);
+  assert.match(css, /\.agent-card-link:focus-visible\s*\{[^}]*outline:\s*none/);
+
+  const { JSDOM } = await import("jsdom");
+  const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
+    url: "http://localhost/agents-a-la-carte",
+    pretendToBeVisual: true,
+  });
+  const previous = {
+    window: globalThis.window,
+    document: globalThis.document,
+    HTMLElement: globalThis.HTMLElement,
+    Node: globalThis.Node,
+    self: globalThis.self,
+  };
+  for (const [key, value] of Object.entries({
+    window: dom.window,
+    document: dom.window.document,
+    HTMLElement: dom.window.HTMLElement,
+    Node: dom.window.Node,
+    self: dom.window,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  })) {
+    Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });
+  }
+  try {
+    const React = await import("react");
+    const { createRoot } = await import("react-dom/client");
+    const { default: AgentCatalog } = await import("../src/components/agents/AgentCatalog.tsx");
+    const container = dom.window.document.getElementById("root");
+    assert.ok(container);
+    const root = createRoot(container);
+    await React.act(async () => {
+      root.render(React.createElement(AgentCatalog));
+    });
+    for (const agent of AGENTS) {
+      const href = `/agents-a-la-carte/${agent.slug}`;
+      const overlay = container.querySelector(`a[data-card-link][href="${href}"]`);
+      assert.ok(overlay, agent.slug);
+      const card = overlay.closest("[data-agent-card]");
+      assert.ok(card, agent.slug);
+      const button = card.querySelector("button");
+      assert.ok(button, agent.slug);
+      assert.equal(button.getAttribute("aria-pressed"), "false", agent.slug);
+      let anchorClicks = 0;
+      for (const anchor of card.querySelectorAll("a")) {
+        anchor.addEventListener("click", (event) => {
+          anchorClicks += 1;
+          event.preventDefault();
+        });
+      }
+      const before = dom.window.location.href;
+      await React.act(async () => {
+        button.click();
+      });
+      assert.equal(anchorClicks, 0, agent.slug);
+      assert.equal(dom.window.location.href, before, agent.slug);
+      assert.equal(button.getAttribute("aria-pressed"), "true", agent.slug);
+      assert.match(container.textContent ?? "", /1 selected/);
+      assert.match(container.textContent ?? "", /Total \$99/);
+      await React.act(async () => {
+        button.click();
+      });
+      assert.equal(anchorClicks, 0, agent.slug);
+      assert.equal(button.getAttribute("aria-pressed"), "false", agent.slug);
+      assert.match(container.textContent ?? "", /0 selected/);
+      assert.match(container.textContent ?? "", /Total \$0/);
+    }
+    await React.act(async () => {
+      root.unmount();
+    });
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });
+    }
+    dom.window.close();
+  }
 });
 
 test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
@@ -224,6 +397,10 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(news, /MediaBot/);
   assert.equal(news.includes("News Curator"), false);
   assert.match(news, /Turn your business news into a short, branded video update/);
+  assert.equal(news.includes("The MediaBot role is still being decided"), false);
+  assert.equal(news.includes("the same $99 kit terms apply"), false);
+  assert.match(news, /The membership is open now, whatever kit you start with/);
+  assert.match(news, /Done-for-You is open now, whatever kit you start with/);
   assert.equal(draftLabelCount(news), 0);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);
