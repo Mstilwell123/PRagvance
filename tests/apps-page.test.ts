@@ -8,7 +8,7 @@ import AppsPage, { metadata } from "../src/app/apps/page.tsx";
 import Header from "../src/components/Header.tsx";
 import Footer from "../src/components/Footer.tsx";
 import { APPS, B2B_APPS, B2C_APPS } from "../src/lib/apps.ts";
-import { AI_INTELLECTUAL_CAPITAL_URL, NAV } from "../src/lib/site.ts";
+import { AI_INTELLECTUAL_CAPITAL_URL, CUSTOM_APP_INTRO_CALL_URL, NAV } from "../src/lib/site.ts";
 
 const B2B = [
   ["MinutesIntel.ai", "https://www.minutesintel.ai/"],
@@ -139,6 +139,19 @@ test("each /apps card is one external link covering the whole card", () => {
   assert.equal(html.includes("AppDemo"), false);
   assert.equal(html.includes("MinutePush"), false);
   assert.equal(html.includes('href="/apps"'), false);
+});
+
+test("the Custom build Start Here link books the intro call", () => {
+  assert.equal(CUSTOM_APP_INTRO_CALL_URL, "https://calendly.com/pragvance/custom-app-intro-call");
+  const html = renderToStaticMarkup(createElement(AppsPage));
+  const heading = html.indexOf(">Custom build<");
+  const card = html.slice(heading, html.indexOf("</article>", heading));
+  const start = card.match(/<a\b[^>]*aria-label="Start Here: Custom App \/ Saas"[^>]*>/);
+  assert.ok(start);
+  assert.match(start[0], new RegExp(`href="${CUSTOM_APP_INTRO_CALL_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+  assert.match(start[0], /target="_blank"/);
+  assert.match(start[0], /rel="noopener noreferrer"/);
+  assert.match(card, /href="\/contact\?interest=custom#contact"[^>]*>Talk about your next app/);
 });
 
 test("the nav label is App / Saas and page titles stay Apps / Saas", () => {

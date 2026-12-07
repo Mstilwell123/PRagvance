@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { B2B_APPS, B2C_APPS, type ShowcaseApp } from "@/lib/apps";
-import { PRODUCT_PAGES } from "@/lib/pricing";
+import { CUSTOM_APP_INTRO_CALL_URL } from "@/lib/site";
 import StartHereLink from "@/components/StartHereLink";
 
 export const metadata: Metadata = {
@@ -167,7 +167,7 @@ export default function AppsPage() {
             >
               Talk about your next app →
             </Link>
-            <StartHereLink href={PRODUCT_PAGES.customApp} label="Custom App / Saas" className="mt-3 block text-left" />
+            <StartHereLink href={CUSTOM_APP_INTRO_CALL_URL} label="Custom App / Saas" className="mt-3 block text-left" />
           </article>
         </div>
       </section>

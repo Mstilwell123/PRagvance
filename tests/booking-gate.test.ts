@@ -415,6 +415,7 @@ test("a public url from calendly is not stored or shown, and a retry can store o
 });
 
 test("site source and redirects do not contain a public calendly url", async () => {
+  const allowedPublicIntro = "https://calendly.com/pragvance/custom-app-intro-call";
   const forbidden = /60-minute-1-1-consultation|calendly\.com\/pragvance|CONSULTATION_BOOKING_URL/;
   function files(dir: string): string[] {
     const out: string[] = [];
@@ -431,7 +432,7 @@ test("site source and redirects do not contain a public calendly url", async () 
   for (const root of roots) {
     const list = statSync(root).isDirectory() ? files(root) : [root];
     for (const path of list) {
-      const text = readFileSync(path, "utf8");
+      const text = readFileSync(path, "utf8").split(allowedPublicIntro).join("");
       if (forbidden.test(text)) hits.push(path);
     }
   }
