@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { B2B_APPS, B2C_APPS, type ShowcaseApp } from "@/lib/apps";
-import { PRODUCT_PAGES } from "@/lib/pricing";
+import { CUSTOM_APP_INTRO_CALL_URL } from "@/lib/site";
 import StartHereLink from "@/components/StartHereLink";
 
 export const metadata: Metadata = {
@@ -24,9 +23,28 @@ const logoMotion =
   "motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105";
 
 function AppCard({ app }: { app: ShowcaseApp }) {
+  const lockup = Boolean(app.still);
   return (
-    <a href={app.url} target="_blank" rel="noopener noreferrer" className={appCard}>
-      {app.logo ? (
+    <a
+      href={app.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${appCard} min-h-[170px] justify-center${lockup ? " min-w-0" : ""}`}
+    >
+      {lockup && app.logo ? (
+        <picture className="block w-full min-w-0 max-w-[240px]">
+          <source srcSet={app.still} media="(prefers-reduced-motion: reduce)" />
+          <img
+            src={app.logo}
+            alt="AI Spin Up by Pragvance"
+            width={507}
+            height={335}
+            loading="lazy"
+            decoding="async"
+            className={`mx-auto h-auto w-auto max-h-[5.25rem] max-w-[min(100%,240px)] rounded-xl object-contain ${logoMotion}`}
+          />
+        </picture>
+      ) : app.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={app.logo}
@@ -49,7 +67,7 @@ function AppCard({ app }: { app: ShowcaseApp }) {
           {app.tag}
         </span>
       ) : null}
-      <h3 className="mt-2 text-sm font-semibold text-[color:var(--gold-bright)]">{app.name}</h3>
+      <h3 className={lockup ? "sr-only" : "mt-2 text-sm font-semibold text-[color:var(--gold-bright)]"}>{app.name}</h3>
       <p className="mt-1 text-xs text-[color:var(--text-muted)]">{app.description}</p>
       <span className="mt-2 block text-center text-xs text-[color:var(--electric-bright)] hover:underline">
         Start Here
@@ -58,7 +76,7 @@ function AppCard({ app }: { app: ShowcaseApp }) {
   );
 }
 
-const rowGrid = "grid grid-cols-1 items-center gap-3 md:grid-cols-2 lg:grid-cols-5";
+const cardRow = "grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:grid-cols-4";
 const rowTitle = "text-4xl font-bold tracking-tight md:text-5xl";
 const rowSubtitle = "mt-1 text-xs text-[color:var(--text-muted)]";
 
@@ -67,14 +85,16 @@ function RowLabel({
   title,
   subtitle,
   titleColor,
+  className = "",
 }: {
   id: string;
   title: string;
   subtitle: string;
   titleColor: string;
+  className?: string;
 }) {
   return (
-    <div className="px-2 text-center">
+    <div className={`px-2 text-center ${className}`}>
       <h2 id={id} className={`${rowTitle} ${titleColor}`}>
         {title}
       </h2>
@@ -102,14 +122,15 @@ export default function AppsPage() {
           waiting on a traditional PM.
         </p>
 
-        <section className="mt-10" aria-labelledby="b2b-heading">
-          <div className={rowGrid}>
-            <RowLabel
-              id="b2b-heading"
-              title="B2B"
-              subtitle="Business to business"
-              titleColor="text-[color:var(--text)]"
-            />
+        <section id="b2b" className="mt-10 scroll-mt-24" aria-labelledby="b2b-heading">
+          <RowLabel
+            id="b2b-heading"
+            title="B2B"
+            subtitle="Business to business"
+            titleColor="text-[color:var(--text)]"
+            className="mb-3 !px-0 !text-left"
+          />
+          <div className={cardRow}>
             {B2B_APPS.map((app) => (
               <AppCard key={app.name} app={app} />
             ))}
@@ -118,14 +139,15 @@ export default function AppsPage() {
 
         <hr className="my-12 h-[2px] w-full border-0 bg-[rgba(208,162,86,0.6)]" />
 
-        <section aria-labelledby="b2c-heading">
-          <div className={rowGrid}>
-            <RowLabel
-              id="b2c-heading"
-              title="B2C"
-              subtitle="Business to consumer"
-              titleColor="text-[color:var(--gold-bright)]"
-            />
+        <section id="b2c" className="scroll-mt-24" aria-labelledby="b2c-heading">
+          <RowLabel
+            id="b2c-heading"
+            title="B2C"
+            subtitle="Business to consumer"
+            titleColor="text-[color:var(--gold-bright)]"
+            className="mb-3 !px-0 !text-left"
+          />
+          <div className={cardRow}>
             {B2C_APPS.map((app) => (
               <AppCard key={app.name} app={app} />
             ))}
@@ -138,13 +160,12 @@ export default function AppsPage() {
             <p className="mt-2 text-sm text-[color:var(--text-muted)]">
               Need a product, not only agents? Start a build conversation.
             </p>
-            <Link
-              href="/contact?interest=custom#contact"
-              className="mt-4 inline-block text-sm text-[color:var(--electric-bright)] hover:underline"
-            >
-              Talk about your next app →
-            </Link>
-            <StartHereLink href={PRODUCT_PAGES.customApp} label="Custom App / Saas" className="mt-3 block text-left" />
+            <StartHereLink
+              href={CUSTOM_APP_INTRO_CALL_URL}
+              label="Custom App / Saas"
+              variant="button"
+              className="mt-4 inline-flex whitespace-nowrap rounded-full bg-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-black transition hover:bg-[color:var(--gold-bright)] electric-ring"
+            />
           </article>
         </div>
       </section>

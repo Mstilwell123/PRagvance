@@ -26,6 +26,12 @@ export const NAV = [
 
 export const AI_SPIN_UP_URL = "https://www.aispinup.io";
 
+/** Pricing on AI Spin Up. A link only — checkout stays on that site. */
+export const AI_SPIN_UP_PRICING_URL = "https://aispinup.io/#pricing-h";
+
+/** Intro call for a custom app. Booking stays on Calendly. */
+export const CUSTOM_APP_INTRO_CALL_URL = "https://calendly.com/pragvance/custom-app-intro-call";
+
 const headerPages = NAV.filter(
   (item) => item.href !== "/" && item.href !== "/assessment" && item.href !== "/aiworkforce",
 );
@@ -40,6 +46,7 @@ export const HEADER_NAV: readonly HeaderNavItem[] = [
   ...headerPages.slice(0, contactAt),
   ...(assessment ? [assessment] : []),
   ...headerPages.slice(contactAt),
+  { href: SITE.skoolUrl, label: "Join AI Workforce", external: true },
 ];
 
 export const FAQ = [

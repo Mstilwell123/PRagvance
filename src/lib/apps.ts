@@ -5,6 +5,8 @@ export type ShowcaseApp = {
   url: string;
   /** Path under /public, or null to show an initial tile. */
   logo: string | null;
+  /** Still image used when the logo is an animation and motion is reduced. */
+  still?: string;
   /** One line taken from the app's own site or README. */
   description: string;
   /** Small label drawn on the card, such as Saas. */
@@ -21,12 +23,6 @@ export const B2B_APPS: ShowcaseApp[] = [
       "Privacy-first, on-device meeting recording and AI-generated board-quality minutes for CEOs and business consultants.",
   },
   {
-    name: "App N Saas Builder",
-    url: "https://www.appnsaasbuilder.com/",
-    logo: "/apps/appnsaasbuilder.png",
-    description: "Know how close your app is to shipping.",
-  },
-  {
     name: "ShowPiece.Pro",
     url: "https://showpiece.pro/",
     logo: "/apps/showpiece.png",
@@ -38,10 +34,23 @@ export const B2B_APPS: ShowcaseApp[] = [
     logo: "/apps/ai-intellectual-capital.png",
     description: "Training and certification for working with Grok Bot.",
   },
+  {
+    name: "App N Saas Builder",
+    url: "https://www.appnsaasbuilder.com/",
+    logo: "/apps/appnsaasbuilder.png",
+    description: "Know how close your app is to shipping.",
+  },
 ];
 
-/** Bottom-row order, left to right. Reorder this list to change the row. */
+/** Display order. Four compact cards, left to right. */
 export const B2C_APPS: ShowcaseApp[] = [
+  {
+    name: "AI Spin Up",
+    url: "https://aispinup.io",
+    logo: "/logos/aispinup-logo.webp",
+    still: "/logos/aispinup-logo.png",
+    description: "AI agents that support your team, not replace it.",
+  },
   {
     name: "My Briefing",
     url: "https://mybriefing.us/",
