@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { B2B_APPS, B2C_APPS, type ShowcaseApp } from "@/lib/apps";
 import { CUSTOM_APP_INTRO_CALL_URL } from "@/lib/site";
@@ -161,13 +160,12 @@ export default function AppsPage() {
             <p className="mt-2 text-sm text-[color:var(--text-muted)]">
               Need a product, not only agents? Start a build conversation.
             </p>
-            <Link
-              href="/contact?interest=custom#contact"
-              className="mt-4 inline-block text-sm text-[color:var(--electric-bright)] hover:underline"
-            >
-              Talk about your next app →
-            </Link>
-            <StartHereLink href={CUSTOM_APP_INTRO_CALL_URL} label="Custom App / Saas" className="mt-3 block text-left" />
+            <StartHereLink
+              href={CUSTOM_APP_INTRO_CALL_URL}
+              label="Custom App / Saas"
+              variant="button"
+              className="mt-4 inline-flex whitespace-nowrap rounded-full bg-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-black transition hover:bg-[color:var(--gold-bright)] electric-ring"
+            />
           </article>
         </div>
       </section>

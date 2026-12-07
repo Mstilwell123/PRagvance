@@ -151,7 +151,9 @@ test("the Custom build Start Here link books the intro call", () => {
   assert.match(start[0], new RegExp(`href="${CUSTOM_APP_INTRO_CALL_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
   assert.match(start[0], /target="_blank"/);
   assert.match(start[0], /rel="noopener noreferrer"/);
-  assert.match(card, /href="\/contact\?interest=custom#contact"[^>]*>Talk about your next app/);
+  assert.match(start[0], /rounded-full bg-\[color:var\(--gold\)\] px-3 py-2 text-center text-sm font-semibold text-black transition hover:bg-\[color:var\(--gold-bright\)\] electric-ring/);
+  assert.equal(card.includes("Talk about your next app"), false);
+  assert.equal(card.includes("/contact?interest=custom"), false);
 });
 
 test("the nav label is App / Saas and page titles stay Apps / Saas", () => {
