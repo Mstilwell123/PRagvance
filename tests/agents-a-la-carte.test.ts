@@ -148,6 +148,7 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.match(buy[0], /target="_blank"/);
   assert.match(buy[0], /rel="noopener"/);
   assert.match(buy[0], /bg-\[color:var\(--gold\)\]/);
+  assert.match(buy[0], /gold-ink/);
 
   const footerHtml = renderToStaticMarkup(createElement(Footer));
   assert.equal(footerHtml.includes("SaaS B2B / B2C"), false);
@@ -171,7 +172,7 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   const ogImages = hubMetadata.openGraph?.images;
   const ogUrl = Array.isArray(ogImages) ? ogImages[0] : ogImages;
   const ogHref = typeof ogUrl === "string" ? ogUrl : ogUrl && "url" in ogUrl ? String(ogUrl.url) : "";
-  assert.match(ogHref, /pragvance-banner-1280\.webp/);
+  assert.match(ogHref, /\/og\.png$/);
 
   const html = renderToStaticMarkup(createElement(HubPage));
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
@@ -504,7 +505,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(staff.includes("CSV"), false);
 
   const cosMeta = await generateMetadata({ params: Promise.resolve({ slug: "chief-of-staff" }) });
-  assert.equal(cosMeta.alternates?.canonical, "https://pragvance.ai/agents-a-la-carte/chief-of-staff");
+  assert.equal(cosMeta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/chief-of-staff");
   assert.match(String(cosMeta.description), /Checkout isn't open yet/);
   assert.equal(String(cosMeta.description).includes("each request gets an owner"), false);
   const cosRobots = cosMeta.robots;

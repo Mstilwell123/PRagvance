@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PRICING, PRODUCT_PAGES } from "@/lib/pricing";
-import { SITE } from "@/lib/site";
+import { pageSocial, SITE } from "@/lib/site";
 
 const PATH = PRODUCT_PAGES.customApp;
+const title = "Custom App / Saas (preview)";
+const description =
+  "Preview of Pragvance Custom App / Saas: a custom quote for software built around your company's requirements. Pending approval. This page is not for indexing.";
 
 export const metadata: Metadata = {
-  title: "Custom App / Saas (preview)",
-  description:
-    "Preview of Pragvance Custom App / Saas: a custom quote for software built around your company's requirements. Pending approval. This page is not for indexing.",
+  title,
+  description,
   robots: {
     index: false,
     follow: false,
@@ -18,12 +20,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: { canonical: PATH },
-  openGraph: {
-    title: "Custom App / Saas (preview)",
-    description: "Draft preview, pending approval.",
-    url: PATH,
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
-  },
+  ...pageSocial(`${title} | ${SITE.name}`, description, PATH),
 };
 
 const cta =

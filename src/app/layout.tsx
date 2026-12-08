@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { SITE } from "@/lib/site";
+import { pageSocial, SITE } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,14 +16,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const defaultTitle =
+  "Pragvance — Practical AI for Business | AI Workforce & Grok Bot Department";
+const defaultDescription =
+  "Staff a Grok Bot department — roles, skills, tools, routines. Join AI Workforce ($99/mo). Practical AI built to advance your business.";
+const homeSocial = pageSocial(defaultTitle, defaultDescription, SITE.url);
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Pragvance — Practical AI for Business | AI Workforce & Grok Bot Department",
+    default: defaultTitle,
     template: "%s | Pragvance",
   },
-  description:
-    "Staff a Grok Bot department — roles, skills, tools, routines. Join AI Workforce ($99/mo). Practical AI built to advance your business.",
+  description: defaultDescription,
   keywords: [
     "Practical AI",
     "Grok Bot",
@@ -41,27 +46,10 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  ...homeSocial,
   openGraph: {
-    type: "website",
+    ...homeSocial.openGraph,
     locale: "en_US",
-    url: SITE.url,
-    siteName: SITE.name,
-    title: "Pragvance — Practical AI for Business",
-    description: SITE.tagline,
-    images: [
-      {
-        url: "/logo-lockup.png",
-        width: 1200,
-        height: 630,
-        alt: "Pragvance logo lockup",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Pragvance — Practical AI for Business",
-    description: SITE.tagline,
-    images: ["/logo-lockup.png"],
   },
   robots: {
     index: true,

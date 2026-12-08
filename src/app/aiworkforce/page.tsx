@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-import { SITE } from "@/lib/site";
+import { pageSocial, SITE } from "@/lib/site";
+
+const title = "AI Workforce — Grok Bot Training on Skool | $99/mo";
+const description =
+  "Join AI Workforce on Skool — $99/mo. Weekly live training to build a Grok Bot agent team for your business. Classroom stays on Skool.";
 
 export const metadata: Metadata = {
-  title: "AI Workforce — Grok Bot Training on Skool | $99/mo",
-  description:
-    "Join AI Workforce on Skool — $99/mo. Weekly live training to build a Grok Bot agent team for your business. Classroom stays on Skool.",
+  title,
+  description,
   alternates: { canonical: "/aiworkforce" },
-  openGraph: {
-    title: "AI Workforce — Grok Bot Training | $99/mo",
-    description:
-      "Weekly live training to staff a Grok Bot department. Join AI Workforce on Skool.",
-    url: "/aiworkforce",
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
-  },
+  ...pageSocial(`${title} | ${SITE.name}`, description, "/aiworkforce"),
 };
 
 export default function SwarmPage() {

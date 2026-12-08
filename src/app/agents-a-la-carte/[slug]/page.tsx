@@ -10,6 +10,7 @@ import {
   agentCanonical,
 } from "@/lib/agents-a-la-carte";
 import { chiefOfStaffMetadata } from "@/lib/chief-of-staff-page";
+import { SITE } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -30,20 +31,23 @@ export async function generateMetadata({
   if (agent.slug === "chief-of-staff") return chiefOfStaffMetadata();
   const description = agent.summary;
   const canonical = agentCanonical(agent.slug);
+  const pageTitle = `${agent.title} | Agents a la Carte | ${SITE.name}`;
   return {
     title: `${agent.title} | Agents a la Carte`,
     description,
     robots: { index: ALACARTE_INDEXABLE, follow: ALACARTE_INDEXABLE },
     alternates: { canonical },
     openGraph: {
-      title: `${agent.title} | Pragvance`,
+      title: pageTitle,
       description,
       url: canonical,
-      images: [{ url: ALACARTE_OG_IMAGE, width: 1280, height: 548, alt: "Pragvance" }],
+      type: "website",
+      siteName: SITE.name,
+      images: [{ url: ALACARTE_OG_IMAGE, width: 1200, height: 630, alt: `${SITE.name} — ${SITE.tagline}` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${agent.title} | Pragvance`,
+      title: pageTitle,
       description,
       images: [ALACARTE_OG_IMAGE],
     },

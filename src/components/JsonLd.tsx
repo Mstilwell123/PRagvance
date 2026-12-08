@@ -9,7 +9,7 @@ export default function JsonLd() {
     url: SITE.url,
     email: SITE.email,
     description: SITE.tagline,
-    logo: `${SITE.url}/logo-lockup.png`,
+    logo: `${SITE.url}${SITE.logo}`,
     address: {
       "@type": "PostalAddress",
       addressRegion: "OR",

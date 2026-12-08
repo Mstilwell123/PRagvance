@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PRICING } from "./pricing";
 
 /** Public AI Intellectual Capital landing page. Final domain is set (Nov 22, 2026). */
@@ -7,12 +8,48 @@ export const SITE = {
   name: "Pragvance",
   legal: "PRAGVANCE LLC",
   tagline: "Practical AI. Built to advance your business.",
-  url: "https://pragvance.ai",
+  /** Live host. The apex 308s to www. */
+  url: "https://www.pragvance.ai",
+  /** 1200×630 social card. Composed from the brand lockup in /public/brand. */
+  ogImage: "/og.png",
+  /** Wordmark that exists in the repo. /logo-lockup.png does not. */
+  logo: "/brand/pragvance-banner-1280.webp",
   email: "support@pragvance.ai",
   location: "Oregon, USA",
   skoolUrl: "https://www.skool.com/aiworkforce",
   swarmPrice: PRICING.aiWorkforce.short,
 } as const;
+
+const ogImage = {
+  url: SITE.ogImage,
+  width: 1200,
+  height: 630,
+  alt: `${SITE.name} — ${SITE.tagline}`,
+} as const;
+
+/** Open Graph and Twitter cards whose title matches the document title. */
+export function pageSocial(
+  title: string,
+  description: string,
+  url: string,
+): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: {
+      title,
+      description,
+      url,
+      type: "website",
+      siteName: SITE.name,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage.url],
+    },
+  };
+}
 
 export const NAV = [
   { href: "/", label: "Home" },

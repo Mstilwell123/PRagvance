@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CheckoutButton from "@/components/CheckoutButton";
 import { PRICING } from "@/lib/pricing";
-import { SITE } from "@/lib/site";
+import { pageSocial, SITE } from "@/lib/site";
 
 const PATH = "/consultation";
+const title = "One-on-One AI Consultation (preview)";
+const description = `Preview of the Pragvance One-on-One AI Consultation: ${PRICING.consultation.amount} / session, ${PRICING.consultation.duration}, one-on-one by video. Pending approval. This page is not for indexing.`;
 
 export const metadata: Metadata = {
-  title: "One-on-One AI Consultation (preview)",
-  description: `Preview of the Pragvance One-on-One AI Consultation: ${PRICING.consultation.amount} / session, ${PRICING.consultation.duration}, one-on-one by video. Pending approval. This page is not for indexing.`,
+  title,
+  description,
   robots: {
     index: false,
     follow: false,
@@ -18,12 +20,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: { canonical: PATH },
-  openGraph: {
-    title: "One-on-One AI Consultation (preview)",
-    description: "Draft preview, pending approval.",
-    url: PATH,
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
-  },
+  ...pageSocial(`${title} | ${SITE.name}`, description, PATH),
 };
 
 const purchaseBtn =

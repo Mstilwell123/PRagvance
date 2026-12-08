@@ -26,7 +26,8 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: ALACARTE_CANONICAL,
     type: "website",
-    images: [{ url: ALACARTE_OG_IMAGE, width: 1280, height: 548, alt: "Pragvance" }],
+    siteName: SITE.name,
+    images: [{ url: ALACARTE_OG_IMAGE, width: 1200, height: 630, alt: `${SITE.name} — ${SITE.tagline}` }],
   },
   twitter: {
     card: "summary_large_image",
@@ -74,7 +75,7 @@ export default function AgentsALaCartePage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.pragvance.ai/" },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
       { "@type": "ListItem", position: 2, name: ALACARTE_NAV_LABEL, item: ALACARTE_CANONICAL },
     ],
   };

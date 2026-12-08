@@ -110,6 +110,41 @@ img {
   box-shadow: 0 0 0 1px rgba(1, 175, 252, 0.7), 0 0 28px rgba(9, 155, 228, 0.35);
 }
 
+/* Unlayered `a { color: inherit }` beats Tailwind's layered text-* utilities,
+   so gold pills were painting near-white. This opt-in wins for those two labels. */
+a.gold-ink,
+a.gold-ink:hover,
+a.gold-ink:focus-visible {
+  color: #000;
+}
+
+/* Five B2B cards: one column on a phone, a full-width 3+2 from 640px,
+   and five equal columns from 1024px so 1440px is one row. */
+@media (min-width: 640px) {
+  .b2b-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .b2b-grid > :nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .b2b-grid > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .b2b-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .b2b-grid > :nth-child(-n + 3),
+  .b2b-grid > :nth-child(n + 4) {
+    grid-column: auto;
+  }
+}
+
 .section-pad {
   padding-inline: 1.25rem;
 }

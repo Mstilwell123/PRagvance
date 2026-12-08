@@ -53,7 +53,7 @@ test("done-for-you page is indexable and uses only the approved offer", () => {
   const ogImages = metadata.openGraph?.images;
   const ogUrl = Array.isArray(ogImages) ? ogImages[0] : ogImages;
   const ogHref = typeof ogUrl === "string" ? ogUrl : ogUrl && "url" in ogUrl ? String(ogUrl.url) : "";
-  assert.match(ogHref, /pragvance-banner-1280\.webp/);
+  assert.match(ogHref, /\/og\.png$/);
   assert.equal(ogHref.includes("logo-lockup"), false);
 
   const html = renderToStaticMarkup(createElement(DoneForYouPage));

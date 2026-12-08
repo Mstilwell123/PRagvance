@@ -2,20 +2,17 @@ import type { Metadata } from "next";
 import AssessmentQuiz from "@/components/AssessmentQuiz";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { ASSESSMENT_SCORE_MAX, QUESTIONS } from "@/lib/assessment-questions";
-import { FAQ } from "@/lib/site";
+import { FAQ, pageSocial } from "@/lib/site";
 
 const questionCount = QUESTIONS.length;
+const title = "AI Assessment — How well does your company use AI? | Pragvance";
+const description = `Free AI Assessment: a ${questionCount}-question diagnostic (score 0–${ASSESSMENT_SCORE_MAX}) that bands how your company uses AI — and where AI Workforce, a consultation, or a custom build fits. Replaces the old Reality Check.`;
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Assessment — How well does your company use AI? | Pragvance" },
-  description: `Free AI Assessment: a ${questionCount}-question diagnostic (score 0–${ASSESSMENT_SCORE_MAX}) that bands how your company uses AI — and where AI Workforce, a consultation, or a custom build fits. Replaces the old Reality Check.`,
+  title: { absolute: title },
+  description,
   alternates: { canonical: "/assessment" },
-  openGraph: {
-    title: "AI Assessment — How well does your company use AI?",
-    description: `${questionCount} questions. Honest bands (0–${ASSESSMENT_SCORE_MAX}). No fake percentages — AI Workforce, consultation, apps, or clarity.`,
-    url: "/assessment",
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
-  },
+  ...pageSocial(title, description, "/assessment"),
 };
 
 const assessmentAbout =

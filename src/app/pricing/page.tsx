@@ -3,23 +3,19 @@ import Link from "next/link";
 import GrokBotNote from "@/components/GrokBotNote";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { PRICING, PRODUCT_PAGES } from "@/lib/pricing";
-import { AI_INTELLECTUAL_CAPITAL_URL } from "@/lib/site";
+import { AI_INTELLECTUAL_CAPITAL_URL, pageSocial } from "@/lib/site";
 import StartHereLink from "@/components/StartHereLink";
 import CheckoutButton from "@/components/CheckoutButton";
 
+const TITLE = "Pricing | Pragvance.ai";
 const DESC =
   "Compare AI Workforce training, one-on-one consultation, Done-for-You setup, and custom app development.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Pricing | Pragvance.ai" },
+  title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: "/pricing" },
-  openGraph: {
-    title: "Pricing | Pragvance.ai",
-    description: DESC,
-    url: "/pricing",
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
-  },
+  ...pageSocial(TITLE, DESC, "/pricing"),
 };
 
 const card =

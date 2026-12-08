@@ -8,6 +8,7 @@ import {
   agentCanonical,
   type Agent,
 } from "@/lib/agents-a-la-carte";
+import { SITE } from "@/lib/site";
 
 const btnGhost =
   "inline-flex min-h-11 items-center justify-center rounded-full border border-[color:var(--line)] px-6 py-3 text-sm font-semibold text-[color:var(--text)] transition hover:bg-[color:var(--bg-panel)]";
@@ -22,13 +23,13 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://www.pragvance.ai/",
+        item: `${SITE.url}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: ALACARTE_NAV_LABEL,
-        item: "https://www.pragvance.ai/agents-a-la-carte",
+        item: `${SITE.url}/agents-a-la-carte`,
       },
       {
         "@type": "ListItem",
