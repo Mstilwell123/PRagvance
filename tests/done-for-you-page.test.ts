@@ -80,6 +80,19 @@ test("done-for-you page is indexable and uses only the approved offer", () => {
   assert.match(html, /"price":"500"/);
   assert.match(html, /"@type":"FAQPage"/);
   assert.match(html, /support@pragvance\.ai/);
+  assert.match(html, /Up to 5 agents, tools, ad tracking, and a handover/);
+  assert.match(html, /Ad Tracking run by our agent/);
+  assert.match(html, /Nothing for you to set up/);
+  assert.match(html, /Know exactly which ad brought you each buyer/);
+  assert.match(html, /agent does the ad tracking for you/);
+  assert.match(html, /How we track it/);
+  assert.match(html, /What you get every week/);
+  assert.match(html, /Lead-source tracking/);
+  assert.match(html, /weekly buyers-by-source report/);
+  assert.match(html, /Can you tell which ad brought in a buyer\?/);
+  assert.match(html, /GoHighLevel, Stripe and Calendly/);
+  assert.equal(html.toLowerCase().includes("no extra cost"), false);
+  assert.equal(html.toLowerCase().includes("add-on"), false);
 
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) =>
     JSON.parse(match[1]) as { "@type"?: string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] },
@@ -89,7 +102,7 @@ test("done-for-you page is indexable and uses only the approved offer", () => {
   for (const item of faqLd.mainEntity) {
     const details = html.slice(html.indexOf(`>${item.name}<`));
     const answer = details.slice(details.indexOf("<p"), details.indexOf("</p>"));
-    const visible = answer.replace(/<[^>]+>/g, "");
+    const visible = answer.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
     assert.equal(visible, item.acceptedAnswer.text);
   }
 

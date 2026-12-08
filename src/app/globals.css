@@ -32,6 +32,8 @@
   --color-muted: var(--text-muted);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* 68.75rem = 1100px. Named so it sorts after md, unlike an arbitrary px variant. */
+  --breakpoint-desk: 68.75rem;
 }
 
 * {
