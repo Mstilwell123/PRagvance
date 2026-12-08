@@ -39,7 +39,7 @@ const btnGhost =
 const kicker = "text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]";
 const heading = "mt-3 text-2xl font-semibold text-[color:var(--text)] md:text-4xl";
 
-const WALK_AWAY = [
+const WALK_AWAY: { title: string; body: string; price?: string }[] = [
   {
     title: "One department",
     body: "Up to 5 Grok Bot agents, built as one department.",
@@ -54,6 +54,7 @@ const WALK_AWAY = [
   },
   {
     title: "Ad Tracking run by our agent",
+    price: "$99/month",
     body: "Our agent tracks which ad or campaign brought in each lead, call and sale, and reports your buyers and revenue per source every week. Nothing for you to set up.",
   },
 ];
@@ -73,7 +74,7 @@ const SETUP = [
   },
   {
     title: "3 to 5 scheduled routines",
-    body: "For example, a morning inbox sort, a weekly brief, notes after sales calls, or a weekly buyers-by-source report.",
+    body: "For example, a morning inbox sort, a weekly brief, or notes after sales calls.",
   },
   {
     title: "One starter bot",
@@ -90,10 +91,6 @@ const SETUP = [
   {
     title: "Handover and a 30-day check-in",
     body: "A handover meeting when the setup is finished, then a check-in 30 days later.",
-  },
-  {
-    title: "Lead-source tracking",
-    body: "Source tracking from the first click to payment, set up and run by Pragvance. Nothing for you to set up.",
   },
 ];
 
@@ -146,7 +143,7 @@ const TRACKING_STEPS = [
 ];
 
 const TRACKING_CALLOUT =
-  "Pragvance's agent does the ad tracking for you. You don't set anything up. Our agent tracks which ad or campaign brought in each lead, booked call and purchase, and reports your buyers and revenue for each source every week. It's part of the done-for-you service, set up and run by Pragvance.";
+  "Pragvance's agent does the ad tracking for you. You don't set anything up. Our agent tracks which ad or campaign brought in each lead, booked call and purchase, and reports your buyers and revenue for each source every week. You can opt in, and Pragvance sets it up and runs it.";
 
 const FAQ = [
   {
@@ -175,7 +172,7 @@ const FAQ = [
   },
   {
     q: "Can you tell which ad brought in a buyer?",
-    a: "Our agent tracks which ad or campaign brought in each lead, booked call and purchase, and reports your buyers and revenue for each source every week. Pragvance sets it up and runs it as part of the done-for-you service, so you don't set anything up.",
+    a: "Our agent tracks which ad or campaign brought in each lead, booked call and purchase, and reports your buyers and revenue for each source every week. You can opt in, and Pragvance sets it up and runs it, so you don't set anything up.",
   },
 ];
 
@@ -221,11 +218,23 @@ function AnswerText({ text }: { text: string }) {
   return text;
 }
 
-function StepCard({ n, title, body }: { n: string; title: string; body: string }) {
+function StepCard({ n, title, body, price }: { n: string; title: string; body: string; price?: string }) {
+  const agentTitle = price && title.endsWith(" agent") ? title.slice(0, -"agent".length) : null;
   return (
     <article className="panel h-full p-6">
       <p className="text-2xl font-semibold text-[color:var(--gold)]">{n}</p>
-      <h3 className="mt-2 text-lg font-semibold text-[color:var(--text)]">{title}</h3>
+      <h3 className="mt-2 text-lg font-semibold leading-snug text-[color:var(--text)]">
+        {agentTitle ? (
+          <>
+            {agentTitle}
+            <span className="whitespace-nowrap">
+              agent <span className="text-sm font-semibold text-[color:var(--gold)]">{price}</span>
+            </span>
+          </>
+        ) : (
+          title
+        )}
+      </h3>
       <p className="mt-2 text-sm leading-relaxed text-[color:var(--text-muted)]">{body}</p>
     </article>
   );
@@ -316,10 +325,10 @@ export default function DoneForYouPage() {
 
       <section id="included" className="section-pad mx-auto max-w-6xl scroll-mt-24 pb-16 md:pb-20">
         <p className={kicker}>What you walk away with</p>
-        <h2 className={heading}>Up to 5 agents, tools, ad tracking, and a handover</h2>
+        <h2 className={heading}>Up to 5 agents, tools, and a handover</h2>
         <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 desk:grid-cols-4">
           {WALK_AWAY.map((item, index) => (
-            <StepCard key={item.title} n={String(index + 1)} title={item.title} body={item.body} />
+            <StepCard key={item.title} n={String(index + 1)} title={item.title} body={item.body} price={item.price} />
           ))}
         </div>
       </section>
@@ -354,8 +363,8 @@ export default function DoneForYouPage() {
         </div>
         <p className="mt-6 max-w-3xl text-[color:var(--text-muted)] md:text-lg">
           Most businesses can tell you how many clicks they got. Few can tell you which ad produced
-          the person who paid. With every done-for-you client, Pragvance sets up source tracking from
-          first click to payment.
+          the person who paid. When you opt in, Pragvance sets up source tracking from first click to
+          payment.
         </p>
 
         <h3 className="mt-16 text-2xl font-semibold text-[color:var(--text)] md:text-3xl">How we track it</h3>
