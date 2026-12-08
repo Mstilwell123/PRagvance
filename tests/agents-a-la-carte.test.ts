@@ -12,7 +12,7 @@ import AgentPage, {
 import Header from "../src/components/Header.tsx";
 import Footer from "../src/components/Footer.tsx";
 import { portraitSlugs } from "../src/components/agents/AgentPortrait.tsx";
-import { AI_SPIN_UP_PRICING_URL, HEADER_NAV, NAV } from "../src/lib/site.ts";
+import { HEADER_NAV, NAV } from "../src/lib/site.ts";
 import sitemap from "../src/app/sitemap.ts";
 import {
   AGENTS,
@@ -112,11 +112,7 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   const primaryStart = header.indexOf('aria-label="Primary"');
   const primary = header.slice(primaryStart, header.indexOf("</nav>", primaryStart));
   const primaryHrefs = [...primary.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(primaryHrefs, [
-    ...HEADER_ORDER.map((row) => row[1]),
-    "/contact",
-    AI_SPIN_UP_PRICING_URL,
-  ]);
+  assert.deepEqual(primaryHrefs, [...HEADER_ORDER.map((row) => row[1]), "/contact"]);
   const spin = primary.match(/<a\b[^>]*href="https:\/\/www\.aispinup\.io"[^>]*>/);
   assert.ok(spin);
   assert.match(spin[0], /target="_blank"/);
@@ -143,11 +139,9 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.ok(book);
   assert.match(book[0], /border-\[color:var\(--gold\)\]/);
   assert.equal(book[0].includes("bg-[color:var(--gold)]"), false);
-  const buy = primary.match(/<a\b[^>]*href="https:\/\/aispinup\.io\/#pricing-h"[^>]*>/);
-  assert.ok(buy);
-  assert.match(buy[0], /target="_blank"/);
-  assert.match(buy[0], /rel="noopener"/);
-  assert.match(buy[0], /bg-\[color:var\(--gold\)\]/);
+  assert.equal(primary.includes("Buy Now"), false);
+  assert.equal(primary.includes("aispinup.io/#pricing-h"), false);
+  assert.equal(header.includes("Buy Now"), false);
 
   const footerHtml = renderToStaticMarkup(createElement(Footer));
   assert.equal(footerHtml.includes("SaaS B2B / B2C"), false);
@@ -156,10 +150,19 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
 
   const source = readFileSync("src/components/Header.tsx", "utf8");
   assert.equal((source.match(/HEADER_NAV\.map/g) || []).length, 2);
-  assert.match(source, /xl:flex/);
-  assert.match(source, /xl:hidden/);
-  assert.equal(source.includes("lg:flex"), false);
-  assert.equal(source.includes("lg:hidden"), false);
+  assert.match(source, /lg:flex/);
+  assert.match(source, /lg:hidden/);
+  assert.match(source, /gap-x-2/);
+  assert.match(source, /xl:gap-x-4/);
+  assert.match(source, /px-1\.5/);
+  assert.match(source, /xl:px-2\.5/);
+  assert.match(source, /text-xs/);
+  assert.match(source, /xl:text-sm/);
+  assert.equal(source.includes("gap-x-0.5"), false);
+  assert.equal(source.includes("xl:flex"), false);
+  assert.equal(source.includes("xl:hidden"), false);
+  assert.equal(source.includes("Buy Now"), false);
+  assert.equal(source.includes("AI_SPIN_UP_PRICING_URL"), false);
   assert.equal(source.includes("Join AI Workforce —"), false);
 });
 
