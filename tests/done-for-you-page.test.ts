@@ -80,19 +80,27 @@ test("done-for-you page is indexable and uses only the approved offer", () => {
   assert.match(html, /"price":"500"/);
   assert.match(html, /"@type":"FAQPage"/);
   assert.match(html, /support@pragvance\.ai/);
-  assert.match(html, /Up to 5 agents, tools, ad tracking, and a handover/);
-  assert.match(html, /Ad Tracking run by our agent/);
+  assert.match(html, /Up to 5 agents, tools, and a handover/);
+  assert.equal(html.includes("tools, ad tracking"), false);
+  assert.match(html, /Ad Tracking run by our <span class="whitespace-nowrap">agent <span class="text-sm font-semibold text-\[color:var\(--gold\)\]">\$99\/month<\/span><\/span>/);
+  assert.match(html, /\$99\/month/);
+  assert.equal((html.match(/\$99\/month/g) || []).length, 1);
+  assert.equal(html.includes("$149"), false);
+  assert.equal(html.includes("$100"), false);
+  assert.equal(html.includes("$199"), false);
   assert.match(html, /Nothing for you to set up/);
   assert.match(html, /Know exactly which ad brought you each buyer/);
   assert.match(html, /agent does the ad tracking for you/);
+  assert.match(html, /You can opt in, and Pragvance sets it up and runs it/);
+  assert.equal(html.includes("part of the done-for-you service"), false);
+  assert.equal(html.includes("With every done-for-you client"), false);
+  assert.equal(html.includes("Lead-source tracking"), false);
+  assert.equal(html.includes("buyers-by-source"), false);
   assert.match(html, /How we track it/);
   assert.match(html, /What you get every week/);
-  assert.match(html, /Lead-source tracking/);
-  assert.match(html, /weekly buyers-by-source report/);
   assert.match(html, /Can you tell which ad brought in a buyer\?/);
   assert.match(html, /GoHighLevel, Stripe and Calendly/);
   assert.equal(html.toLowerCase().includes("no extra cost"), false);
-  assert.equal(html.toLowerCase().includes("add-on"), false);
 
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) =>
     JSON.parse(match[1]) as { "@type"?: string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] },
