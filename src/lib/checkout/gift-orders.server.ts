@@ -3,6 +3,7 @@
  * (Upstash Redis / Vercel KV, or in-memory). A Postgres table is proposed
  * in db/migrations/0002_gift_orders.up.sql but is not applied or provisioned.
  */
+import { readStripeAttribution } from "../attribution";
 import { getJson, setJson } from "../kv.server";
 import type { GiftPath, GiftPlan, GiftTier } from "./gift.server";
 
@@ -25,6 +26,14 @@ export type GiftOrder = {
   installment_paid_count?: number;
   installment_capped?: boolean;
   counted_invoice_ids?: string[];
+  video_id?: string | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  utm_term?: string | null;
+  utm_content?: string | null;
+  first_touch_at?: string | null;
+  lead_email?: string | null;
 };
 
 export type GiftOrderStore = {
@@ -78,6 +87,7 @@ export function giftOrderFromSession(input: {
   if (path !== "gift" && path !== "direct") return null;
   const plan = giftPlanFromMetadata(meta);
   const invoiceIds = input.invoiceId ? [input.invoiceId] : [];
+  const attr = readStripeAttribution(meta);
   return {
     checkout_session_id: input.sessionId,
     tier,
@@ -97,6 +107,14 @@ export function giftOrderFromSession(input: {
     installment_paid_count: plan === "installment" && input.status === "paid" ? invoiceIds.length || 1 : undefined,
     installment_capped: false,
     counted_invoice_ids: plan === "installment" && input.status === "paid" ? invoiceIds : undefined,
+    video_id: attr.video_id,
+    utm_source: attr.utm_source,
+    utm_medium: attr.utm_medium,
+    utm_campaign: attr.utm_campaign,
+    utm_term: attr.utm_term,
+    utm_content: attr.utm_content,
+    first_touch_at: attr.first_touch_at,
+    lead_email: attr.lead_email,
   };
 }
 

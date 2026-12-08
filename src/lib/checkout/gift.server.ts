@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type Stripe from "stripe";
 import { GIFT_INSTALLMENT_COUNT } from "./gift-pricing";
+import { mergeCheckoutAttribution } from "./attribution.server";
 
 export const GIFT_TIERS = ["starter", "headstart", "builder"] as const;
 export type GiftTier = (typeof GIFT_TIERS)[number];
@@ -179,6 +180,8 @@ export type GiftCheckoutDeps = {
   secretKey?: () => string | undefined;
   nowIsoDate?: () => string;
   idempotencyKey?: string;
+  /** Already read from the pv_attr cookie. Re-validated before it is sent to Stripe. */
+  attribution?: Record<string, string | undefined> | null;
   createSession: (
     params: Stripe.Checkout.SessionCreateParams,
     options: { idempotencyKey: string },
@@ -261,6 +264,8 @@ export async function handleGiftCheckout(raw: unknown, deps: GiftCheckoutDeps): 
     const coupon = couponIdForGiftCheckout(parsed.value.tier, env);
     if (coupon) params.discounts = [{ coupon }];
   }
+
+  mergeCheckoutAttribution(params, deps.attribution);
 
   const idempotencyKey =
     deps.idempotencyKey?.trim() ||

@@ -11,6 +11,14 @@ export type Entitlement = {
   status: "active" | "canceled";
   stripe_event_id: string;
   created_at: string;
+  video_id?: string | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  utm_term?: string | null;
+  utm_content?: string | null;
+  first_touch_at?: string | null;
+  lead_email?: string | null;
 };
 
 const entKey = (sessionId: string) => `entitlement:${sessionId}`;

@@ -121,3 +121,59 @@ export async function getJson<T>(key: string): Promise<T | null> {
 export function _resetJsonMemory() {
   memStr.clear();
 }
+
+const memLists = new Map<string, string[]>();
+const memSets = new Map<string, Set<string>>();
+
+/** Add a member to a set. true when it was not already present. */
+export async function kvSadd(key: string, member: string): Promise<boolean> {
+  if (restCfg()) {
+    try {
+      const [n] = await pipeline([["SADD", key, member]]);
+      return Number(n) > 0;
+    } catch (e) {
+      console.error("[kv] sadd failed, using memory", e instanceof Error ? e.message : e);
+    }
+  }
+  const set = memSets.get(key) ?? new Set<string>();
+  memSets.set(key, set);
+  if (set.has(member)) return false;
+  set.add(member);
+  return true;
+}
+
+export async function kvSrem(key: string, member: string): Promise<void> {
+  if (restCfg()) {
+    try {
+      await pipeline([["SREM", key, member]]);
+      return;
+    } catch (e) {
+      console.error("[kv] srem failed, using memory", e instanceof Error ? e.message : e);
+    }
+  }
+  memSets.get(key)?.delete(member);
+}
+
+export async function kvRpush(key: string, value: string): Promise<void> {
+  if (restCfg()) {
+    await pipeline([["RPUSH", key, value]]);
+    return;
+  }
+  const list = memLists.get(key) ?? [];
+  list.push(value);
+  memLists.set(key, list);
+}
+
+export async function kvLrange(key: string): Promise<string[]> {
+  if (restCfg()) {
+    const [rows] = await pipeline([["LRANGE", key, "0", "-1"]]);
+    if (!Array.isArray(rows)) return [];
+    return rows.filter((row): row is string => typeof row === "string");
+  }
+  return [...(memLists.get(key) ?? [])];
+}
+
+export function _resetKvCollections() {
+  memLists.clear();
+  memSets.clear();
+}
