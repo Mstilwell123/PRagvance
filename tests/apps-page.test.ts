@@ -103,6 +103,11 @@ test("each /apps card is one external link covering the whole card", () => {
     assert.equal(card.includes("<h2"), false);
     assert.match(card, /<h3/);
     assert.match(card, /p-3/);
+    if (name === "MinutesIntel.ai") {
+      assert.match(card, /src="\/brand\/minutesintel\/minutesintel-mark\.png"/);
+      assert.equal(card.includes("/apps/minutesintel.png"), false);
+      assert.equal(card.includes("minutesintel-logo.png"), false);
+    }
     if (name === "AI Spin Up") {
       assert.match(card, /src="\/logos\/aispinup-logo\.webp"/);
       assert.match(card, /srcSet="\/logos\/aispinup-logo\.png"/);
@@ -171,6 +176,23 @@ test("the nav label is App / Saas and page titles stay Apps / Saas", () => {
   assert.equal(header.includes("SaaS B2B / B2C"), false);
   assert.equal(footer.includes("SaaS B2B / B2C"), false);
   assert.match(footer, /href="\/apps"[^>]*>App \/ Saas</);
+});
+
+test("MinutesIntel menu art is the official lockup and a square monogram crop", () => {
+  const pngSize = (path: string) => {
+    const buf = readFileSync(path);
+    assert.equal(buf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    assert.equal(buf.toString("ascii", 12, 16), "IHDR");
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  };
+  const dir = "public/brand/minutesintel";
+  assert.deepEqual(pngSize(`${dir}/minutesintel-logo.png`), { width: 980, height: 170 });
+  assert.deepEqual(pngSize(`${dir}/minutesintel-mark.png`), { width: 160, height: 160 });
+  assert.deepEqual(pngSize(`${dir}/minutesintel-mark-32.png`), { width: 32, height: 32 });
+  assert.deepEqual(pngSize(`${dir}/minutesintel-mark-16.png`), { width: 16, height: 16 });
+  assert.equal(existsSync("public/apps/minutesintel.png"), false);
+  const minutes = B2B_APPS.find((app) => app.name === "MinutesIntel.ai");
+  assert.equal(minutes?.logo, "/brand/minutesintel/minutesintel-mark.png");
 });
 
 test("AppDemo.live and MinutePushPro are gone from this repo", () => {
