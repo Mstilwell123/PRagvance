@@ -99,9 +99,13 @@ test("each /apps card is one external link covering the whole card", () => {
     assert.match(card, /motion-safe:hover:-translate-y-0\.5/);
     assert.match(card, /focus-visible:outline/);
     assert.equal((card.match(/<a\b/g) || []).length, 1);
-    assert.match(card, />Start Here</);
     assert.equal(card.includes("<h2"), false);
     assert.match(card, /<h3/);
+    if (name === "ID-Clare") {
+      assert.equal(card.includes(">Start Here<"), false);
+    } else {
+      assert.match(card, />Start Here</);
+    }
     assert.match(card, /p-3/);
     if (name === "AI Spin Up") {
       assert.match(card, /src="\/logos\/aispinup-logo\.webp"/);
@@ -134,7 +138,26 @@ test("each /apps card is one external link covering the whole card", () => {
       assert.equal(card.includes("lg:col-span-"), false);
       assert.equal(card.includes("!border-2"), false);
     }
+    if (name === "ID-Clare") {
+      assert.match(card, /aria-label="ID-Clare: Know who you are in Christ"/);
+      assert.match(card, /<h3 class="sr-only">ID-Clare<\/h3>/);
+      assert.match(card, /Know who you are in Christ\./);
+      assert.equal(card.includes("Speak the Word"), false);
+      assert.equal(card.includes("Live from truth"), false);
+      assert.equal(card.includes('text-[color:var(--gold-bright)]">ID-Clare'), false);
+      assert.match(card, /href="https:\/\/id-clare\.vercel\.app\/"/);
+    } else if (name !== "AI Spin Up") {
+      assert.match(card, new RegExp(`text-\\[color:var\\(--gold-bright\\)\\]">${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+    }
   }
+
+  assert.match(html, /"@type":"SoftwareApplication"/);
+  assert.match(html, /"name":"ID-Clare"/);
+  assert.match(html, /"description":"Know who you are in Christ\."/);
+  assert.match(html, /"url":"https:\/\/id-clare\.vercel\.app\/"/);
+  assert.match(html, /"image":"https:\/\/pragvance\.ai\/apps\/id-clare\.png"/);
+  assert.equal(html.includes("Speak the Word"), false);
+  assert.equal(html.includes("Live from truth"), false);
 
   assert.equal(html.includes("AppDemo"), false);
   assert.equal(html.includes("MinutePush"), false);

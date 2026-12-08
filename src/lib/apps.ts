@@ -11,6 +11,10 @@ export type ShowcaseApp = {
   description: string;
   /** Small label drawn on the card, such as Saas. */
   tag?: string;
+  /** Keep the name in the card for assistive tech and SEO, but do not show it. */
+  hideName?: boolean;
+  /** The card stays one link. Do not paint the visible Start Here label. */
+  hideCta?: boolean;
 };
 
 /** Business-to-business cards, in display order. */
@@ -67,7 +71,9 @@ export const B2C_APPS: ShowcaseApp[] = [
     name: "ID-Clare",
     url: "https://id-clare.vercel.app/",
     logo: "/apps/id-clare.png",
-    description: "Know who you are in Christ. Speak the Word. Live from truth.",
+    description: "Know who you are in Christ.",
+    hideName: true,
+    hideCta: true,
   },
 ];
 
