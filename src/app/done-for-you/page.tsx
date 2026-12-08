@@ -317,7 +317,7 @@ export default function DoneForYouPage() {
       <section id="included" className="section-pad mx-auto max-w-6xl scroll-mt-24 pb-16 md:pb-20">
         <p className={kicker}>What you walk away with</p>
         <h2 className={heading}>Up to 5 agents, tools, ad tracking, and a handover</h2>
-        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 min-[1100px]:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 desk:grid-cols-4">
           {WALK_AWAY.map((item, index) => (
             <StepCard key={item.title} n={String(index + 1)} title={item.title} body={item.body} />
           ))}
