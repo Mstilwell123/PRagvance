@@ -9,6 +9,8 @@ import {
 } from "@/lib/assessment-lead";
 import { safeLogDetail } from "@/lib/checkout/paid";
 import { recordAssessmentLead, runAssessmentLead } from "@/lib/crm.server";
+import { ATTR_MAX_AGE_SEC, LEAD_EMAIL_COOKIE, resolveAttribution } from "@/lib/attribution";
+import { LIMITS } from "@/lib/lead";
 
 export const runtime = "nodejs";
 
@@ -17,9 +19,12 @@ type ResendResult = { error: { message?: string } | null };
 export type AssessmentLeadDeps = {
   env?: NodeJS.ProcessEnv;
   now?: () => Date;
+  cookieHeader?: string | null;
   recordLead?: (lead: AssessmentLead) => Promise<void>;
   sendEmail?: (lead: AssessmentLead, env: NodeJS.ProcessEnv) => Promise<void>;
 };
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function spamTrap(raw: unknown): boolean {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
@@ -70,9 +75,12 @@ export async function handleAssessmentLead(
   if (!parsed.ok) return { status: 400, body: { error: parsed.error } };
 
   const env = deps.env ?? process.env;
+  const now = (deps.now ?? (() => new Date()))();
+  const attribution = resolveAttribution(deps.cookieHeader ?? null, raw, now.getTime()) ?? parsed.lead.attribution ?? null;
   const lead: AssessmentLead = {
     ...parsed.lead,
-    submittedAt: (deps.now ?? (() => new Date()))().toISOString(),
+    ...(attribution ? { attribution } : {}),
+    submittedAt: now.toISOString(),
   };
 
   await runAssessmentLead(lead, deps.recordLead ?? recordAssessmentLead);
@@ -87,6 +95,19 @@ export async function handleAssessmentLead(
   return { status: 200, body: { ok: true } };
 }
 
+function withLeadEmail(res: NextResponse, email: string) {
+  const value = email.trim().toLowerCase();
+  if (!value || value.length > LIMITS.email || !EMAIL_RE.test(value)) return res;
+  res.cookies.set(LEAD_EMAIL_COOKIE, value, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: ATTR_MAX_AGE_SEC,
+  });
+  return res;
+}
+
 export async function POST(req: Request) {
   let body: unknown;
   try {
@@ -94,6 +115,11 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
-  const result = await handleAssessmentLead(body);
-  return NextResponse.json(result.body, { status: result.status });
+  const result = await handleAssessmentLead(body, { cookieHeader: req.headers.get("cookie") });
+  const res = NextResponse.json(result.body, { status: result.status });
+  if (result.status === 200 && body && typeof body === "object" && !spamTrap(body)) {
+    const email = (body as { email?: unknown }).email;
+    if (typeof email === "string") return withLeadEmail(res, email);
+  }
+  return res;
 }

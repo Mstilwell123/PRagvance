@@ -8,6 +8,8 @@ import {
   type AssessmentLead,
 } from "./assessment-lead";
 import { claimOnce, getJson, release, setJson } from "./kv.server";
+import { attributionNoteLines, ghlAttributionFields, ghlAttributionSource } from "./attribution";
+import { recordLeadTouch } from "./touchpoints.server";
 
 const API = "https://services.leadconnectorhq.com";
 const VERSION = "2021-07-28";
@@ -64,44 +66,83 @@ function nameFields(name: string | null): { name?: string; firstName?: string; l
   return { name, firstName, ...(lastName ? { lastName } : {}) };
 }
 
-export async function sendLeadToCrm(lead: LeadInput): Promise<string> {
-  const cfg = crmConfig();
-  if (!cfg) throw new Error("CRM env not configured");
-  const { token, locationId } = cfg;
-  const customFields = [{ id: OFFER_FIELD_ID, field_value: lead.offer }];
-  const utmLines = Object.entries(lead.utm).map(([k, v]) => `${k}: ${v}`);
-  const res = await ghlPost(token, "/contacts/upsert", {
+export type GhlPost = (
+  path: string,
+  body: unknown,
+  timeoutMs: number,
+) => Promise<{
+  ok: boolean;
+  status: number;
+  text: () => Promise<string>;
+  json: () => Promise<{ contact?: { id?: string } } | null>;
+}>;
+
+/** Upsert body for a contact-form lead. Location id is the caller's AI Workforce location. */
+export function contactLeadUpsert(lead: LeadInput, locationId: string, env: NodeJS.ProcessEnv = process.env) {
+  const customFields = [
+    { id: OFFER_FIELD_ID, field_value: lead.offer },
+    ...ghlAttributionFields(lead.attribution, env),
+  ];
+  return {
     locationId,
     ...nameFields(lead.name),
     email: lead.email,
     source: lead.utm.utm_source ? `pragvance.ai (${lead.utm.utm_source})` : "pragvance.ai contact form",
     customFields,
-    attributionSource: Object.keys(lead.utm).length
-      ? {
-          utmSource: lead.utm.utm_source,
-          utmMedium: lead.utm.utm_medium,
-          utmCampaign: lead.utm.utm_campaign,
-          utmTerm: lead.utm.utm_term,
-          utmContent: lead.utm.utm_content,
-        }
-      : undefined,
-  }, CALL_TIMEOUT_MS);
-  if (!res.ok) throw new Error(`upsert ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  const id: string | undefined = (await res.json())?.contact?.id;
-  if (!id) throw new Error("upsert returned no contact id");
+    attributionSource: ghlAttributionSource(lead.utm),
+  };
+}
 
-  const tagRes = await ghlPost(token, `/contacts/${id}/tags`, { tags: [LEAD_TAG] }, CALL_TIMEOUT_MS);
-  if (!tagRes.ok) throw new Error(`tags ${tagRes.status}: ${(await tagRes.text()).slice(0, 300)}`);
-
-  const note = [
+export function contactLeadNote(lead: LeadInput): string {
+  const utmLines = Object.entries(lead.utm).map(([k, v]) => `${k}: ${v}`);
+  return [
     `Offer: ${lead.offer}`,
     lead.building && `What they're building: ${lead.building}`,
     lead.message && `Message: ${lead.message}`,
     ...utmLines,
+    ...attributionNoteLines(lead.attribution),
   ].filter(Boolean).join("\n\n");
-  const noteRes = await ghlPost(token, `/contacts/${id}/notes`, { body: note }, CALL_TIMEOUT_MS);
+}
+
+export async function sendLeadToCrm(
+  lead: LeadInput,
+  deps?: { env?: NodeJS.ProcessEnv; post?: GhlPost; recordTouch?: (lead: LeadInput) => Promise<void> },
+): Promise<string> {
+  await (deps?.recordTouch ?? ((item: LeadInput) => recordLeadTouch({
+    channel: "contact",
+    email: item.email,
+    attribution: item.attribution,
+  })))(lead);
+  const env = deps?.env ?? process.env;
+  const token = env.GHL_PRIVATE_TOKEN?.trim();
+  const locationId = env.GHL_LOCATION_ID?.trim();
+  if (!token || !locationId) throw new Error("CRM env not configured");
+  const post: GhlPost = deps?.post ?? (async (path, body, timeoutMs) => {
+    const res = await ghlPost(token, path, body, timeoutMs);
+    return {
+      ok: res.ok,
+      status: res.status,
+      text: () => res.text(),
+      json: async () => {
+        try {
+          return (await res.json()) as { contact?: { id?: string } } | null;
+        } catch {
+          return null;
+        }
+      },
+    };
+  });
+  const res = await post("/contacts/upsert", contactLeadUpsert(lead, locationId, env), CALL_TIMEOUT_MS);
+  if (!res.ok) throw new Error(`upsert ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const id: string | undefined = (await res.json())?.contact?.id;
+  if (!id) throw new Error("upsert returned no contact id");
+
+  const tagRes = await post(`/contacts/${id}/tags`, { tags: [LEAD_TAG] }, CALL_TIMEOUT_MS);
+  if (!tagRes.ok) throw new Error(`tags ${tagRes.status}: ${(await tagRes.text()).slice(0, 300)}`);
+
+  const noteRes = await post(`/contacts/${id}/notes`, { body: contactLeadNote(lead) }, CALL_TIMEOUT_MS);
   if (!noteRes.ok) {
-    await noteRes.body?.cancel().catch(() => undefined);
+    await noteRes.text().catch(() => "");
     console.error("[lead] note failed", noteRes.status);
   }
   return id;
@@ -214,7 +255,8 @@ export const ASSESSMENT_LEAD_TIMEOUT_MS = 4_000;
 
 /**
  * Upsert an assessment lead, tag the band, and save the score note.
- * No custom fields. Throws on failure; callers decide whether to keep going.
+ * Video custom fields are added only when their env ids are set.
+ * Throws on failure; callers decide whether to keep going.
  */
 export async function upsertAssessmentLead(
   input: AssessmentLead,
@@ -222,6 +264,7 @@ export async function upsertAssessmentLead(
     locationId: string;
     post: (path: string, body: unknown, timeoutMs: number) => Promise<CrmPostResponse>;
     now?: () => number;
+    env?: NodeJS.ProcessEnv;
   },
 ): Promise<void> {
   const clock = deps.now ?? Date.now;
@@ -232,14 +275,20 @@ export async function upsertAssessmentLead(
     return deps.post(path, body, left);
   };
 
-  const res = await post("/contacts/upsert", {
+  const fields = ghlAttributionFields(input.attribution, deps.env ?? process.env);
+  const noteLines = attributionNoteLines(input.attribution);
+  const upsertBody: Record<string, unknown> = {
     locationId: deps.locationId,
     email: input.email,
     phone: input.phone,
     companyName: input.company,
     source: ASSESSMENT_SOURCE,
     ...nameFields(input.name),
-  });
+  };
+  const attributionSource = ghlAttributionSource(input.attribution?.utm ?? {});
+  if (attributionSource) upsertBody.attributionSource = attributionSource;
+  if (fields.length) upsertBody.customFields = fields;
+  const res = await post("/contacts/upsert", upsertBody);
   if (!res.ok) throw new Error(`ghl upsert ${res.status}`);
   const id = (await res.json())?.contact?.id;
   if (typeof id !== "string" || !CONTACT_ID.test(id)) throw new Error("ghl upsert returned no contact id");
@@ -247,12 +296,19 @@ export async function upsertAssessmentLead(
   const tagRes = await post(`/contacts/${id}/tags`, { tags: [...assessmentLeadTags(input.band)] });
   if (!tagRes.ok) throw new Error(`ghl tags ${tagRes.status}`);
 
-  const noteRes = await post(`/contacts/${id}/notes`, { body: assessmentLeadNote(input) });
+  const note = noteLines.length ? `${assessmentLeadNote(input)}\n${noteLines.join("\n")}` : assessmentLeadNote(input);
+  const noteRes = await post(`/contacts/${id}/notes`, { body: note });
   if (!noteRes.ok) throw new Error(`ghl note ${noteRes.status}`);
 }
 
 /** Live CRM write. Returns without throwing when GHL env is unset. */
 export async function recordAssessmentLead(input: AssessmentLead): Promise<void> {
+  await recordLeadTouch({
+    channel: "assessment",
+    email: input.email,
+    attribution: input.attribution,
+    at: input.submittedAt,
+  });
   const cfg = crmConfig();
   if (!cfg) {
     console.warn("[crm] assessment lead skipped: GHL_PRIVATE_TOKEN or GHL_LOCATION_ID unset");

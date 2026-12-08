@@ -1,4 +1,5 @@
 import type Stripe from "stripe";
+import { isVideoId } from "../attribution";
 import { getOrCreateBookingLink } from "./booking-link.server";
 import { singleUseBookingUrl, type IssuedLink } from "./calendly.server";
 import { isBookingProduct, isProductKey, PRODUCTS, type ProductKey } from "./products";
@@ -19,6 +20,7 @@ export type CheckoutSnapshot = {
   productKey: string | null;
   email: string | null;
   name: string | null;
+  videoId?: string | null;
 };
 
 /** Map a Stripe Checkout Session onto the fields the booking page is allowed to trust. */
@@ -31,6 +33,7 @@ export function snapshotFromStripe(session: Stripe.Checkout.Session): CheckoutSn
     productKey: session.metadata?.product_key ?? null,
     email: session.customer_details?.email ?? null,
     name: session.customer_details?.name ?? null,
+    ...(isVideoId(session.metadata?.video_id) ? { videoId: session.metadata.video_id } : {}),
   };
 }
 
@@ -140,6 +143,8 @@ export async function loadBookingPage(
     retrieve: deps.retrieve ?? retrieveCheckoutSession,
     issueLink: deps.issueLink ?? ((session) => getOrCreateBookingLink(session.id, {
       productKey: isProductKey(session.productKey) ? session.productKey : undefined,
+      videoId: session.videoId ?? null,
+      email: session.email,
     })),
   });
 }

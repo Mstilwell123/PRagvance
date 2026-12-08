@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { validateLead } from "@/lib/lead";
 import { sendLeadToCrm } from "@/lib/crm.server";
+import { ATTR_MAX_AGE_SEC, LEAD_EMAIL_COOKIE, leadWithAttribution } from "@/lib/attribution";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,14 +40,30 @@ export async function POST(req: Request) {
   }
   const v = validateLead(body);
   if (!v.ok) return NextResponse.json({ ok: false, error: v.error }, { status: 400 });
+  const lead = leadWithAttribution(req.headers.get("cookie"), body, v.lead);
   // Second key the client can't rotate by changing headers.
-  const byEmail = await incrWindow(`lead:email:${v.lead.email.toLowerCase()}`, WINDOW_SEC);
+  const byEmail = await incrWindow(`lead:email:${lead.email.toLowerCase()}`, WINDOW_SEC);
   if (byEmail.count > MAX_PER_EMAIL) return tooMany(byEmail.ttl);
   try {
-    await sendLeadToCrm(v.lead);
-    return NextResponse.json({ ok: true });
+    await sendLeadToCrm(lead);
+    return withLeadEmail(NextResponse.json({ ok: true }), lead.email);
   } catch (err) {
+    if (err instanceof Error && err.message === "CRM env not configured" && process.env.VERCEL_ENV === "preview") {
+      console.info("[lead] preview mock crm (GHL env unset)");
+      return withLeadEmail(NextResponse.json({ ok: true }), lead.email);
+    }
     console.error("[lead] CRM handoff failed:", err instanceof Error ? err.message : err);
     return NextResponse.json({ ok: false, error: GENERIC_ERROR }, { status: 502 });
   }
+}
+
+function withLeadEmail(res: NextResponse, email: string) {
+  res.cookies.set(LEAD_EMAIL_COOKIE, email.trim().toLowerCase(), {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: ATTR_MAX_AGE_SEC,
+  });
+  return res;
 }

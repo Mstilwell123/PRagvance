@@ -1,3 +1,4 @@
+import { isVideoId } from "../attribution";
 import type { ProductKey } from "./products";
 
 /**
@@ -55,7 +56,26 @@ export function singleUseBookingUrl(raw: unknown): string | null {
   const parts = url.pathname.split("/").filter(Boolean);
   if (parts[0] !== "d" || parts.length < 2) return null;
   if (parts.some((part) => !/^[A-Za-z0-9-]+$/.test(part))) return null;
-  return `https://calendly.com/${parts.join("/")}`;
+  const utm = url.searchParams.get("utm_content");
+  const query = isVideoId(utm) ? `?utm_content=${utm}` : "";
+  return `https://calendly.com/${parts.join("/")}${query}`;
+}
+
+/** Keep a valid utm_content vid and add one when the checkout session has a video id. */
+export function bookingUrlWithVideo(raw: string, videoId: string | null | undefined): string | null {
+  const base = singleUseBookingUrl(raw);
+  if (!base) return null;
+  if (!isVideoId(videoId)) return base;
+  const url = new URL(base);
+  if (!url.searchParams.get("utm_content")) url.searchParams.set("utm_content", videoId);
+  return singleUseBookingUrl(url.toString());
+}
+
+export function vidFromBookingUrl(raw: unknown): string | null {
+  const url = singleUseBookingUrl(raw);
+  if (!url) return null;
+  const vid = new URL(url).searchParams.get("utm_content");
+  return isVideoId(vid) ? vid : null;
 }
 
 /** POST /scheduling_links with max_event_count 1. Throws if the response is not a single-use URL. */
