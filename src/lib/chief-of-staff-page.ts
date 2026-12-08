@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ALACARTE_INDEXABLE, ALACARTE_OG_IMAGE } from "@/lib/agents-a-la-carte";
+import { SITE } from "@/lib/site";
 
 /** Vague, buyer-facing copy for the Chief of Staff prototype. No operating detail. */
-export const CHIEF_OF_STAFF_CANONICAL = "https://pragvance.ai/agents-a-la-carte/chief-of-staff";
+export const CHIEF_OF_STAFF_CANONICAL = `${SITE.url}/agents-a-la-carte/chief-of-staff`;
 
 export const CHIEF_OF_STAFF_TITLE = "Chief of Staff AI agent kit";
 
@@ -56,7 +57,8 @@ export function chiefOfStaffMetadata(): Metadata {
       description: CHIEF_OF_STAFF_DESCRIPTION,
       url: CHIEF_OF_STAFF_CANONICAL,
       type: "website",
-      images: [{ url: ALACARTE_OG_IMAGE, width: 1280, height: 548, alt: "Pragvance" }],
+      siteName: SITE.name,
+      images: [{ url: ALACARTE_OG_IMAGE, width: 1200, height: 630, alt: `${SITE.name} — ${SITE.tagline}` }],
     },
     twitter: {
       card: "summary_large_image",

@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { SITE } from "@/lib/site";
+import { pageSocial, SITE } from "@/lib/site";
+
+const title = "Privacy Policy | Pragvance.ai";
+const description = "How Pragvance.ai collects, uses, and protects your information.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Privacy Policy | Pragvance.ai" },
-  description: "How Pragvance.ai collects, uses, and protects your information.",
+  title: { absolute: title },
+  description,
   alternates: { canonical: "/privacy" },
+  ...pageSocial(title, description, "/privacy"),
 };
 
 const mail = <a href={`mailto:${SITE.email}`} className="text-[color:var(--electric-bright)] hover:underline">{SITE.email}</a>;

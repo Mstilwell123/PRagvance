@@ -4,9 +4,8 @@ import CheckoutButton from "@/components/CheckoutButton";
 import { PRICING } from "@/lib/pricing";
 import { SITE } from "@/lib/site";
 
-const CANONICAL = "https://www.pragvance.ai/done-for-you";
-/** Live brand image. /logo-lockup.png 404s on www.pragvance.ai. */
-const OG_IMAGE = "https://www.pragvance.ai/brand/pragvance-banner-1280.webp";
+const CANONICAL = `${SITE.url}/done-for-you`;
+const OG_IMAGE = `${SITE.url}${SITE.ogImage}`;
 const TITLE = "Done-for-You AI Agent Setup";
 const DESCRIPTION =
   "Done-for-You AI agent setup from Pragvance: up to 5 Grok Bot agents as one department. $5,000 one-time setup plus $500/month support, paid as a $2,500 deposit and $2,500 at handover in week 4.";
@@ -21,7 +20,8 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: CANONICAL,
     type: "website",
-    images: [{ url: OG_IMAGE, width: 1280, height: 548, alt: "Pragvance" }],
+    siteName: SITE.name,
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${SITE.name} — ${SITE.tagline}` }],
   },
   twitter: {
     card: "summary_large_image",
@@ -201,7 +201,7 @@ export default function DoneForYouPage() {
       "@type": "Organization",
       name: SITE.name,
       legalName: SITE.legal,
-      url: "https://www.pragvance.ai",
+      url: SITE.url,
       email: SITE.email,
     },
     offers: [
@@ -240,7 +240,7 @@ export default function DoneForYouPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.pragvance.ai/" },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
       { "@type": "ListItem", position: 2, name: "Done-for-You Complete Setup", item: CANONICAL },
     ],
   };

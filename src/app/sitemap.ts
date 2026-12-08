@@ -17,18 +17,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
   ];
-  const now = new Date();
+  // No per-page modified date is stored. Omit lastmod rather than stamp build time.
   const pages = paths.map((path) => ({
     url: `${SITE.url}${path || "/"}`,
-    lastModified: now,
-    changeFrequency: path === "" ? "weekly" : "monthly",
+    changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
     priority: path === "" ? 1 : 0.7,
   })) satisfies MetadataRoute.Sitemap;
   const alacarte = [ALACARTE_CANONICAL, ...AGENTS.map((agent) =>
     agent.slug === "chief-of-staff" ? CHIEF_OF_STAFF_CANONICAL : agentCanonical(agent.slug),
   )].map((url) => ({
     url,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

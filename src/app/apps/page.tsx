@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import Faq from "@/components/Faq";
 import { B2B_APPS, B2C_APPS, type ShowcaseApp } from "@/lib/apps";
-import { CUSTOM_APP_INTRO_CALL_URL } from "@/lib/site";
+import { CUSTOM_APP_INTRO_CALL_URL, pageSocial, SITE } from "@/lib/site";
 import StartHereLink from "@/components/StartHereLink";
 
+const title = "Apps / Saas Portfolio";
+const description =
+  "Thin portfolio of AI apps & Saas from Pragvance — including MinutesIntel.ai. We turn a locked PRD into a shipped product.";
+
 export const metadata: Metadata = {
-  title: "Apps / Saas Portfolio",
-  description:
-    "Thin portfolio of AI apps & Saas from Pragvance — including MinutesIntel.ai. We turn a locked PRD into a shipped product.",
+  title,
+  description,
   alternates: { canonical: "/apps" },
-  openGraph: {
-    title: "Apps / Saas | Pragvance",
-    description: "MinutesIntel.ai and custom AI product builds.",
-    url: "/apps",
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
-  },
+  ...pageSocial(`${title} | ${SITE.name}`, description, "/apps"),
 };
 
 const appCard =
@@ -39,9 +39,9 @@ function AppCard({ app }: { app: ShowcaseApp }) {
             alt="AI Spin Up by Pragvance"
             width={507}
             height={335}
-            loading="lazy"
+            fetchPriority="high"
             decoding="async"
-            className={`mx-auto h-auto w-auto max-h-[5.25rem] max-w-[min(100%,240px)] rounded-xl object-contain ${logoMotion}`}
+            className={`mx-auto block h-auto w-full max-w-[240px] rounded-xl object-contain ${logoMotion}`}
           />
         </picture>
       ) : app.logo ? (
@@ -76,7 +76,7 @@ function AppCard({ app }: { app: ShowcaseApp }) {
   );
 }
 
-const cardRow = "grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:grid-cols-4";
+const b2cRow = "grid grid-cols-1 items-stretch gap-3 md:grid-cols-3";
 const rowTitle = "text-4xl font-bold tracking-tight md:text-5xl";
 const rowSubtitle = "mt-1 text-xs text-[color:var(--text-muted)]";
 
@@ -104,6 +104,19 @@ function RowLabel({
 }
 
 export default function AppsPage() {
+  preload("/logos/aispinup-logo.webp", {
+    as: "image",
+    type: "image/webp",
+    fetchPriority: "high",
+    media: "(prefers-reduced-motion: no-preference)",
+  });
+  preload("/logos/aispinup-logo.png", {
+    as: "image",
+    type: "image/png",
+    fetchPriority: "high",
+    media: "(prefers-reduced-motion: reduce)",
+  });
+
   return (
     <>
       <BreadcrumbJsonLd
@@ -130,7 +143,7 @@ export default function AppsPage() {
             titleColor="text-[color:var(--text)]"
             className="mb-3 !px-0 !text-left"
           />
-          <div className={cardRow}>
+          <div className="b2b-grid grid grid-cols-1 items-stretch gap-3">
             {B2B_APPS.map((app) => (
               <AppCard key={app.name} app={app} />
             ))}
@@ -147,7 +160,7 @@ export default function AppsPage() {
             titleColor="text-[color:var(--gold-bright)]"
             className="mb-3 !px-0 !text-left"
           />
-          <div className={cardRow}>
+          <div className={b2cRow}>
             {B2C_APPS.map((app) => (
               <AppCard key={app.name} app={app} />
             ))}
@@ -164,11 +177,14 @@ export default function AppsPage() {
               href={CUSTOM_APP_INTRO_CALL_URL}
               label="Custom App / Saas"
               variant="button"
-              className="mt-4 inline-flex whitespace-nowrap rounded-full bg-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-black transition hover:bg-[color:var(--gold-bright)] electric-ring"
+              className="gold-ink mt-4 inline-flex whitespace-nowrap rounded-full bg-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-black transition hover:bg-[color:var(--gold-bright)] electric-ring"
             />
           </article>
         </div>
       </section>
+      <div className="border-t border-[color:var(--line)]">
+        <Faq />
+      </div>
     </>
   );
 }

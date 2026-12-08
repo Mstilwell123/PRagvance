@@ -33,15 +33,14 @@
 import { SITE } from "@/lib/site";
 
 export const ALACARTE_PATH = "/agents-a-la-carte";
-export const ALACARTE_CANONICAL = `https://www.pragvance.ai${ALACARTE_PATH}`;
+export const ALACARTE_CANONICAL = `${SITE.url}${ALACARTE_PATH}`;
 export const ALACARTE_NAV_LABEL = "Agents a la Carte";
 export const ALACARTE_HEADLINE = "Build your business with AI agents, $99 a piece";
 export const ALACARTE_MAP_INTRO = "These AI agents have skills baked in from months of hands-on builds.";
 export const ALACARTE_MAP_NOTE =
   "Every agent has its own page and description. For help laying out what an agent does without giving too much away, contact Bot Builder.";
 export const ALACARTE_INDEXABLE = true;
-export const ALACARTE_OG_IMAGE =
-  "https://www.pragvance.ai/brand/pragvance-banner-1280.webp";
+export const ALACARTE_OG_IMAGE = `${SITE.url}${SITE.ogImage}`;
 
 export const DRAFT_APPROVAL_LABEL = "Draft copy, pending Mark's approval";
 
@@ -524,7 +523,7 @@ export function agentPath(slug: string): string {
 }
 
 export function agentCanonical(slug: string): string {
-  return `https://www.pragvance.ai${agentPath(slug)}`;
+  return `${SITE.url}${agentPath(slug)}`;
 }
 
 export function statusLabel(status: AgentStatus): string {

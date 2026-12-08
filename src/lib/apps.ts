@@ -13,8 +13,15 @@ export type ShowcaseApp = {
   tag?: string;
 };
 
-/** Business-to-business cards, in display order. */
+/** Business-to-business cards, in display order. AI Spin Up leads the row. */
 export const B2B_APPS: ShowcaseApp[] = [
+  {
+    name: "AI Spin Up",
+    url: "https://aispinup.io",
+    logo: "/logos/aispinup-logo.webp",
+    still: "/logos/aispinup-logo.png",
+    description: "AI agents that support your team, not replace it.",
+  },
   {
     name: "MinutesIntel.ai",
     url: "https://www.minutesintel.ai/",
@@ -42,15 +49,8 @@ export const B2B_APPS: ShowcaseApp[] = [
   },
 ];
 
-/** Display order. Four compact cards, left to right. */
+/** Display order. Three compact cards, left to right. */
 export const B2C_APPS: ShowcaseApp[] = [
-  {
-    name: "AI Spin Up",
-    url: "https://aispinup.io",
-    logo: "/logos/aispinup-logo.webp",
-    still: "/logos/aispinup-logo.png",
-    description: "AI agents that support your team, not replace it.",
-  },
   {
     name: "My Briefing",
     url: "https://mybriefing.us/",

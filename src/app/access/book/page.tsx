@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import BookingPanel from "@/components/BookingPanel";
 import { loadBookingPage, sessionIdFromQuery } from "@/lib/checkout/booking.server";
+import { pageSocial, SITE } from "@/lib/site";
+
+const title = "Book your consultation";
+const description = "Schedule a paid Pragvance consultation.";
 
 export const metadata: Metadata = {
-  title: "Book your consultation",
-  description: "Schedule a paid Pragvance consultation.",
+  title,
+  description,
   robots: { index: false, follow: false },
+  ...pageSocial(`${title} | ${SITE.name}`, description, "/access/book"),
 };
 
 export const dynamic = "force-dynamic";
