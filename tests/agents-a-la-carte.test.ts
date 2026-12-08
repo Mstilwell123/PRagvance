@@ -150,15 +150,19 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
 
   const source = readFileSync("src/components/Header.tsx", "utf8");
   assert.equal((source.match(/HEADER_NAV\.map/g) || []).length, 2);
-  assert.match(source, /xl:flex/);
-  assert.match(source, /xl:hidden/);
-  assert.match(source, /gap-x-4/);
-  assert.match(source, /px-2\.5/);
+  assert.match(source, /lg:flex/);
+  assert.match(source, /lg:hidden/);
+  assert.match(source, /gap-x-2/);
+  assert.match(source, /xl:gap-x-4/);
+  assert.match(source, /px-1\.5/);
+  assert.match(source, /xl:px-2\.5/);
+  assert.match(source, /text-xs/);
+  assert.match(source, /xl:text-sm/);
   assert.equal(source.includes("gap-x-0.5"), false);
+  assert.equal(source.includes("xl:flex"), false);
+  assert.equal(source.includes("xl:hidden"), false);
   assert.equal(source.includes("Buy Now"), false);
   assert.equal(source.includes("AI_SPIN_UP_PRICING_URL"), false);
-  assert.equal(source.includes("lg:flex"), false);
-  assert.equal(source.includes("lg:hidden"), false);
   assert.equal(source.includes("Join AI Workforce —"), false);
 });
 

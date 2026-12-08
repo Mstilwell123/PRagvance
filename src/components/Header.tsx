@@ -5,7 +5,7 @@ import { useState } from "react";
 import { HEADER_NAV } from "@/lib/site";
 
 const textLink =
-  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)]";
+  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-2 text-xs text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)] xl:px-2.5 xl:text-sm";
 
 function NavLabel({ label }: { label: string }) {
   if (label !== "AI Spin Up") return label;
@@ -42,7 +42,7 @@ export default function Header() {
         </Link>
 
         <nav
-          className="hidden min-w-0 flex-1 flex-nowrap items-center justify-end gap-x-4 xl:flex"
+          className="hidden min-w-0 flex-1 flex-nowrap items-center justify-end gap-x-2 lg:flex xl:gap-x-4"
           aria-label="Primary"
         >
           {HEADER_NAV.map((item) =>
@@ -69,7 +69,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-lg border border-[color:var(--line)] px-3 py-2 text-sm text-[color:var(--text)] xl:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-[color:var(--line)] px-3 py-2 text-sm text-[color:var(--text)] lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -81,7 +81,7 @@ export default function Header() {
       {open && (
         <div
           id="mobile-nav"
-          className="border-t border-[color:var(--line)] bg-[color:var(--bg-space)] xl:hidden"
+          className="border-t border-[color:var(--line)] bg-[color:var(--bg-space)] lg:hidden"
         >
           <nav className="section-pad flex flex-col gap-1 py-3" aria-label="Mobile">
             {HEADER_NAV.map((item) =>
