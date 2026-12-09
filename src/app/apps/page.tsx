@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-import { B2B_APPS, B2C_APPS, type ShowcaseApp } from "@/lib/apps";
-import { CUSTOM_APP_INTRO_CALL_URL } from "@/lib/site";
+import { APPS, B2B_APPS, B2C_APPS, type ShowcaseApp } from "@/lib/apps";
+import { CUSTOM_APP_INTRO_CALL_URL, SITE } from "@/lib/site";
 import AttributedCalendlyLink from "@/components/AttributedCalendlyLink";
 
 export const metadata: Metadata = {
@@ -22,6 +22,12 @@ const appCard =
 const logoMotion =
   "motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105";
 
+function accessibleName(app: ShowcaseApp): string | undefined {
+  if (!app.hideName) return undefined;
+  const tagline = app.description.replace(/\.$/, "");
+  return `${app.name}: ${tagline}`;
+}
+
 function AppCard({ app }: { app: ShowcaseApp }) {
   const lockup = Boolean(app.still);
   return (
@@ -29,6 +35,7 @@ function AppCard({ app }: { app: ShowcaseApp }) {
       href={app.url}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={accessibleName(app)}
       className={`${appCard} min-h-[170px] justify-center${lockup ? " min-w-0" : ""}`}
     >
       {lockup && app.logo ? (
@@ -67,12 +74,35 @@ function AppCard({ app }: { app: ShowcaseApp }) {
           {app.tag}
         </span>
       ) : null}
-      <h3 className={lockup ? "sr-only" : "mt-2 text-sm font-semibold text-[color:var(--gold-bright)]"}>{app.name}</h3>
+      <h3 className={lockup || app.hideName ? "sr-only" : "mt-2 text-sm font-semibold text-[color:var(--gold-bright)]"}>{app.name}</h3>
       <p className="mt-1 text-xs text-[color:var(--text-muted)]">{app.description}</p>
-      <span className="mt-2 block text-center text-xs text-[color:var(--electric-bright)] hover:underline">
-        Start Here
-      </span>
+      {app.hideCta ? null : (
+        <span className="mt-2 block text-center text-xs text-[color:var(--electric-bright)] hover:underline">
+          Start Here
+        </span>
+      )}
     </a>
+  );
+}
+
+/** Names hidden on the card stay in structured data. */
+function HiddenNameJsonLd() {
+  const hidden = APPS.filter((app) => app.hideName);
+  if (hidden.length === 0) return null;
+  const nodes = hidden.map((app) => ({
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: app.name,
+    description: app.description,
+    url: app.url,
+    image: app.logo ? `${SITE.url}${app.logo}` : undefined,
+  }));
+  return (
+    <>
+      {nodes.map((node) => (
+        <script key={node.name} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(node) }} />
+      ))}
+    </>
   );
 }
 
@@ -112,6 +142,7 @@ export default function AppsPage() {
           { name: "Apps / Saas", path: "/apps" },
         ]}
       />
+      <HiddenNameJsonLd />
       <section className="section-pad mx-auto max-w-7xl py-16 md:py-24">
         <h1 className="text-4xl font-semibold text-[color:var(--text)] md:text-5xl">
           Apps / Saas
