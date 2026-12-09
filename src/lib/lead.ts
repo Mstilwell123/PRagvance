@@ -24,6 +24,13 @@ export function isOfferLabel(v: unknown): v is OfferLabel {
 export const LIMITS = { name: 120, email: 254, building: 2000, message: 5000, utm: 200 } as const;
 export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
 
+export type LeadAttribution = {
+  vid: string | null;
+  utm: Partial<Record<(typeof UTM_KEYS)[number], string>>;
+  first_touch_at: string | null;
+  landing_path: string | null;
+};
+
 export type LeadInput = {
   name: string;
   email: string;
@@ -31,6 +38,7 @@ export type LeadInput = {
   building: string;
   message: string;
   utm: Partial<Record<(typeof UTM_KEYS)[number], string>>;
+  attribution?: LeadAttribution | null;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

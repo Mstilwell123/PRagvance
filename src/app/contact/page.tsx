@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 import { PRODUCT_PAGES } from "@/lib/pricing";
 import StartHereLink from "@/components/StartHereLink";
 import CheckoutButton from "@/components/CheckoutButton";
+import { clientLeadAttribution } from "@/lib/attribution";
 import { OFFERS, UTM_KEYS, offerFromSlug, validateLead } from "@/lib/lead";
 import { agentBySlug, agentInquiry } from "@/lib/agents-a-la-carte";
 
@@ -60,6 +61,7 @@ export default function ContactPage() {
     e.preventDefault();
     if (status === "sending") return;
     const data = new FormData(e.currentTarget);
+    const carried = clientLeadAttribution(query.utm);
     const payload = {
       name: String(data.get("name") || ""),
       email: String(data.get("email") || ""),
@@ -67,7 +69,8 @@ export default function ContactPage() {
       building: String(data.get("building") || "").trim(),
       message: String(data.get("message") || ""),
       company_site: String(data.get("company_site") || ""),
-      utm: query.utm,
+      utm: carried.utm,
+      ...(carried.attribution ? { attribution: carried.attribution } : {}),
     };
     if (!payload.building) {
       setError("Please tell us what you’re building.");

@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AI_SPIN_UP_PRICING_URL, HEADER_NAV } from "@/lib/site";
+import { HEADER_NAV } from "@/lib/site";
 
 const textLink =
-  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-1 py-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)]";
+  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-2 text-xs text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)] xl:px-2.5 xl:text-sm";
 
 function NavLabel({ label }: { label: string }) {
   if (label !== "AI Spin Up") return label;
@@ -28,8 +28,6 @@ function NavLabel({ label }: { label: string }) {
 }
 const bookButton =
   "whitespace-nowrap rounded-full border border-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-[color:var(--gold)] transition hover:bg-[rgba(208,162,86,0.12)]";
-const buyButton =
-  "whitespace-nowrap rounded-full bg-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-black transition hover:bg-[color:var(--gold-bright)] electric-ring";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -44,7 +42,7 @@ export default function Header() {
         </Link>
 
         <nav
-          className="hidden min-w-0 flex-1 flex-nowrap items-center justify-end gap-x-0.5 xl:flex"
+          className="hidden min-w-0 flex-1 flex-nowrap items-center justify-end gap-x-2 lg:flex xl:gap-x-4"
           aria-label="Primary"
         >
           {HEADER_NAV.map((item) =>
@@ -67,14 +65,11 @@ export default function Header() {
           <Link href="/contact" className={`ml-1 ${bookButton}`}>
             Book a Free AI Agent Call
           </Link>
-          <a href={AI_SPIN_UP_PRICING_URL} target="_blank" rel="noopener" className={buyButton}>
-            Buy Now
-          </a>
         </nav>
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-lg border border-[color:var(--line)] px-3 py-2 text-sm text-[color:var(--text)] xl:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-[color:var(--line)] px-3 py-2 text-sm text-[color:var(--text)] lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -86,7 +81,7 @@ export default function Header() {
       {open && (
         <div
           id="mobile-nav"
-          className="border-t border-[color:var(--line)] bg-[color:var(--bg-space)] xl:hidden"
+          className="border-t border-[color:var(--line)] bg-[color:var(--bg-space)] lg:hidden"
         >
           <nav className="section-pad flex flex-col gap-1 py-3" aria-label="Mobile">
             {HEADER_NAV.map((item) =>
@@ -119,15 +114,6 @@ export default function Header() {
             >
               Book a Free AI Agent Call
             </Link>
-            <a
-              href={AI_SPIN_UP_PRICING_URL}
-              target="_blank"
-              rel="noopener"
-              className={`w-full ${buyButton}`}
-              onClick={() => setOpen(false)}
-            >
-              Buy Now
-            </a>
           </nav>
         </div>
       )}

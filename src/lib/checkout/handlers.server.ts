@@ -9,6 +9,9 @@ import { giftOrderFromSession, kvGiftOrderStore, type GiftOrder, type GiftOrderS
 import { notifyGiftFulfillment, type GiftNotifyResult } from "./gift-notify.server";
 import { countPaidInstallmentInvoice } from "./gift-installments.server";
 import { getStripe } from "./stripe.server";
+import { attributionColumns, mergeCheckoutAttribution, recordPaidTouchpoint, recordRefundTouchpoints } from "./attribution.server";
+import { getTouchpointStore } from "../touchpoints.server";
+import type { TouchpointStore } from "../touchpoints";
 
 type Json = { status: number; body: Record<string, unknown> };
 
@@ -16,6 +19,8 @@ export type CheckoutDeps = {
   env?: NodeJS.ProcessEnv;
   siteUrl: () => string;
   createSession: (p: Stripe.Checkout.SessionCreateParams) => Promise<{ url: string | null }>;
+  /** Already read from the pv_attr cookie. Re-validated before it is sent to Stripe. */
+  attribution?: Record<string, string | undefined> | null;
 };
 
 function successUrl(site: string, product: ProductKey): string {
@@ -51,6 +56,7 @@ export async function handleCheckout(raw: unknown, deps: CheckoutDeps): Promise<
     cancel_url: `${site}/pricing?checkout=canceled`,
     metadata,
   };
+  mergeCheckoutAttribution(params, deps.attribution);
 
   const session = await deps.createSession(params);
   if (!session.url) return { status: 502, body: { error: "Checkout session missing url" } };
@@ -64,6 +70,7 @@ export type WebhookDeps = {
   giftStore?: GiftOrderStore;
   notifyGift?: (order: GiftOrder) => Promise<GiftNotifyResult>;
   cancelSubscription?: (subscriptionId: string, opts: { cancel_at_period_end: boolean }) => Promise<void>;
+  touchpoints?: TouchpointStore;
 };
 
 function checkoutSubscriptionId(session: Stripe.Checkout.Session): string | null {
@@ -126,6 +133,10 @@ export async function handleWebhook(rawBody: string, signature: string | null, d
         );
         return;
       }
+      if (event.type === "charge.refunded") {
+        await recordRefundTouchpoints(event.data.object as Stripe.Charge, deps.touchpoints ?? getTouchpointStore());
+        return;
+      }
       if (
         event.type !== "checkout.session.completed" &&
         event.type !== "checkout.session.async_payment_succeeded" &&
@@ -153,6 +164,7 @@ export async function handleWebhook(rawBody: string, signature: string | null, d
         const store = deps.giftStore ?? kvGiftOrderStore;
         await store.record(order);
         if (order.status === "paid") {
+          await recordPaidTouchpoint(s, deps.touchpoints ?? getTouchpointStore());
           const notify = deps.notifyGift ?? ((o: GiftOrder) => notifyGiftFulfillment(o, deps.env ?? process.env));
           await notify(order);
         }
@@ -162,6 +174,7 @@ export async function handleWebhook(rawBody: string, signature: string | null, d
       const key = productKeyFromMetadata(s.metadata);
       if (!key) return;
       if (s.payment_status !== "paid" && s.payment_status !== "no_payment_required") return;
+      const attr = attributionColumns(s.metadata);
       await recordEntitlement({
         checkout_session_id: s.id,
         product_key: key,
@@ -171,6 +184,14 @@ export async function handleWebhook(rawBody: string, signature: string | null, d
         status: "active",
         stripe_event_id: event.id,
         created_at: new Date().toISOString(),
+        video_id: attr.video_id,
+        utm_source: attr.utm_source,
+        utm_medium: attr.utm_medium,
+        utm_campaign: attr.utm_campaign,
+        utm_term: attr.utm_term,
+        utm_content: attr.utm_content,
+        first_touch_at: attr.first_touch_at,
+        lead_email: attr.lead_email,
       });
       // Entitlement is already stored. CRM runs only for a captured payment.
       // GHL errors throw: the event claim is released and the handler returns
@@ -193,7 +214,16 @@ export async function handleWebhook(rawBody: string, signature: string | null, d
       }
       // Same store the confirmation page reads. Missing Calendly env returns
       // without throwing so Stripe does not retry a link we cannot create.
-      if (isBookingProduct(key)) await getOrCreateBookingLink(s.id, { productKey: key });
+      if (s.payment_status === "paid") {
+        await recordPaidTouchpoint(s, deps.touchpoints ?? getTouchpointStore());
+      }
+      if (isBookingProduct(key)) {
+        await getOrCreateBookingLink(s.id, {
+          productKey: key,
+          videoId: attr.video_id,
+          email: s.customer_details?.email ?? s.customer_email ?? null,
+        });
+      }
     });
     return { status: 200, body: { received: true, ...(outcome === "duplicate" ? { duplicate: true } : {}) } };
   } catch (err) {

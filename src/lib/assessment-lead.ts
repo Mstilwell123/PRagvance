@@ -1,4 +1,5 @@
 import { ASSESSMENT_SCORE_MAX } from "./assessment-questions";
+import { attributionFromBody, readBrowserAttribution, type Attribution } from "./attribution";
 import { LIMITS } from "./lead";
 
 export { ASSESSMENT_SCORE_MAX };
@@ -40,6 +41,7 @@ export type AssessmentSubmission = {
   score: number;
   band: AssessmentBand;
   nextWant: AssessmentNextWant;
+  attribution?: Attribution | null;
 };
 
 export type AssessmentLead = AssessmentSubmission & { submittedAt: string };
@@ -53,6 +55,7 @@ export type AssessmentLeadPayload = {
   band: string;
   nextWant: AssessmentNextWant;
   website: string;
+  attribution?: Attribution | null;
 };
 
 export type AssessmentMail = {
@@ -166,7 +169,8 @@ export function validateAssessmentLead(raw: unknown): { ok: true; lead: Assessme
     return { ok: false, error: "Invalid nextWant" };
   }
 
-  return { ok: true, lead: { name, company, phone, email, score, band, nextWant } };
+  const attribution = attributionFromBody(raw);
+  return { ok: true, lead: { name, company, phone, email, score, band, nextWant, ...(attribution ? { attribution } : {}) } };
 }
 
 /**
@@ -199,6 +203,7 @@ export async function completeAssessmentCapture(
     return { phase: "capture", error: "Name, company, phone, and email are required." };
   }
   try {
+    const attribution = readBrowserAttribution();
     await post({
       name,
       company,
@@ -208,6 +213,7 @@ export async function completeAssessmentCapture(
       band: input.band.trim(),
       nextWant: input.nextWant,
       website: input.honeypot,
+      ...(attribution ? { attribution } : {}),
     });
   } catch {
     // The score is local. A failed lead request must not keep it hidden.

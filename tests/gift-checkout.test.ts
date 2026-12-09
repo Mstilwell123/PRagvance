@@ -42,7 +42,7 @@ const giftBody = {
   recipientName: "Alex Friend",
   recipientEmail: "alex@example.com",
   message: "Happy birthday",
-  deliveryDate: "2026-12-01",
+  deliveryDate: "2027-06-01",
 };
 
 test("gift checkout flag is off by default and only true is on", () => {

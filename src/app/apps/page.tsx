@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { APPS, B2B_APPS, B2C_APPS, type ShowcaseApp } from "@/lib/apps";
 import { CUSTOM_APP_INTRO_CALL_URL, SITE } from "@/lib/site";
-import StartHereLink from "@/components/StartHereLink";
+import AttributedCalendlyLink from "@/components/AttributedCalendlyLink";
 
 export const metadata: Metadata = {
   title: "Apps / Saas Portfolio",
@@ -191,10 +191,9 @@ export default function AppsPage() {
             <p className="mt-2 text-sm text-[color:var(--text-muted)]">
               Need a product, not only agents? Start a build conversation.
             </p>
-            <StartHereLink
+            <AttributedCalendlyLink
               href={CUSTOM_APP_INTRO_CALL_URL}
               label="Custom App / Saas"
-              variant="button"
               className="mt-4 inline-flex whitespace-nowrap rounded-full bg-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-black transition hover:bg-[color:var(--gold-bright)] electric-ring"
             />
           </article>

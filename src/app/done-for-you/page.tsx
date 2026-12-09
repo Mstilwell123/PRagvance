@@ -39,7 +39,7 @@ const btnGhost =
 const kicker = "text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]";
 const heading = "mt-3 text-2xl font-semibold text-[color:var(--text)] md:text-4xl";
 
-const TOP_THREE = [
+const WALK_AWAY: { title: string; body: string; price?: string }[] = [
   {
     title: "One department",
     body: "Up to 5 Grok Bot agents, built as one department.",
@@ -51,6 +51,11 @@ const TOP_THREE = [
   {
     title: "Manual, training, and handover",
     body: "An operating manual, two training sessions, handover, and a 30-day check-in.",
+  },
+  {
+    title: "Ad Tracking run by our agent",
+    price: "$99/month",
+    body: "Our agent tracks which ad or campaign brought in each lead, call and sale, and reports your buyers and revenue per source every week. Nothing for you to set up.",
   },
 ];
 
@@ -110,6 +115,36 @@ const NOT_INCLUDED = [
   "Sending or posting anything without your approval",
 ];
 
+const TRACKING_STEPS = [
+  {
+    title: "Every link gets a source ID",
+    body: "Each ad, post, email and campaign link is tagged in one consistent format, so every visit carries its source.",
+  },
+  {
+    title: "The first visit is remembered for 90 days",
+    body: "A first-visit cookie keeps the original source, even if the person comes back weeks later from somewhere else.",
+  },
+  {
+    title: "Every form carries the source",
+    body: "Each contact, quiz or intake form passes the ID into a source field in your GoHighLevel CRM.",
+  },
+  {
+    title: "Payments carry the source",
+    body: "The ID goes into Stripe checkout and your payment links, so each sale is tied to where the buyer started.",
+  },
+  {
+    title: "Booked calls are captured",
+    body: "A Calendly booking webhook records every booked call along with the source.",
+  },
+  {
+    title: "One log holds everything",
+    body: "Each lead, booking and payment is recorded in one place.",
+  },
+];
+
+const TRACKING_CALLOUT =
+  "Pragvance's agent does the ad tracking for you. You don't set anything up. Our agent tracks which ad or campaign brought in each lead, booked call and purchase, and reports your buyers and revenue for each source every week. You can opt in, and Pragvance sets it up and runs it.";
+
 const FAQ = [
   {
     q: "What does the $5,000 setup include?",
@@ -134,6 +169,10 @@ const FAQ = [
   {
     q: "Is the $2,500 deposit refundable?",
     a: "No. The $2,500 Done-for-You deposit is non-refundable under the current site terms.",
+  },
+  {
+    q: "Can you tell which ad brought in a buyer?",
+    a: "Our agent tracks which ad or campaign brought in each lead, booked call and purchase, and reports your buyers and revenue for each source every week. You can opt in, and Pragvance sets it up and runs it, so you don't set anything up.",
   },
 ];
 
@@ -179,11 +218,23 @@ function AnswerText({ text }: { text: string }) {
   return text;
 }
 
-function StepCard({ n, title, body }: { n: string; title: string; body: string }) {
+function StepCard({ n, title, body, price }: { n: string; title: string; body: string; price?: string }) {
+  const agentTitle = price && title.endsWith(" agent") ? title.slice(0, -"agent".length) : null;
   return (
-    <article className="panel p-6">
+    <article className="panel h-full p-6">
       <p className="text-2xl font-semibold text-[color:var(--gold)]">{n}</p>
-      <h3 className="mt-2 text-lg font-semibold text-[color:var(--text)]">{title}</h3>
+      <h3 className="mt-2 text-lg font-semibold leading-snug text-[color:var(--text)]">
+        {agentTitle ? (
+          <>
+            {agentTitle}
+            <span className="whitespace-nowrap">
+              agent <span className="text-sm font-semibold text-[color:var(--gold)]">{price}</span>
+            </span>
+          </>
+        ) : (
+          title
+        )}
+      </h3>
       <p className="mt-2 text-sm leading-relaxed text-[color:var(--text-muted)]">{body}</p>
     </article>
   );
@@ -275,9 +326,9 @@ export default function DoneForYouPage() {
       <section id="included" className="section-pad mx-auto max-w-6xl scroll-mt-24 pb-16 md:pb-20">
         <p className={kicker}>What you walk away with</p>
         <h2 className={heading}>Up to 5 agents, tools, and a handover</h2>
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {TOP_THREE.map((item, index) => (
-            <StepCard key={item.title} n={String(index + 1)} title={item.title} body={item.body} />
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 desk:grid-cols-4">
+          {WALK_AWAY.map((item, index) => (
+            <StepCard key={item.title} n={String(index + 1)} title={item.title} body={item.body} price={item.price} />
           ))}
         </div>
       </section>
@@ -304,7 +355,40 @@ export default function DoneForYouPage() {
         </div>
       </section>
 
-      <section id="support" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
+      <section id="ad-tracking" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
+        <p className={kicker}>Ad tracking</p>
+        <h2 className={heading}>Know exactly which ad brought you each buyer</h2>
+        <div className="gold-glow mt-8 rounded-2xl border border-[color:var(--gold)] bg-[color:var(--bg-panel)] p-6 md:p-8">
+          <p className="text-base leading-relaxed text-[color:var(--text)] md:text-lg">{TRACKING_CALLOUT}</p>
+        </div>
+        <p className="mt-6 max-w-3xl text-[color:var(--text-muted)] md:text-lg">
+          Most businesses can tell you how many clicks they got. Few can tell you which ad produced
+          the person who paid. When you opt in, Pragvance sets up source tracking from first click to
+          payment.
+        </p>
+
+        <h3 className="mt-16 text-2xl font-semibold text-[color:var(--text)] md:text-3xl">How we track it</h3>
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {TRACKING_STEPS.map((step, index) => (
+            <StepCard key={step.title} n={String(index + 1)} title={step.title} body={step.body} />
+          ))}
+        </div>
+
+        <h3 className="mt-16 text-2xl font-semibold text-[color:var(--text)] md:text-3xl">
+          What you get every week
+        </h3>
+        <p className="mt-4 max-w-3xl leading-relaxed text-[color:var(--text-muted)]">
+          Our agent matches leads, bookings and payments by email. It credits each buyer to the ad or
+          channel that first brought them in, then totals buyers and revenue for each source. Your
+          weekly report also shows the share of leads who buy for each source, and the median number of
+          days from first visit to purchase.
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-[color:var(--text-muted)]">
+          Tracking applies where you use supported tools: GoHighLevel, Stripe and Calendly.
+        </p>
+      </section>
+
+      <section id="support" className="section-pad mx-auto max-w-6xl scroll-mt-24 border-t border-[color:var(--line)] py-16 md:py-20">
         <p className={kicker}>After handover</p>
         <h2 className={heading}>
           {PRICING.doneForYou.support}/month support, and what is not included
