@@ -47,6 +47,8 @@ test("done-for-you page is indexable and presents only the client offer", () => 
   assert.match(String(metadata.description), /AI agent setup for small business/);
   assert.match(String(metadata.description), /\$5,000/);
   assert.match(String(metadata.description), /\$500/);
+  assert.match(String(metadata.description), /process mapping/i);
+  assert.match(String(metadata.description), /AI workflow/);
   assert.equal(String(metadata.description).toLowerCase().includes("grok"), false);
   assert.equal(String(metadata.description).toLowerCase().includes("deposit"), false);
   assert.equal(metadata.alternates?.canonical, "https://www.pragvance.ai/done-for-you");
@@ -75,6 +77,20 @@ test("done-for-you page is indexable and presents only the client offer", () => 
   assert.match(html, /href="\/contact\?interest=done-for-you#contact"/);
   assert.match(html, /Example only, not a fixed menu\. Your agents are chosen for your business\./);
   assert.match(html, /Up to five agents are included in the \$5,000 setup, and each agent beyond five is a one-time \$100\./);
+  assert.match(html, /<h2[^>]*>How we map your business<\/h2>/);
+  assert.match(html, /We take a detailed process of how you work, then we automate the workflow with AI agents\./);
+  assert.match(
+    html,
+    /We start with a guided interview with the people who do the work, asking how your business actually runs\. As they talk, your process map takes shape on screen, so your team can correct it on the spot\. That corrected map becomes the workflow we automate with AI agents, which your own people run\./,
+  );
+  const heroAt = visible.indexOf("Done For You: your AI team, set up for you");
+  const mapAt = visible.indexOf("How we map your business");
+  const agentsHeadingAt = visible.indexOf("Your agents");
+  assert.ok(heroAt !== -1 && heroAt < mapAt && mapAt < agentsHeadingAt);
+  const processSlice = visible.slice(mapAt, agentsHeadingAt);
+  assert.equal(processSlice.includes("<ol"), false);
+  assert.equal(processSlice.includes("Process Intake"), false);
+  assert.equal(processSlice.toLowerCase().includes("scribe"), false);
   assert.match(html, /<h2[^>]*>Your agents<\/h2>/);
   assert.match(html, /<h2[^>]*>What changes for your team<\/h2>/);
   assert.match(html, /<h2[^>]*>Done for you AI agents setup<\/h2>/);
@@ -105,6 +121,7 @@ test("done-for-you page is indexable and presents only the client offer", () => 
     "deposit",
     "week 4",
     "ad tracking",
+    "scribe",
   ];
   const lowered = visible.toLowerCase();
   for (const word of banned) {
@@ -112,8 +129,15 @@ test("done-for-you page is indexable and presents only the client offer", () => 
   }
 
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) =>
-    JSON.parse(match[1]) as { "@type"?: string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] },
+    JSON.parse(match[1]) as {
+      "@type"?: string;
+      description?: string;
+      mainEntity?: { name: string; acceptedAnswer: { text: string } }[];
+    },
   );
+  const serviceLd = blocks.find((block) => block["@type"] === "Service");
+  assert.match(serviceLd?.description ?? "", /process mapping/i);
+  assert.match(serviceLd?.description ?? "", /AI workflow/);
   const faqLd = blocks.find((block) => block["@type"] === "FAQPage");
   assert.ok(faqLd?.mainEntity);
   assert.equal(faqLd.mainEntity.length, 4);

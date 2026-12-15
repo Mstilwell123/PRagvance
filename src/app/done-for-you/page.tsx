@@ -8,7 +8,7 @@ const CANONICAL = "https://www.pragvance.ai/done-for-you";
 const OG_IMAGE = "https://www.pragvance.ai/brand/pragvance-banner-1280.webp";
 const TITLE = "Done For You AI Agents Setup";
 const DESCRIPTION =
-  "Done for you AI agents setup from Pragvance, an AI agent setup for small business. $5,000 for up to five agents, then $500 a month for support. Your people keep their jobs.";
+  "Done for you AI agents setup from Pragvance, an AI agent setup for small business. Process mapping comes first, then we automate the AI workflow. $5,000 for up to five agents, then $500 a month for support. Your people keep their jobs.";
 
 const BOOK_HREF = "/contact?interest=done-for-you#contact";
 const EXTRA_AGENT = "$100";
@@ -201,7 +201,7 @@ export default function DoneForYouPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
-      <section className="section-pad mx-auto max-w-6xl py-12 md:py-20" aria-labelledby="dfy-heading">
+      <section className="section-pad mx-auto max-w-6xl pt-12 pb-10 md:pt-20 md:pb-12" aria-labelledby="dfy-heading">
         <p className={kicker}>Done For You</p>
         <h1
           id="dfy-heading"
@@ -216,6 +216,26 @@ export default function DoneForYouPage() {
         <div className="mt-8">
           <BookCall className={`${btnGold} w-full sm:w-auto`} />
         </div>
+      </section>
+
+      <section
+        id="how-we-map"
+        className="section-pad mx-auto max-w-6xl scroll-mt-24 pb-16 md:pb-20"
+        aria-labelledby="how-we-map-heading"
+      >
+        <p className={kicker}>Your process</p>
+        <h2 id="how-we-map-heading" className={heading}>
+          How we map your business
+        </h2>
+        <p className="mt-4 max-w-3xl text-base font-medium leading-relaxed text-[color:var(--text)] md:text-xl">
+          We take a detailed process of how you work, then we automate the workflow with AI agents.
+        </p>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+          We start with a guided interview with the people who do the work, asking how your business
+          actually runs. As they talk, your process map takes shape on screen, so your team can correct
+          it on the spot. That corrected map becomes the workflow we automate with AI agents, which your
+          own people run.
+        </p>
       </section>
 
       <section
