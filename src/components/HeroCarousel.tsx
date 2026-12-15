@@ -65,12 +65,10 @@ export default function HeroCarousel() {
           <h1 className="pwh-sr">Your first agent. Your own AI workforce.</h1>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/pragvance-banner-1916.webp"
-            srcSet="/brand/pragvance-banner-640.webp 640w, /brand/pragvance-banner-1280.webp 1280w, /brand/pragvance-banner-1916.webp 1916w"
-            sizes="(max-width: 760px) 92vw, (max-width: 1100px) 54vw, 880px"
-            alt="Pragvance.ai — Practical AI. Built to advance your business."
-            width={1916}
-            height={821}
+            src="/brand/pragvance-emblem.webp"
+            alt="Pragvance.ai"
+            width={720}
+            height={658}
             decoding="async"
             loading="eager"
             fetchPriority="high"

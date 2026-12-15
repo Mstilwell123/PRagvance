@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PRICING, PRODUCT_PAGES } from "@/lib/pricing";
-import { SITE } from "@/lib/site";
+import { BRAND_OG, SITE } from "@/lib/site";
 
 const PATH = PRODUCT_PAGES.customApp;
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Custom App / Saas (preview)",
     description: "Draft preview, pending approval.",
     url: PATH,
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
+    images: [BRAND_OG],
   },
 };
 

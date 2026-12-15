@@ -3,7 +3,7 @@ import Link from "next/link";
 import GrokBotNote from "@/components/GrokBotNote";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { PRICING, PRODUCT_PAGES } from "@/lib/pricing";
-import { AI_INTELLECTUAL_CAPITAL_URL } from "@/lib/site";
+import { AI_INTELLECTUAL_CAPITAL_URL, BRAND_OG } from "@/lib/site";
 import StartHereLink from "@/components/StartHereLink";
 import CheckoutButton from "@/components/CheckoutButton";
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Pricing | Pragvance.ai",
     description: DESC,
     url: "/pricing",
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
+    images: [BRAND_OG],
   },
 };
 

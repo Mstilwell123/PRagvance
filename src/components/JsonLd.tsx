@@ -1,4 +1,4 @@
-import { FAQ, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 export default function JsonLd() {
   const org = {
@@ -9,7 +9,7 @@ export default function JsonLd() {
     url: SITE.url,
     email: SITE.email,
     description: SITE.tagline,
-    logo: `${SITE.url}/logo-lockup.png`,
+    logo: `${SITE.url}/icon-512.png`,
     address: {
       "@type": "PostalAddress",
       addressRegion: "OR",
@@ -26,19 +26,6 @@ export default function JsonLd() {
     publisher: { "@type": "Organization", name: SITE.name },
   };
 
-  const faq = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
-
   return (
     <>
       <script
@@ -48,10 +35,6 @@ export default function JsonLd() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
       />
     </>
   );

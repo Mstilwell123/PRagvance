@@ -174,7 +174,7 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   const ogImages = hubMetadata.openGraph?.images;
   const ogUrl = Array.isArray(ogImages) ? ogImages[0] : ogImages;
   const ogHref = typeof ogUrl === "string" ? ogUrl : ogUrl && "url" in ogUrl ? String(ogUrl.url) : "";
-  assert.match(ogHref, /pragvance-banner-1280\.webp/);
+  assert.match(ogHref, /pragvance-og\.webp/);
 
   const html = renderToStaticMarkup(createElement(HubPage));
   assert.equal((html.match(/<h1\b/g) || []).length, 1);

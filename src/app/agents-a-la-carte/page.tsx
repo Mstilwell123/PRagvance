@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: ALACARTE_CANONICAL,
     type: "website",
-    images: [{ url: ALACARTE_OG_IMAGE, width: 1280, height: 548, alt: "Pragvance" }],
+    images: [{ url: ALACARTE_OG_IMAGE, width: 1200, height: 630, alt: "Pragvance.ai" }],
   },
   twitter: {
     card: "summary_large_image",

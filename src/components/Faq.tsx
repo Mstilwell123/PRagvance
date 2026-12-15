@@ -1,8 +1,19 @@
 import { FAQ } from "@/lib/site";
 
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
 export default function Faq({ title = "FAQ" }: { title?: string }) {
   return (
     <section aria-labelledby="faq-heading" className="section-pad mx-auto max-w-6xl py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <h2 id="faq-heading" className="text-2xl font-semibold text-[color:var(--gold-bright)] md:text-3xl">
         {title}
       </h2>

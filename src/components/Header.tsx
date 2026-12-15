@@ -35,8 +35,21 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[color:var(--line)] bg-[color:rgba(0,0,0,0.82)] backdrop-blur-md">
       <div className="mx-auto flex items-center justify-between gap-3 px-4 py-3 md:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Pragvance home">
-          <span className="text-sm font-semibold tracking-[0.12em] text-[color:var(--text)] md:text-base">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-1.5 text-sm font-semibold tracking-[0.12em] text-[color:var(--text)] md:gap-2 md:text-base"
+          aria-label="Pragvance home"
+        >
+          <img
+            src="/brand/pragvance-mark.webp"
+            alt="Pragvance.ai"
+            width={209}
+            height={160}
+            decoding="async"
+            className="h-[22px] w-auto shrink-0"
+            style={{ height: 22, width: "auto" }}
+          />
+          <span>
             PRAGVANCE<span className="text-[color:var(--gold)]">.AI</span>
           </span>
         </Link>

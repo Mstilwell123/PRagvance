@@ -40,8 +40,7 @@ export const ALACARTE_MAP_INTRO = "These AI agents have skills baked in from mon
 export const ALACARTE_MAP_NOTE =
   "Every agent has its own page and description. For help laying out what an agent does without giving too much away, contact Bot Builder.";
 export const ALACARTE_INDEXABLE = true;
-export const ALACARTE_OG_IMAGE =
-  "https://www.pragvance.ai/brand/pragvance-banner-1280.webp";
+export const ALACARTE_OG_IMAGE = "/brand/pragvance-og.webp";
 
 export const DRAFT_APPROVAL_LABEL = "Draft copy, pending Mark's approval";
 

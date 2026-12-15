@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PRICING } from "@/lib/pricing";
-import { SITE } from "@/lib/site";
+import { BRAND_OG, SITE } from "@/lib/site";
 
 const CANONICAL = "https://www.pragvance.ai/done-for-you";
-/** Live brand image. /logo-lockup.png 404s on www.pragvance.ai. */
-const OG_IMAGE = "https://www.pragvance.ai/brand/pragvance-banner-1280.webp";
 const TITLE = "Done For You AI Agents Setup";
 const DESCRIPTION =
   "Done for you AI agents setup from Pragvance, an AI agent setup for small business. Process mapping comes first, then we automate the AI workflow. $5,000 for up to five agents, then $500 a month for support. Your people keep their jobs.";
@@ -26,13 +24,13 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: "en_US",
     type: "website",
-    images: [{ url: OG_IMAGE, width: 1280, height: 548, alt: "Pragvance" }],
+    images: [BRAND_OG],
   },
   twitter: {
     card: "summary_large_image",
     title: `${TITLE} | Pragvance`,
     description: DESCRIPTION,
-    images: [OG_IMAGE],
+    images: [BRAND_OG.url],
   },
 };
 
@@ -278,7 +276,6 @@ export default function DoneForYouPage() {
         className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20"
         aria-labelledby="changes-heading"
       >
-        <p className={kicker}>AI agent setup for small business</p>
         <h2 id="changes-heading" className={heading}>
           What changes for your team
         </h2>

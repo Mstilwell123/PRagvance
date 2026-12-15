@@ -6,7 +6,18 @@ export default function Footer() {
     <footer className="border-t border-[color:var(--line)] bg-[color:var(--bg-void)]">
       <div className="section-pad mx-auto grid max-w-6xl gap-8 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="text-lg font-semibold text-[color:var(--gold-bright)]">{SITE.name}</p>
+          <p className="flex items-center gap-2 text-lg font-semibold text-[color:var(--gold-bright)]">
+            <img
+              src="/brand/pragvance-mark.webp"
+              alt="Pragvance.ai"
+              width={209}
+              height={160}
+              decoding="async"
+              className="h-7 w-auto shrink-0"
+              style={{ height: 28, width: "auto" }}
+            />
+            {SITE.name}
+          </p>
           <p className="mt-2 max-w-sm text-sm text-[color:var(--text-muted)]">{SITE.tagline}</p>
           <p className="mt-4 text-sm text-[color:var(--text-muted)]">
             {SITE.legal} · {SITE.location}
