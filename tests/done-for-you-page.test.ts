@@ -100,6 +100,11 @@ test("done-for-you page is indexable and presents only the client offer", () => 
   for (const name of ["Inbox", "Quotes", "Reminders", "Sales", "Knowledge"]) {
     assert.match(html, new RegExp(`<h3[^>]*>${name}</h3>`));
   }
+  assert.match(visible, /Triages and routes incoming email\./);
+  assert.match(visible, /Drafts price quotes from your process map\./);
+  assert.match(visible, /Sends follow-ups and deadline nudges\./);
+  assert.match(visible, /Qualifies new leads, books calls, and spins up landing pages\./);
+  assert.match(visible, /Answers new hires with the company's own written steps\./);
   assert.match(html, /"@type":"Service"/);
   assert.match(html, /"@type":"Offer"/);
   assert.match(html, /"price":"5000"/);

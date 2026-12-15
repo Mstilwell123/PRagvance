@@ -45,15 +45,15 @@ const heading = "mt-3 text-2xl font-semibold leading-snug text-[color:var(--text
 const AGENTS = [
   {
     name: "Inbox",
-    body: "Sorts incoming email and gets each message to the right person.",
+    body: "Triages and routes incoming email.",
   },
   {
     name: "Quotes",
-    body: "Drafts price quotes, ready for your review.",
+    body: "Drafts price quotes from your process map.",
   },
   {
     name: "Reminders",
-    body: "Sends follow-ups and deadline nudges, so nothing slips.",
+    body: "Sends follow-ups and deadline nudges.",
   },
   {
     name: "Sales",
@@ -61,7 +61,7 @@ const AGENTS = [
   },
   {
     name: "Knowledge",
-    body: "Answers new hires' questions using your company's own steps.",
+    body: "Answers new hires with the company's own written steps.",
   },
 ] as const;
 
