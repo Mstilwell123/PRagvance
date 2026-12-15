@@ -41,81 +41,92 @@ test("pricing Done-for-You card links to the landing page and keeps its terms", 
   assert.match(gift, /See the gift options/);
 });
 
-test("done-for-you page is indexable and uses only the approved offer", () => {
-  assert.equal(metadata.title, "Done-for-You AI Agent Setup");
+test("done-for-you page is indexable and presents only the client offer", () => {
+  assert.equal(metadata.title, "Done For You AI Agents Setup");
+  assert.match(String(metadata.description), /Done for you AI agents setup/);
+  assert.match(String(metadata.description), /AI agent setup for small business/);
   assert.match(String(metadata.description), /\$5,000/);
-  assert.match(String(metadata.description), /at handover in week 4/);
-  assert.equal(String(metadata.description).toLowerCase().includes("draft"), false);
+  assert.match(String(metadata.description), /\$500/);
+  assert.equal(String(metadata.description).toLowerCase().includes("grok"), false);
+  assert.equal(String(metadata.description).toLowerCase().includes("deposit"), false);
   assert.equal(metadata.alternates?.canonical, "https://www.pragvance.ai/done-for-you");
   assert.equal(metadata.robots && typeof metadata.robots === "object" && !Array.isArray(metadata.robots) && metadata.robots.index, true);
-  assert.match(String(metadata.openGraph?.title), /Done-for-You AI Agent Setup \| Pragvance/);
+  assert.match(String(metadata.openGraph?.title), /Done For You AI Agents Setup \| Pragvance/);
   assert.equal(metadata.openGraph?.url, "https://www.pragvance.ai/done-for-you");
+  assert.equal(metadata.openGraph?.type, "website");
   const ogImages = metadata.openGraph?.images;
   const ogUrl = Array.isArray(ogImages) ? ogImages[0] : ogImages;
   const ogHref = typeof ogUrl === "string" ? ogUrl : ogUrl && "url" in ogUrl ? String(ogUrl.url) : "";
   assert.match(ogHref, /pragvance-banner-1280\.webp/);
   assert.equal(ogHref.includes("logo-lockup"), false);
+  assert.equal(metadata.twitter?.card, "summary_large_image");
+  assert.match(String(metadata.twitter?.title), /Done For You AI Agents Setup \| Pragvance/);
+  const twImages = metadata.twitter?.images;
+  const twUrl = Array.isArray(twImages) ? twImages[0] : twImages;
+  const twHref = typeof twUrl === "string" ? twUrl : twUrl && "url" in twUrl ? String(twUrl.url) : "";
+  assert.match(twHref, /pragvance-banner-1280\.webp/);
 
   const html = renderToStaticMarkup(createElement(DoneForYouPage));
+  const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  assert.match(html, /We build your AI department\. You run your business\./);
-  assert.equal(html.toLowerCase().includes("draft preview"), false);
-  assert.equal(html.includes("[CONFIRM]"), false);
-  assert.equal(html.includes("Start Here"), false);
-  assert.equal(html.includes("Buy Now"), false);
-  assert.equal(html.includes("tel:"), false);
-  assert.equal((html.match(/Pay \$2,500 Deposit/g) || []).length, 2);
-  assert.match(html, /\$5,000/);
-  assert.match(html, /\$500/);
-  assert.match(html, /non-refundable/);
-  assert.match(html, /at handover in week 4/);
-  assert.equal(html.includes("on completion"), false);
-  assert.match(html, /"@type":"BreadcrumbList"/);
-  assert.match(html, /You build/);
-  assert.match(html, /We build/);
-  assert.match(html, /Quoted/);
+  assert.match(html, /Done For You: your AI team, set up for you/);
+  assert.match(html, /No job replacement, but job realignment\./);
+  assert.equal((html.match(/Book your setup call/g) || []).length, 2);
+  assert.match(html, /href="\/contact\?interest=done-for-you#contact"/);
+  assert.match(html, /Example only, not a fixed menu\. Your agents are chosen for your business\./);
+  assert.match(html, /Up to five agents are included in the \$5,000 setup, and each agent beyond five is a one-time \$100\./);
+  assert.match(html, /<h2[^>]*>Your agents<\/h2>/);
+  assert.match(html, /<h2[^>]*>What changes for your team<\/h2>/);
+  assert.match(html, /<h2[^>]*>Done for you AI agents setup<\/h2>/);
+  assert.match(html, /AI agent setup for small business/);
+  assert.match(html, /<h2[^>]*>FAQ<\/h2>/);
+  assert.match(html, /<h2[^>]*>Ready to hand off the busywork\?<\/h2>/);
+  for (const name of ["Inbox", "Quotes", "Reminders", "Sales", "Knowledge"]) {
+    assert.match(html, new RegExp(`<h3[^>]*>${name}</h3>`));
+  }
   assert.match(html, /"@type":"Service"/);
   assert.match(html, /"@type":"Offer"/);
   assert.match(html, /"price":"5000"/);
+  assert.match(html, /"price":"100"/);
   assert.match(html, /"price":"500"/);
   assert.match(html, /"@type":"FAQPage"/);
-  assert.match(html, /support@pragvance\.ai/);
-  assert.match(html, /Up to 5 agents, tools, and a handover/);
-  assert.equal(html.includes("tools, ad tracking"), false);
-  assert.match(html, /Ad Tracking run by our <span class="whitespace-nowrap">agent <span class="text-sm font-semibold text-\[color:var\(--gold\)\]">\$99\/month<\/span><\/span>/);
-  assert.match(html, /\$99\/month/);
-  assert.equal((html.match(/\$99\/month/g) || []).length, 1);
-  assert.equal(html.includes("$149"), false);
-  assert.equal(html.includes("$100"), false);
-  assert.equal(html.includes("$199"), false);
-  assert.match(html, /Nothing for you to set up/);
-  assert.match(html, /Know exactly which ad brought you each buyer/);
-  assert.match(html, /agent does the ad tracking for you/);
-  assert.match(html, /You can opt in, and Pragvance sets it up and runs it/);
-  assert.equal(html.includes("part of the done-for-you service"), false);
-  assert.equal(html.includes("With every done-for-you client"), false);
-  assert.equal(html.includes("Lead-source tracking"), false);
-  assert.equal(html.includes("buyers-by-source"), false);
-  assert.match(html, /How we track it/);
-  assert.match(html, /What you get every week/);
-  assert.match(html, /Can you tell which ad brought in a buyer\?/);
-  assert.match(html, /GoHighLevel, Stripe and Calendly/);
-  assert.equal(html.toLowerCase().includes("no extra cost"), false);
+  assert.match(html, /"@type":"BreadcrumbList"/);
+  assert.match(html, /Will this replace my staff\?/);
+  assert.match(html, /What does the \$500\/month plan cover\?/);
+
+  const banned = [
+    "grok",
+    "gohighlevel",
+    "stripe",
+    "calendly",
+    "minutes intel",
+    "minutesintel",
+    "process intake",
+    "deposit",
+    "week 4",
+    "ad tracking",
+  ];
+  const lowered = visible.toLowerCase();
+  for (const word of banned) {
+    assert.equal(lowered.includes(word), false, word);
+  }
 
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) =>
     JSON.parse(match[1]) as { "@type"?: string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] },
   );
   const faqLd = blocks.find((block) => block["@type"] === "FAQPage");
   assert.ok(faqLd?.mainEntity);
+  assert.equal(faqLd.mainEntity.length, 4);
   for (const item of faqLd.mainEntity) {
     const details = html.slice(html.indexOf(`>${item.name}<`));
     const answer = details.slice(details.indexOf("<p"), details.indexOf("</p>"));
-    const visible = answer.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
-    assert.equal(visible, item.acceptedAnswer.text);
+    const answerText = answer.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
+    assert.equal(answerText, item.acceptedAnswer.text);
   }
 
   const source = readFileSync("src/app/done-for-you/page.tsx", "utf8");
-  assert.match(source, /product="done_for_you_deposit"/);
+  assert.equal(source.includes("done_for_you_deposit"), false);
+  assert.equal(source.includes("CheckoutButton"), false);
   assert.equal(source.includes("price_"), false);
   assert.equal(source.includes("buy.stripe.com"), false);
 });
