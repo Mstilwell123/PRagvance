@@ -64,9 +64,10 @@ export default function HeroCarousel() {
         <div className="pwh-brand">
           <h1 className="pwh-sr">Your first agent. Your own AI workforce.</h1>
         </div>
-        <p className="pwh-lede">
-          Build AI helpers (AI agents) that solve real problems in your life and business.
-        </p>
+        <div className="pwh-copy">
+          <p className="pwh-tagline">Pragvance - Practice Advancement with AI</p>
+          <p className="pwh-sub">We Build AI Agents that Transform Your Business</p>
+        </div>
       </div>
       <section aria-label="Six months of AI Workforce learning">
         <div
