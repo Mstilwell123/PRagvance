@@ -59,14 +59,15 @@ test("done-for-you page is indexable and presents only the client offer", () => 
   const ogImages = metadata.openGraph?.images;
   const ogUrl = Array.isArray(ogImages) ? ogImages[0] : ogImages;
   const ogHref = typeof ogUrl === "string" ? ogUrl : ogUrl && "url" in ogUrl ? String(ogUrl.url) : "";
-  assert.match(ogHref, /pragvance-banner-1280\.webp/);
+  assert.match(ogHref, /pragvance-og\.webp/);
   assert.equal(ogHref.includes("logo-lockup"), false);
+  assert.equal(ogHref.includes("pragvance-banner"), false);
   assert.equal(metadata.twitter?.card, "summary_large_image");
   assert.match(String(metadata.twitter?.title), /Done For You AI Agents Setup \| Pragvance/);
   const twImages = metadata.twitter?.images;
   const twUrl = Array.isArray(twImages) ? twImages[0] : twImages;
   const twHref = typeof twUrl === "string" ? twUrl : twUrl && "url" in twUrl ? String(twUrl.url) : "";
-  assert.match(twHref, /pragvance-banner-1280\.webp/);
+  assert.match(twHref, /pragvance-og\.webp/);
 
   const html = renderToStaticMarkup(createElement(DoneForYouPage));
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
@@ -95,6 +96,7 @@ test("done-for-you page is indexable and presents only the client offer", () => 
   assert.match(html, /<h2[^>]*>What changes for your team<\/h2>/);
   assert.match(html, /<h2[^>]*>Done for you AI agents setup<\/h2>/);
   assert.match(html, /AI agent setup for small business/);
+  assert.equal(visible.includes("AI agent setup for small business"), false);
   assert.match(html, /<h2[^>]*>FAQ<\/h2>/);
   assert.match(html, /<h2[^>]*>Ready to hand off the busywork\?<\/h2>/);
   for (const name of ["Inbox", "Quotes", "Reminders", "Sales", "Knowledge"]) {

@@ -14,6 +14,14 @@ export const SITE = {
   swarmPrice: PRICING.aiWorkforce.short,
 } as const;
 
+/** New emblem. Header uses the mark; social cards use the full lockup. */
+export const BRAND_OG = {
+  url: "/brand/pragvance-og.webp",
+  width: 1200,
+  height: 630,
+  alt: "Pragvance.ai",
+} as const;
+
 export const NAV = [
   { href: "/", label: "Home" },
   { href: "/aiworkforce", label: "AI Workforce" },

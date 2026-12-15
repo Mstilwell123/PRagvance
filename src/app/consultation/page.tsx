@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CheckoutButton from "@/components/CheckoutButton";
 import { PRICING } from "@/lib/pricing";
-import { SITE } from "@/lib/site";
+import { BRAND_OG, SITE } from "@/lib/site";
 
 const PATH = "/consultation";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "One-on-One AI Consultation (preview)",
     description: "Draft preview, pending approval.",
     url: PATH,
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
+    images: [BRAND_OG],
   },
 };
 

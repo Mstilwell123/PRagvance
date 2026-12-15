@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { BRAND_OG } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     title: "Contact Pragvance",
     description: "support@pragvance.ai — AI Workforce, consultation, and custom builds.",
     url: "/contact",
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
+    images: [BRAND_OG],
   },
 };
 

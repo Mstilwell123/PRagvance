@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AssessmentQuiz from "@/components/AssessmentQuiz";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { ASSESSMENT_SCORE_MAX, QUESTIONS } from "@/lib/assessment-questions";
-import { FAQ } from "@/lib/site";
+import { BRAND_OG, FAQ } from "@/lib/site";
 
 const questionCount = QUESTIONS.length;
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "AI Assessment — How well does your company use AI?",
     description: `${questionCount} questions. Honest bands (0–${ASSESSMENT_SCORE_MAX}). No fake percentages — AI Workforce, consultation, apps, or clarity.`,
     url: "/assessment",
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
+    images: [BRAND_OG],
   },
 };
 

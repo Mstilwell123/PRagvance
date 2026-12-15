@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { APPS, B2B_APPS, B2C_APPS, type ShowcaseApp } from "@/lib/apps";
-import { CUSTOM_APP_INTRO_CALL_URL, SITE } from "@/lib/site";
+import { BRAND_OG, CUSTOM_APP_INTRO_CALL_URL, SITE } from "@/lib/site";
 import AttributedCalendlyLink from "@/components/AttributedCalendlyLink";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "Apps / Saas | Pragvance",
     description: "MinutesIntel.ai and custom AI product builds.",
     url: "/apps",
-    images: [{ url: "/logo-lockup.png", alt: "Pragvance" }],
+    images: [BRAND_OG],
   },
 };
 
