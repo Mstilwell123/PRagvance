@@ -1,4 +1,6 @@
 import type Stripe from "stripe";
+import { getWhopAccess } from "../billing/access.server";
+import { whopStatusConfirmsPayment } from "../billing/whop/access";
 import { isVideoId } from "../attribution";
 import { getOrCreateBookingLink } from "./booking-link.server";
 import { singleUseBookingUrl, type IssuedLink } from "./calendly.server";
@@ -7,6 +9,7 @@ import { getStripe } from "./stripe.server";
 import {
   formatStripeAmount,
   isCheckoutSessionId,
+  isWhopCheckoutRef,
   maskEmail,
   safeLogDetail,
   type BookingView,
@@ -82,6 +85,60 @@ function confirmedBase(session: CheckoutSnapshot & { productKey: ProductKey }) {
  * Unpaid, unknown, and forged ids never reach the link issuer.
  * A non-single-use URL from the issuer is dropped.
  */
+async function finishBooking(
+  session: CheckoutSnapshot & { productKey: ProductKey },
+  issueLink: (session: CheckoutSnapshot) => Promise<IssuedLink>,
+): Promise<BookingView> {
+  const base = confirmedBase(session);
+  let issued: IssuedLink;
+  try {
+    issued = await issueLink(session);
+  } catch (err) {
+    console.error("[booking] link issue failed", safeLogDetail(err));
+    return { ...base, bookingUrl: null, linkDelivery: "email" };
+  }
+
+  const bookingUrl = issued.delivery === "link" ? singleUseBookingUrl(issued.bookingUrl) : null;
+  if (issued.delivery === "link" && !bookingUrl) {
+    console.error("[booking] rejected non single-use url");
+    return { ...base, bookingUrl: null, linkDelivery: "email" };
+  }
+  return {
+    ...base,
+    bookingUrl,
+    linkDelivery: bookingUrl ? "link" : "email",
+  };
+}
+
+async function resolveWhopBooking(
+  id: string,
+  issueLink: (session: CheckoutSnapshot) => Promise<IssuedLink>,
+): Promise<BookingView> {
+  let record;
+  try {
+    record = await getWhopAccess(id);
+  } catch (err) {
+    console.error("[booking] whop entitlement read failed", safeLogDetail(err));
+    return { state: "unavailable" };
+  }
+  if (!record || !whopStatusConfirmsPayment(record.status) || !isProductKey(record.product_key) || !isBookingProduct(record.product_key)) {
+    return { state: "unavailable" };
+  }
+  return finishBooking(
+    {
+      id,
+      payment_status: "paid",
+      amount_total: record.amount_total,
+      currency: record.currency,
+      productKey: record.product_key,
+      email: record.customer_email,
+      name: null,
+      ...(isVideoId(record.video_id) ? { videoId: record.video_id } : {}),
+    },
+    issueLink,
+  );
+}
+
 export async function resolveBooking(
   sessionId: string | undefined,
   deps: {
@@ -90,6 +147,7 @@ export async function resolveBooking(
   },
 ): Promise<BookingView> {
   const id = sessionId?.trim() ?? "";
+  if (isWhopCheckoutRef(id)) return resolveWhopBooking(id, deps.issueLink);
   if (!isCheckoutSessionId(id)) return { state: "unavailable" };
   let session: CheckoutSnapshot;
   try {
@@ -107,25 +165,7 @@ export async function resolveBooking(
     return { state: "unavailable" };
   }
 
-  const base = confirmedBase({ ...session, productKey: session.productKey });
-  let issued: IssuedLink;
-  try {
-    issued = await deps.issueLink(session);
-  } catch (err) {
-    console.error("[booking] link issue failed", safeLogDetail(err));
-    return { ...base, bookingUrl: null, linkDelivery: "email" };
-  }
-
-  const bookingUrl = issued.delivery === "link" ? singleUseBookingUrl(issued.bookingUrl) : null;
-  if (issued.delivery === "link" && !bookingUrl) {
-    console.error("[booking] rejected non single-use url");
-    return { ...base, bookingUrl: null, linkDelivery: "email" };
-  }
-  return {
-    ...base,
-    bookingUrl,
-    linkDelivery: bookingUrl ? "link" : "email",
-  };
+  return finishBooking({ ...session, productKey: session.productKey }, deps.issueLink);
 }
 
 /**

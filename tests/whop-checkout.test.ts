@@ -1,0 +1,125 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { WHOP_API_VERSION_DATE } from "../src/lib/billing/whop/catalog.ts";
+import { handleWhopCheckout, handleWhopGiftCheckout } from "../src/lib/billing/whop/checkout.server.ts";
+import type { WhopFetch } from "../src/lib/billing/whop/client.server.ts";
+
+const REF = "33333333-3333-4333-8333-333333333333";
+
+function env(over: Record<string, string> = {}): NodeJS.ProcessEnv {
+  return {
+    CHECKOUT_ENABLED: "true",
+    WHOP_API_KEY: "whop_test_key",
+    WHOP_ACCOUNT_ID: "biz_test",
+    WHOP_ENVIRONMENT: "sandbox",
+    ...over,
+  } as NodeJS.ProcessEnv;
+}
+
+function capture(response: unknown): { fetchImpl: WhopFetch; calls: { url: string; headers: Record<string, string>; body: Record<string, unknown> }[] } {
+  const calls: { url: string; headers: Record<string, string>; body: Record<string, unknown> }[] = [];
+  const fetchImpl: WhopFetch = async (url, init) => {
+    calls.push({ url, headers: init.headers, body: JSON.parse(init.body) as Record<string, unknown> });
+    return { ok: true, status: 200, json: async () => response };
+  };
+  return { fetchImpl, calls };
+}
+
+test("checkout posts a configuration and returns purchase_url", async () => {
+  const { fetchImpl, calls } = capture({ id: "ch_test", purchase_url: "https://sandbox.whop.com/checkout/ch_test/" });
+  const result = await handleWhopCheckout(
+    { product: "consulting_1hr", plan_id: "plan_evil", amount: 1, user: "buyer@example.com" },
+    { env: env(), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(result.status, 200);
+  assert.equal(result.body.url, "https://sandbox.whop.com/checkout/ch_test/");
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, "https://sandbox-api.whop.com/api/v1/checkout_configurations");
+  assert.equal(calls[0].headers.Authorization, "Bearer whop_test_key");
+  assert.equal(calls[0].headers["Api-Version-Date"], WHOP_API_VERSION_DATE);
+  assert.equal(calls[0].body.variant_id, "plan_fVREIRdvFE1hX");
+  assert.equal(calls[0].body.account_id, "biz_test");
+  assert.equal(calls[0].body.redirect_url, `https://pragvance.ai/access/book?session_id=whop_${REF}`);
+  const metadata = calls[0].body.metadata as Record<string, string>;
+  assert.equal(metadata.app, "pragvance");
+  assert.equal(metadata.user, "buyer@example.com");
+  assert.equal(metadata.product, "consulting_1hr");
+  assert.equal(JSON.stringify(calls[0].body).includes("plan_evil"), false);
+});
+
+test("production plan ids and the stripe flag are independent of the client", async () => {
+  const { fetchImpl, calls } = capture({ id: "ch_live", purchase_url: "https://whop.com/checkout/ch_live/" });
+  const result = await handleWhopCheckout(
+    { product: "done_for_you_deposit" },
+    { env: env({ WHOP_ENVIRONMENT: "production" }), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(result.status, 200);
+  assert.equal(calls[0].url, "https://api.whop.com/api/v1/checkout_configurations");
+  assert.equal(calls[0].body.variant_id, "plan_kDY5YPWiK1gkl");
+});
+
+test("hourly consult drafts an invoice for the hour quantity and does not send it", async () => {
+  const { fetchImpl, calls } = capture({ id: "pay_hours", status: "draft" });
+  const result = await handleWhopCheckout(
+    { product: "hourly_consult", quantity: 3, email: "hours@example.com" },
+    { env: env(), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(result.status, 200);
+  assert.equal(result.body.invoice_id, "pay_hours");
+  assert.equal(result.body.status, "draft");
+  assert.equal(result.body.url, undefined);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, "https://sandbox-api.whop.com/api/v1/invoices");
+  assert.equal(calls[0].url.endsWith("/send"), false);
+  assert.deepEqual(calls[0].body.items, [{ variant_id: "plan_x6MpCy6eOh94M", quantity: 3 }]);
+  assert.equal(calls[0].body.email_address, "hours@example.com");
+
+  const bad = await handleWhopCheckout(
+    { product: "hourly_consult", quantity: 0, email: "hours@example.com" },
+    { env: env(), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(bad.status, 400);
+  assert.equal(calls.length, 1);
+});
+
+test("gift checkout uses the installment plan and skips a missing production plan", async () => {
+  const { fetchImpl, calls } = capture({ id: "ch_gift", purchase_url: "https://sandbox.whop.com/checkout/ch_gift/" });
+  const giftEnv = env({ STRIPE_CHECKOUT_ENABLED: "true", STRIPE_GIFT_INSTALLMENTS_ENABLED: "true" });
+  const starter = await handleWhopGiftCheckout(
+    { tier: "headstart", path: "direct", plan: "installment" },
+    { env: giftEnv, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(starter.status, 200);
+  assert.equal(calls[0].body.variant_id, "plan_mrv35s2gJ9yBf");
+  const metadata = calls[0].body.metadata as Record<string, string>;
+  assert.equal(metadata.product, "gift_headstart_installment");
+  assert.equal(metadata.kind, "education_gift");
+  assert.equal(metadata.app, "pragvance");
+
+  const full = await handleWhopGiftCheckout(
+    { tier: "headstart", path: "direct", plan: "full" },
+    { env: giftEnv, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(full.status, 503);
+  assert.equal(calls.length, 1);
+
+  const builder = await handleWhopGiftCheckout(
+    { tier: "builder", path: "direct", plan: "installment" },
+    { env: env({ WHOP_ENVIRONMENT: "production", STRIPE_CHECKOUT_ENABLED: "true", STRIPE_GIFT_INSTALLMENTS_ENABLED: "true" }), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(builder.status, 503);
+  assert.equal(calls.length, 1);
+});
+
+test("checkout stays off until CHECKOUT_ENABLED and Whop env are set", async () => {
+  const { fetchImpl, calls } = capture({ id: "ch_no", purchase_url: "https://sandbox.whop.com/checkout/ch_no/" });
+  const disabled = await handleWhopCheckout({ product: "consulting_1hr" }, { env: env({ CHECKOUT_ENABLED: "false" }), siteUrl: () => "https://pragvance.ai", fetchImpl });
+  assert.equal(disabled.status, 403);
+  const unconfigured = await handleWhopCheckout(
+    { product: "consulting_1hr" },
+    { env: env({ WHOP_API_KEY: "" }), siteUrl: () => "https://pragvance.ai", fetchImpl },
+  );
+  assert.equal(unconfigured.status, 503);
+  assert.equal((await handleWhopCheckout({ product: "nope" }, { env: env(), siteUrl: () => "https://pragvance.ai", fetchImpl })).status, 400);
+  assert.equal(calls.length, 0);
+});

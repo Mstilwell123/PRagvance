@@ -1,0 +1,111 @@
+import { randomUUID } from "node:crypto";
+import { WHOP_API_VERSION_DATE, whopApiBase, type WhopEnvironment } from "./catalog";
+
+export type WhopFetch = (input: string, init: { method: string; headers: Record<string, string>; body: string }) => Promise<{
+  ok: boolean;
+  status: number;
+  json: () => Promise<unknown>;
+}>;
+
+export function whopRequestHeaders(apiKey: string, idempotencyKey?: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${apiKey}`,
+    "Api-Version-Date": WHOP_API_VERSION_DATE,
+    "Content-Type": "application/json",
+  };
+  if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
+  return headers;
+}
+
+async function whopPost(
+  environment: WhopEnvironment,
+  path: string,
+  body: Record<string, unknown>,
+  apiKey: string,
+  fetchImpl: WhopFetch,
+): Promise<unknown> {
+  const response = await fetchImpl(`${whopApiBase(environment)}${path}`, {
+    method: "POST",
+    headers: whopRequestHeaders(apiKey, randomUUID()),
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) throw new Error(`whop ${path} failed status=${response.status}`);
+  return response.json();
+}
+
+export type CheckoutConfigurationResult = {
+  id: string;
+  purchaseUrl: string;
+};
+
+/** POST /checkout_configurations. Metadata is copied onto the payment and membership. */
+export async function createCheckoutConfiguration(
+  input: {
+    environment: WhopEnvironment;
+    apiKey: string;
+    accountId: string;
+    planId: string;
+    redirectUrl: string;
+    metadata: Record<string, string>;
+  },
+  fetchImpl: WhopFetch,
+): Promise<CheckoutConfigurationResult> {
+  const payload = await whopPost(
+    input.environment,
+    "/checkout_configurations",
+    {
+      account_id: input.accountId,
+      variant_id: input.planId,
+      mode: "payment",
+      redirect_url: input.redirectUrl,
+      metadata: input.metadata,
+    },
+    input.apiKey,
+    fetchImpl,
+  );
+  const body = payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {};
+  const id = typeof body.id === "string" ? body.id : "";
+  const purchaseUrl = typeof body.purchase_url === "string" ? body.purchase_url : "";
+  if (!id || !purchaseUrl) throw new Error("whop checkout configuration missing purchase_url");
+  return { id, purchaseUrl };
+}
+
+export type HourlyInvoiceResult = {
+  id: string;
+  status: string;
+};
+
+/**
+ * Draft invoice for hourly consulting. Quantity is hours.
+ * Does not issue or email the invoice.
+ */
+export async function createHourlyInvoice(
+  input: {
+    environment: WhopEnvironment;
+    apiKey: string;
+    accountId: string;
+    planId: string;
+    email: string;
+    hours: number;
+    metadata: Record<string, string>;
+  },
+  fetchImpl: WhopFetch,
+): Promise<HourlyInvoiceResult> {
+  const payload = await whopPost(
+    input.environment,
+    "/invoices",
+    {
+      account_id: input.accountId,
+      email_address: input.email,
+      items: [{ variant_id: input.planId, quantity: input.hours }],
+      metadata: input.metadata,
+    },
+    input.apiKey,
+    fetchImpl,
+  );
+  const body = payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {};
+  const id = typeof body.id === "string" ? body.id : "";
+  const status = typeof body.status === "string" ? body.status : "";
+  if (!id) throw new Error("whop invoice missing id");
+  return { id, status };
+}

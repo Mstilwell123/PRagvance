@@ -1,6 +1,6 @@
 import { isVideoId } from "../attribution";
 import { claimOnce, getJson, release, setJson } from "../kv.server";
-import { isCheckoutSessionId } from "./paid";
+import { isCheckoutSessionId, isWhopCheckoutRef } from "./paid";
 import {
   bookingUrlWithVideo,
   calendlyConfig,
@@ -26,7 +26,7 @@ export async function videoIdForBookingEmail(email: string): Promise<string | nu
   if (!normalized || normalized.length > 254 || !EMAIL_RE.test(normalized)) return null;
   const ref = await getJson<{ sessionId?: string }>(bookingEmailKey(normalized));
   const sessionId = ref?.sessionId ?? "";
-  if (!isCheckoutSessionId(sessionId)) return null;
+  if (!isCheckoutSessionId(sessionId) && !isWhopCheckoutRef(sessionId)) return null;
   const stored = await getJson<Stored>(`booking-link:${sessionId}`);
   if (!stored) return null;
   if (isVideoId(stored.videoId)) return stored.videoId;
@@ -79,7 +79,7 @@ export async function getOrCreateBookingLink(
     if (!bookingUrl) throw new Error("calendly scheduling_links returned no single-use url");
     await setJson(storeKey(sessionId), { bookingUrl, at: new Date().toISOString(), videoId } satisfies Stored);
     const email = deps.email?.trim().toLowerCase() ?? "";
-    if (email && EMAIL_RE.test(email) && isCheckoutSessionId(sessionId)) {
+    if (email && EMAIL_RE.test(email) && (isCheckoutSessionId(sessionId) || isWhopCheckoutRef(sessionId))) {
       await setJson(bookingEmailKey(email), { sessionId });
     }
     return { delivery: "link", bookingUrl };

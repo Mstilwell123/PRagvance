@@ -1,3 +1,4 @@
+import { upsertRail } from "../billing/access.server";
 import { claimOnce, getJson, release, setJson } from "../kv.server";
 import type { ProductKey } from "./products";
 
@@ -25,6 +26,15 @@ const entKey = (sessionId: string) => `entitlement:${sessionId}`;
 
 export async function recordEntitlement(e: Entitlement): Promise<void> {
   await setJson(entKey(e.checkout_session_id), e);
+  const email = e.customer_email?.trim().toLowerCase() ?? "";
+  if (email) {
+    await upsertRail("stripe", email, {
+      id: e.checkout_session_id,
+      status: e.status,
+      product_key: e.product_key,
+      updated_at: e.created_at,
+    });
+  }
 }
 
 export async function getEntitlement(sessionId: string): Promise<Entitlement | null> {
