@@ -4,8 +4,10 @@ import { hasAccess } from "../src/lib/billing/whop/access.ts";
 import { getWhopAccess, hasAccessForUser, upsertWhopAccess } from "../src/lib/billing/access.server.ts";
 import { processWhopEvent } from "../src/lib/billing/whop/events.server.ts";
 import { recordEntitlement, type Entitlement } from "../src/lib/checkout/entitlements.server.ts";
+import { kvGiftOrderStore } from "../src/lib/checkout/gift-orders.server.ts";
 import { resolveBooking } from "../src/lib/checkout/booking.server.ts";
-import { _resetJsonMemory, _resetMemory } from "../src/lib/kv.server.ts";
+import { _resetJsonMemory, _resetKvCollections, _resetMemory } from "../src/lib/kv.server.ts";
+import { getTouchpointStore } from "../src/lib/touchpoints.server.ts";
 
 const REF = "whop_22222222-2222-4222-8222-222222222222";
 
@@ -171,5 +173,53 @@ test("a whop payment confirms booking and a refund revokes it", async () => {
     else process.env.GHL_PRIVATE_TOKEN = prevToken;
     if (prevLocation === undefined) delete process.env.GHL_LOCATION_ID;
     else process.env.GHL_LOCATION_ID = prevLocation;
+  }
+});
+
+test("gift installments update one order and paid sales land in the touchpoint log", async () => {
+  _resetMemory();
+  _resetJsonMemory();
+  _resetKvCollections();
+  const prevInfo = console.info;
+  console.info = () => {};
+  const ref = "44444444-4444-4444-8444-444444444444";
+  const metadata = {
+    app: "pragvance",
+    user: "gift@example.com",
+    product: "gift_headstart_installment",
+    kind: "education_gift",
+    gift_tier: "headstart",
+    gift_path: "direct",
+    gift_plan: "installment",
+    checkout_ref: ref,
+    video_id: "vid_demo",
+  };
+  try {
+    for (const paymentId of ["pay_gift_1", "pay_gift_2"]) {
+      await processWhopEvent({
+        id: `msg_${paymentId}`,
+        type: "payment.succeeded",
+        timestamp: "2026-12-16T17:00:00.000Z",
+        data: {
+          id: paymentId,
+          customer_email: "gift@example.com",
+          membership_id: "mem_gift_1",
+          total: { amount: "1000.00", currency: "usd" },
+          metadata,
+          updated_at: "2026-12-16T17:00:00.000Z",
+        },
+      }, {} as NodeJS.ProcessEnv);
+    }
+    const order = await kvGiftOrderStore.get(`whop_${ref}`);
+    assert.equal(order?.plan, "installment");
+    assert.equal(order?.installment_paid_count, 2);
+    assert.deepEqual(order?.counted_invoice_ids, ["pay_gift_1", "pay_gift_2"]);
+    const touches = await getTouchpointStore().list();
+    const paid = touches.filter((touch) => touch.kind === "paid" && touch.email === "gift@example.com");
+    assert.deepEqual(paid.map((touch) => touch.source_ref), ["whop:paid:pay_gift_1", "whop:paid:pay_gift_2"]);
+    assert.equal(paid[0]?.vid, "vid_demo");
+    assert.equal(paid[0]?.amount_cents, 100000);
+  } finally {
+    console.info = prevInfo;
   }
 });

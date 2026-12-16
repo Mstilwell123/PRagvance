@@ -79,12 +79,15 @@ async function finishWhopEvent(webhookId: string, event: WhopEvent, env: NodeJS.
     } satisfies StoredEvent);
   } catch (err) {
     console.error("[whop webhook] processing failed", safeLogDetail(err));
+    const current = await getJson<StoredEvent>(recordKey(webhookId));
     await setJson(recordKey(webhookId), {
       webhook_id: webhookId,
       type: event.type,
-      received_at: new Date().toISOString(),
+      received_at: current?.received_at ?? new Date().toISOString(),
       processed_at: null,
       status: "failed",
     } satisfies StoredEvent);
+    // Whop will not retry a 2xx. Release the claim so a dashboard resend can finish the order.
+    await release(claimKey(webhookId));
   }
 }

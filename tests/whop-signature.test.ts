@@ -124,3 +124,51 @@ test("duplicate webhook-id is acknowledged once and grants access once", async (
     else process.env.GHL_LOCATION_ID = prevLocation;
   }
 });
+
+test("a failed fulfillment releases the claim so the same webhook can be resent", async () => {
+  _resetMemory();
+  _resetJsonMemory();
+  const prevFetch = globalThis.fetch;
+  const prevToken = process.env.GHL_PRIVATE_TOKEN;
+  const prevLocation = process.env.GHL_LOCATION_ID;
+  process.env.GHL_PRIVATE_TOKEN = "pit-test";
+  process.env.GHL_LOCATION_ID = "loc_test";
+  globalThis.fetch = async () => {
+    throw new Error("ghl down");
+  };
+  try {
+    const secret = "ws_test_secret_value";
+    const id = "msg_retry_1";
+    const timestamp = "1786381404";
+    const body = JSON.stringify({
+      id,
+      type: "payment.succeeded",
+      timestamp: "2026-12-16T17:00:00.000Z",
+      data: {
+        id: "pay_retry_1",
+        customer_email: "buyer@example.com",
+        total: { amount: "199.00", currency: "usd" },
+        metadata: { app: "pragvance", user: "buyer@example.com", product: "consulting_1hr" },
+        updated_at: "2026-12-16T17:00:00.000Z",
+      },
+    });
+    const headers = {
+      "webhook-id": id,
+      "webhook-timestamp": timestamp,
+      "webhook-signature": sign(secret, id, timestamp, body),
+    };
+    const env = { WHOP_WEBHOOK_SECRET: secret } as NodeJS.ProcessEnv;
+    const nowMs = Number(timestamp) * 1000;
+    const first = await receiveWhopWebhook(body, headers, env, nowMs);
+    await first.after?.();
+    const second = await receiveWhopWebhook(body, headers, env, nowMs);
+    assert.equal(second.body.duplicate, undefined);
+    assert.equal(typeof second.after, "function");
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevToken === undefined) delete process.env.GHL_PRIVATE_TOKEN;
+    else process.env.GHL_PRIVATE_TOKEN = prevToken;
+    if (prevLocation === undefined) delete process.env.GHL_LOCATION_ID;
+    else process.env.GHL_LOCATION_ID = prevLocation;
+  }
+});

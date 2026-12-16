@@ -1,13 +1,14 @@
-import { isVideoId } from "@/lib/attribution";
-import { upsertWhopAccess, type WhopAccessPatch } from "@/lib/billing/access.server";
+import { isVideoId, readStripeAttribution } from "@/lib/attribution";
+import { getWhopAccess, upsertWhopAccess, type WhopAccessPatch } from "@/lib/billing/access.server";
 import { planKeyForPlanId } from "@/lib/billing/whop/plans";
 import { isWhopPlanKey, type WhopPlanKey } from "@/lib/billing/whop/catalog";
 import type { WhopEvent } from "@/lib/billing/whop/signature";
 import { getOrCreateBookingLink } from "@/lib/checkout/booking-link.server";
 import { isBookingProduct, isProductKey } from "@/lib/checkout/products";
-import { giftOrderFromSession, kvGiftOrderStore } from "@/lib/checkout/gift-orders.server";
+import { addCountedInvoice, giftOrderFromSession, kvGiftOrderStore } from "@/lib/checkout/gift-orders.server";
 import { notifyGiftFulfillment } from "@/lib/checkout/gift-notify.server";
 import { syncPaidCheckoutToCrm } from "@/lib/crm.server";
+import { getTouchpointStore } from "@/lib/touchpoints.server";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -157,7 +158,66 @@ async function onPayment(
   });
   if (status !== "active") return;
   const user = asRecord(data.user);
-  await fulfillPaid(product, metadata, email, text(user?.name), money, text(data.id), ref, event.id, env);
+  await fulfillPaid(product, metadata, email, text(user?.name), money, text(data.id), text(data.membership_id), ref, event.id, env);
+}
+
+async function recordSaleTouch(
+  metadata: Record<string, string>,
+  email: string | null,
+  money: { amount: number | null; currency: string | null },
+  paymentId: string | null,
+  eventId: string,
+): Promise<void> {
+  const usable = email?.trim().toLowerCase() ?? "";
+  if (!EMAIL.test(usable)) return;
+  const attr = readStripeAttribution(metadata);
+  await getTouchpointStore().append({
+    kind: "paid",
+    vid: attr.video_id,
+    email: usable,
+    at: new Date().toISOString(),
+    amount_cents: money.amount,
+    currency: money.currency,
+    source_ref: `whop:paid:${paymentId ?? eventId}`,
+    first_touch_at: attr.first_touch_at,
+  });
+}
+
+/** One gift order per checkout. Later installments update that order and do not send another email. */
+async function recordGiftPurchase(
+  metadata: Record<string, string>,
+  email: string | null,
+  money: { amount: number | null; currency: string | null },
+  paymentId: string | null,
+  membershipId: string | null,
+  ref: string | null,
+  eventId: string,
+  env: NodeJS.ProcessEnv,
+): Promise<void> {
+  const stableId = ref ? `whop_${ref}` : membershipId ?? paymentId ?? eventId;
+  const existing =
+    (await kvGiftOrderStore.get(stableId)) ??
+    (membershipId ? (await kvGiftOrderStore.getBySubscription?.(membershipId)) ?? null : null);
+  if (existing) {
+    if (existing.plan === "installment" && paymentId && !(existing.counted_invoice_ids ?? []).includes(paymentId)) {
+      await kvGiftOrderStore.record(addCountedInvoice(existing, paymentId));
+    }
+    return;
+  }
+  const order = giftOrderFromSession({
+    sessionId: stableId,
+    metadata,
+    status: "paid",
+    buyerEmail: email,
+    amountTotal: money.amount,
+    currency: money.currency,
+    eventId,
+    subscriptionId: membershipId,
+    invoiceId: paymentId,
+  });
+  if (!order) return;
+  await kvGiftOrderStore.record(order);
+  await notifyGiftFulfillment(order, env);
 }
 
 async function fulfillPaid(
@@ -167,27 +227,15 @@ async function fulfillPaid(
   name: unknown,
   money: { amount: number | null; currency: string | null },
   paymentId: string | null,
+  membershipId: string | null,
   ref: string | null,
   eventId: string,
   env: NodeJS.ProcessEnv,
 ): Promise<void> {
   if (metadata.kind === "education_gift") {
-    const order = giftOrderFromSession({
-      sessionId: paymentId ?? eventId,
-      metadata,
-      status: "paid",
-      buyerEmail: email,
-      amountTotal: money.amount,
-      currency: money.currency,
-      eventId,
-      subscriptionId: null,
-      invoiceId: paymentId,
-    });
-    if (order) {
-      await kvGiftOrderStore.record(order);
-      await notifyGiftFulfillment(order, env);
-    }
+    await recordGiftPurchase(metadata, email, money, paymentId, membershipId, ref, eventId, env);
   }
+  await recordSaleTouch(metadata, email, money, paymentId, eventId);
   const usable = email?.trim() ?? "";
   if (!isProductKey(product) || !EMAIL.test(usable)) return;
   const sessionId = ref ? `whop_${ref}` : paymentId ?? eventId;
@@ -244,15 +292,41 @@ async function onInvoice(
   });
   if (status === "active" && product) {
     const money = moneyOf(data);
-    await fulfillPaid(product, metadata, email, text(asRecord(data.user)?.name), money, text(data.id), checkoutRef(metadata), event.id, env);
+    await fulfillPaid(
+      product,
+      metadata,
+      email,
+      text(asRecord(data.user)?.name),
+      money,
+      text(data.id),
+      text(data.membership_id),
+      checkoutRef(metadata),
+      event.id,
+      env,
+    );
   }
 }
 
 async function onTerminal(paymentId: string | null, event: WhopEvent, status: "canceled" | "suspended"): Promise<void> {
   if (!paymentId) return;
+  const prior = await getWhopAccess(paymentId);
   await writeAccess({
     ids: [paymentId],
     status,
     updated_at: whenOf(event, event.data ?? {}),
+  });
+  if (status !== "canceled") return;
+  const email = prior?.customer_email?.trim().toLowerCase() ?? "";
+  if (!EMAIL.test(email)) return;
+  const refundId = text(event.data?.id) ?? event.id;
+  await getTouchpointStore().append({
+    kind: "refunded",
+    vid: isVideoId(prior?.video_id) ? prior.video_id : null,
+    email,
+    at: new Date().toISOString(),
+    amount_cents: prior?.amount_total ?? null,
+    currency: prior?.currency ?? null,
+    source_ref: `whop:refund:${refundId}`,
+    first_touch_at: null,
   });
 }
