@@ -54,6 +54,11 @@ export function paidCheckoutNote(input: {
 }
 
 const SESSION_ID = /^cs_(test|live)_[A-Za-z0-9]{8,200}$/;
+const WHOP_CHECKOUT_REF = /^whop_[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export function isWhopCheckoutRef(id: string): boolean {
+  return WHOP_CHECKOUT_REF.test(id);
+}
 
 export function isCheckoutSessionId(id: string): boolean {
   return SESSION_ID.test(id);
@@ -90,6 +95,6 @@ export type BookingView =
 /** Log text that cannot carry a token, webhook secret, or email address. */
 export function safeLogDetail(err: unknown): string {
   const msg = err instanceof Error ? err.message : "error";
-  if (/sk_(live|test)_|Bearer\s+|GHL_PRIVATE|PRIVATE_TOKEN|api[_-]?key|whsec_/i.test(msg)) return "request failed";
+  if (/sk_(live|test)_|Bearer\s+|GHL_PRIVATE|PRIVATE_TOKEN|api[_-]?key|whsec_|WHOP_|ws_[A-Za-z0-9]/i.test(msg)) return "request failed";
   return msg.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[email]").slice(0, 180);
 }

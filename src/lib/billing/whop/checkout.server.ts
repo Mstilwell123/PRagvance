@@ -1,0 +1,201 @@
+import { randomUUID } from "node:crypto";
+import { readStripeAttribution } from "@/lib/attribution";
+import {
+  giftCheckoutEnabled,
+  giftInstallmentsEnabled,
+  giftMetadata,
+  validateGiftCheckout,
+} from "@/lib/checkout/gift.server";
+import { checkoutEnabled, isBookingProduct, isProductKey } from "@/lib/checkout/products";
+import { WHOP_APP, isWhopPlanKey, readWhopEnvironment, type WhopPlanKey } from "./catalog";
+import { createCheckoutConfiguration, createHourlyInvoice, type WhopFetch } from "./client.server";
+import { giftPlanKey, planIdFor } from "./plans";
+
+type Json = { status: number; body: Record<string, unknown> };
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_HOURS = 100;
+
+export type WhopCheckoutDeps = {
+  env?: NodeJS.ProcessEnv;
+  siteUrl: () => string;
+  attribution?: Record<string, string | undefined> | null;
+  fetchImpl?: WhopFetch;
+  checkoutRef?: string;
+};
+
+function defaultFetch(): WhopFetch {
+  return async (input, init) => {
+    const response = await fetch(input, init);
+    return { ok: response.ok, status: response.status, json: () => response.json() };
+  };
+}
+
+function cleanUser(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const trimmed = value.replace(/[\u0000-\u001F]/g, "").trim();
+  if (!trimmed || trimmed.length > 200) return "";
+  return trimmed;
+}
+
+function metadataFrom(base: Record<string, string>, attribution: Record<string, string | undefined> | null | undefined): Record<string, string> {
+  const read = readStripeAttribution(attribution ?? undefined);
+  const extra: Record<string, string> = {};
+  if (read.video_id) extra.video_id = read.video_id;
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const) {
+    const value = read[key];
+    if (value) extra[key] = value;
+  }
+  if (read.first_touch_at) extra.first_touch_at = read.first_touch_at;
+  if (read.lead_email) extra.lead_email = read.lead_email;
+  return { ...base, ...extra };
+}
+
+function buyerUser(raw: unknown, attribution: Record<string, string | undefined> | null | undefined): string {
+  const body = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const explicit = cleanUser(body.user);
+  if (explicit) return explicit;
+  const email = cleanUser(body.email);
+  if (email && EMAIL.test(email)) return email.toLowerCase();
+  const lead = readStripeAttribution(attribution ?? undefined).lead_email;
+  return lead ?? "";
+}
+
+function parseHours(raw: unknown): number | null {
+  const body = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const value = body.quantity ?? body.hours;
+  if (typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= MAX_HOURS) return value;
+  if (typeof value === "string" && /^\d+$/.test(value.trim())) {
+    const parsed = Number(value.trim());
+    if (parsed >= 1 && parsed <= MAX_HOURS) return parsed;
+  }
+  return null;
+}
+
+function redirectFor(site: string, product: WhopPlanKey, ref: string): string {
+  if (isProductKey(product) && isBookingProduct(product)) return `${site}/access/book?session_id=whop_${ref}`;
+  if (product.startsWith("gift_")) return `${site}/gift?checkout=success`;
+  return `${site}/pricing?checkout=success`;
+}
+
+function whopEnv(env: NodeJS.ProcessEnv): { apiKey: string; accountId: string; environment: "sandbox" | "production" } | null {
+  const apiKey = env.WHOP_API_KEY?.trim() ?? "";
+  const accountId = env.WHOP_ACCOUNT_ID?.trim() ?? "";
+  const environment = readWhopEnvironment(env);
+  if (!apiKey || !accountId || !environment) return null;
+  return { apiKey, accountId, environment };
+}
+
+/** POST { product, quantity? } -> { url } or a draft hourly invoice. Client prices are ignored. */
+export async function handleWhopCheckout(raw: unknown, deps: WhopCheckoutDeps): Promise<Json> {
+  const env = deps.env ?? process.env;
+  const product = raw && typeof raw === "object" ? (raw as { product?: unknown }).product : undefined;
+  if (!isWhopPlanKey(product)) return { status: 400, body: { error: "Unknown product" } };
+  if (!checkoutEnabled(env)) return { status: 403, body: { error: "Checkout is not enabled" } };
+
+  const configured = whopEnv(env);
+  if (!configured) return { status: 503, body: { error: "Checkout not configured" } };
+  const planId = planIdFor(configured.environment, product);
+  if (!planId) return { status: 503, body: { error: "Price not configured" } };
+
+  let site: string;
+  try {
+    site = deps.siteUrl();
+  } catch {
+    return { status: 503, body: { error: "Checkout not configured" } };
+  }
+
+  const ref = deps.checkoutRef?.trim() || randomUUID();
+  const user = buyerUser(raw, deps.attribution);
+  const metadata = metadataFrom(
+    {
+      app: WHOP_APP,
+      user,
+      product,
+      checkout_ref: ref,
+    },
+    deps.attribution,
+  );
+  const fetchImpl = deps.fetchImpl ?? defaultFetch();
+
+  if (product === "hourly_consult") {
+    const hours = parseHours(raw);
+    if (!hours) return { status: 400, body: { error: "Quantity must be a whole number of hours" } };
+    const email = user.includes("@") ? user : "";
+    if (!EMAIL.test(email)) return { status: 400, body: { error: "Email is required" } };
+    const invoice = await createHourlyInvoice(
+      {
+        ...configured,
+        planId,
+        email,
+        hours,
+        metadata: { ...metadata, quantity: String(hours) },
+      },
+      fetchImpl,
+    );
+    return { status: 200, body: { invoice_id: invoice.id, status: invoice.status || "draft" } };
+  }
+
+  const checkout = await createCheckoutConfiguration(
+    {
+      ...configured,
+      planId,
+      redirectUrl: redirectFor(site, product, ref),
+      metadata,
+    },
+    fetchImpl,
+  );
+  return { status: 200, body: { url: checkout.purchaseUrl } };
+}
+
+/** Gift checkout on the Whop rail. Same request body as the Stripe gift handler. */
+export async function handleWhopGiftCheckout(raw: unknown, deps: WhopCheckoutDeps): Promise<Json> {
+  const env = deps.env ?? process.env;
+  const parsed = validateGiftCheckout(raw);
+  if (!parsed.ok) return { status: 400, body: { error: parsed.error } };
+  if (!giftCheckoutEnabled(env)) return { status: 403, body: { error: "Checkout is not enabled" } };
+  if (parsed.value.plan === "installment" && !giftInstallmentsEnabled(env)) {
+    return { status: 403, body: { error: "Installments are not enabled" } };
+  }
+
+  const configured = whopEnv(env);
+  if (!configured) return { status: 503, body: { error: "Checkout not configured" } };
+  const planKey = giftPlanKey(parsed.value.tier, parsed.value.plan);
+  const planId = planKey ? planIdFor(configured.environment, planKey) : null;
+  if (!planKey || !planId) return { status: 503, body: { error: "Price not configured" } };
+
+  let site: string;
+  try {
+    site = deps.siteUrl();
+  } catch {
+    return { status: 503, body: { error: "Checkout not configured" } };
+  }
+
+  const ref = deps.checkoutRef?.trim() || randomUUID();
+  const gift = giftMetadata(parsed.value);
+  const giftFields: Record<string, string> = {};
+  for (const [key, value] of Object.entries(gift)) {
+    if (typeof value === "string" && value) giftFields[key] = value;
+  }
+  const metadata = metadataFrom(
+    {
+      app: WHOP_APP,
+      user: buyerUser(raw, deps.attribution),
+      product: planKey,
+      checkout_ref: ref,
+      ...giftFields,
+    },
+    deps.attribution,
+  );
+
+  const checkout = await createCheckoutConfiguration(
+    {
+      ...configured,
+      planId,
+      redirectUrl: `${site}/gift?checkout=success`,
+      metadata,
+    },
+    deps.fetchImpl ?? defaultFetch(),
+  );
+  return { status: 200, body: { url: checkout.purchaseUrl } };
+}
