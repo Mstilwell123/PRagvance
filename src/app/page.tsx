@@ -13,20 +13,6 @@ export default function HomePage() {
     <>
       {/* HERO — six-month AI Workforce carousel (components/HeroCarousel.tsx) */}
       <section className="relative overflow-hidden bg-[#030b15]" aria-label="Hero">
-        <div className="section-pad mx-auto flex max-w-6xl flex-wrap items-center justify-start gap-x-4 gap-y-2 pt-4 md:pt-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/pragvance-emblem.webp"
-            alt="Pragvance.ai"
-            width={720}
-            height={658}
-            decoding="async"
-            className="block h-auto w-[100px] max-w-none shrink-0"
-          />
-          <p className="max-w-full text-left text-base font-semibold leading-tight text-[color:var(--text)] max-[479px]:basis-full min-[480px]:whitespace-nowrap">
-            Pragvance — practical advancement in AI
-          </p>
-        </div>
         <HeroCarousel />
         <div className="relative z-10 border-t border-[color:var(--line)] bg-black">
           <div className="section-pad mx-auto flex max-w-6xl flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between md:py-10">

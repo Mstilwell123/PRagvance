@@ -64,9 +64,20 @@ export default function HeroCarousel() {
         <div className="pwh-brand">
           <h1 className="pwh-sr">Your first agent. Your own AI workforce.</h1>
         </div>
-        <div className="pwh-copy">
-          <p className="pwh-tagline">Pragvance - Practice Advancement with AI</p>
-          <p className="pwh-sub">We Build AI Agents that Transform Your Business</p>
+        <div className="pwh-lockup">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="pwh-emblem"
+            src="/brand/pragvance-emblem.webp"
+            alt="Pragvance.ai"
+            width={720}
+            height={658}
+            decoding="async"
+          />
+          <div className="pwh-copy">
+            <p className="pwh-tagline">Pragvance - Practical Advancement with AI</p>
+            <p className="pwh-sub">We Build AI Agents that Transform Your Business</p>
+          </div>
         </div>
       </div>
       <section aria-label="Six months of AI Workforce learning">
