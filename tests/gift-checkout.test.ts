@@ -97,11 +97,32 @@ test("price comes from env allowlist; client amount and price are ignored", asyn
   assert.ok(created[0].options.idempotencyKey.startsWith("gift_starter_gift_full_"));
 });
 
-test("Black Friday coupon applies only from env", async () => {
-  created = [];
-  const r = await handleGiftCheckout(giftBody, deps({ ...on, STRIPE_COUPON_BLACKFRIDAY: "BF15" }));
-  assert.equal(r.status, 200);
-  assert.deepEqual(created[0].params.discounts, [{ coupon: "BF15" }]);
+const expiredCoupons = {
+  ...on,
+  GIFT_BLACK_FRIDAY_ENABLED: "true",
+  NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED: "true",
+  STRIPE_COUPON_BLACKFRIDAY: "BF15",
+  STRIPE_COUPON_STARTER: "STARTER75",
+  STRIPE_COUPON_HEADSTART: "HEADSTART450",
+  STRIPE_COUPON_BUILDER: "BUILDER765",
+} as NodeJS.ProcessEnv;
+
+test("expired Black Friday coupons are not attached for any tier or path", async () => {
+  for (const tier of ["starter", "headstart", "builder"] as const) {
+    assert.equal(couponIdForGiftCheckout(tier, expiredCoupons), undefined);
+    for (const path of ["direct", "gift"] as const) {
+      created = [];
+      const body = path === "direct" ? { tier, path } : { ...giftBody, tier, path };
+      const r = await handleGiftCheckout(body, deps(expiredCoupons));
+      assert.equal(r.status, 200, `${tier} ${path}`);
+      assert.equal(created[0].params.mode, "payment");
+      assert.equal(created[0].params.discounts, undefined, `${tier} ${path}`);
+      assert.equal(created[0].params.metadata?.gift_tier, tier);
+      assert.equal(created[0].params.metadata?.gift_path, path);
+      const price = created[0].params.line_items?.[0];
+      assert.equal(price && "price" in price ? price.price : "", `price_${tier}_test`);
+    }
+  }
 });
 
 test("missing price id -> 503", async () => {
@@ -264,14 +285,15 @@ test("starter installment is rejected; default plan is pay in full", () => {
   assert.equal(head.ok, true);
 });
 
-test("Black Friday coupon is skipped when the flag is false", async () => {
+test("expired Black Friday coupons stay off when the flag is false", async () => {
   created = [];
   const r = await handleGiftCheckout(
     giftBody,
-    deps({ ...on, STRIPE_COUPON_BLACKFRIDAY: "BF15", GIFT_BLACK_FRIDAY_ENABLED: "false" }),
+    deps({ ...expiredCoupons, GIFT_BLACK_FRIDAY_ENABLED: "false" }),
   );
   assert.equal(r.status, 200);
   assert.equal(created[0].params.discounts, undefined);
+  assert.equal(couponIdForGiftCheckout("starter", { ...expiredCoupons, GIFT_BLACK_FRIDAY_ENABLED: "false" }), undefined);
 });
 
 test("installment checkout is off by default and creates a subscription when enabled", async () => {
@@ -308,35 +330,48 @@ test("installment checkout does not apply the Black Friday coupon even when BF i
   assert.deepEqual(created[0].params.line_items, [{ price: "price_builder_installment_test", quantity: 1 }]);
 });
 
-test("per-tier amount-off coupon env vars are off by default and win over the shared coupon", () => {
-  assert.equal(couponIdForGiftCheckout("starter", {}), "");
-  assert.equal(couponIdForGiftCheckout("starter", { STRIPE_COUPON_BLACKFRIDAY: "BF15" }), "BF15");
+test("per-tier and shared Black Friday coupon env vars never return a coupon id", () => {
+  assert.equal(couponIdForGiftCheckout("starter", {}), undefined);
+  assert.equal(couponIdForGiftCheckout("starter", { STRIPE_COUPON_BLACKFRIDAY: "BF15" }), undefined);
   assert.equal(
-    couponIdForGiftCheckout("starter", { STRIPE_COUPON_BLACKFRIDAY: "BF15", STRIPE_COUPON_STARTER: "STARTER75" }),
-    "STARTER75",
+    couponIdForGiftCheckout("starter", {
+      STRIPE_COUPON_BLACKFRIDAY: "BF15",
+      STRIPE_COUPON_STARTER: "STARTER75",
+      GIFT_BLACK_FRIDAY_ENABLED: "true",
+    }),
+    undefined,
   );
   assert.equal(
-    couponIdForGiftCheckout("headstart", { STRIPE_COUPON_BLACKFRIDAY: "BF15", STRIPE_COUPON_STARTER: "STARTER75" }),
-    "BF15",
+    couponIdForGiftCheckout("headstart", {
+      STRIPE_COUPON_BLACKFRIDAY: "BF15",
+      STRIPE_COUPON_STARTER: "STARTER75",
+      STRIPE_COUPON_HEADSTART: "HEADSTART450",
+      GIFT_BLACK_FRIDAY_ENABLED: "true",
+    }),
+    undefined,
   );
   assert.equal(
-    couponIdForGiftCheckout("builder", { STRIPE_COUPON_BUILDER: "BUILDER765", STRIPE_COUPON_BLACKFRIDAY: "BF15" }),
-    "BUILDER765",
+    couponIdForGiftCheckout("builder", {
+      STRIPE_COUPON_BUILDER: "BUILDER765",
+      STRIPE_COUPON_BLACKFRIDAY: "BF15",
+      GIFT_BLACK_FRIDAY_ENABLED: "true",
+    }),
+    undefined,
   );
   assert.equal(
     couponIdForGiftCheckout("starter", { STRIPE_COUPON_STARTER: "STARTER75", GIFT_BLACK_FRIDAY_ENABLED: "false" }),
-    "",
+    undefined,
   );
 });
 
-test("pay-in-full uses the per-tier coupon when set", async () => {
+test("pay-in-full ignores a per-tier Black Friday coupon even when it is set", async () => {
   created = [];
   const r = await handleGiftCheckout(
     giftBody,
-    deps({ ...on, STRIPE_COUPON_BLACKFRIDAY: "BF15", STRIPE_COUPON_STARTER: "STARTER75" }),
+    deps({ ...on, STRIPE_COUPON_BLACKFRIDAY: "BF15", STRIPE_COUPON_STARTER: "STARTER75", GIFT_BLACK_FRIDAY_ENABLED: "true" }),
   );
   assert.equal(r.status, 200);
-  assert.deepEqual(created[0].params.discounts, [{ coupon: "STARTER75" }]);
+  assert.equal(created[0].params.discounts, undefined);
 });
 
 test("installment checkout does not apply a per-tier coupon", async () => {

@@ -8,6 +8,7 @@ import {
   GIFT_INSTALLMENT_COUNT,
   GIFT_TIER_PRICING,
 } from "../src/lib/checkout/gift-pricing.ts";
+import { isGiftBlackFridayUiEnabled } from "../src/lib/checkout/gift-public.ts";
 import { giftBlackFridayEnabled, giftInstallmentsEnabled } from "../src/lib/checkout/gift.server.ts";
 
 test("new pay-in-full and installment amounts are the advertised cents", () => {
@@ -44,17 +45,27 @@ test("a 15% Stripe coupon would charge cents that do not match Starter and Head 
   assert.notEqual(GIFT_TIER_PRICING.headstart.blackFridayLabel, "$2,549.15");
 });
 
-test("Black Friday flag defaults on and is off only for false", () => {
-  assert.equal(giftBlackFridayEnabled({}), true);
-  assert.equal(giftBlackFridayEnabled({ GIFT_BLACK_FRIDAY_ENABLED: "true" }), true);
-  assert.equal(giftBlackFridayEnabled({ GIFT_BLACK_FRIDAY_ENABLED: "1" }), true);
+test("Black Friday coupon and gift-page UI stay off after the sale ended", () => {
+  assert.equal(giftBlackFridayEnabled({}), false);
+  assert.equal(giftBlackFridayEnabled({ GIFT_BLACK_FRIDAY_ENABLED: "true" }), false);
+  assert.equal(giftBlackFridayEnabled({ GIFT_BLACK_FRIDAY_ENABLED: "1" }), false);
   assert.equal(giftBlackFridayEnabled({ GIFT_BLACK_FRIDAY_ENABLED: "false" }), false);
   assert.equal(giftBlackFridayEnabled({ GIFT_BLACK_FRIDAY_ENABLED: "FALSE" }), false);
-  assert.equal(giftBlackFridayEnabled({ NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED: "false" }), false);
+  assert.equal(giftBlackFridayEnabled({ NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED: "true" }), false);
   assert.equal(
-    giftBlackFridayEnabled({ GIFT_BLACK_FRIDAY_ENABLED: "false", NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED: "true" }),
+    giftBlackFridayEnabled({ GIFT_BLACK_FRIDAY_ENABLED: "true", NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED: "false" }),
     false,
   );
+
+  const previous = process.env.NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED;
+  process.env.NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED = "true";
+  try {
+    assert.equal(isGiftBlackFridayUiEnabled(), false);
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED;
+    else process.env.NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED = previous;
+  }
+  assert.equal(isGiftBlackFridayUiEnabled(), false);
 });
 
 test("installment flag is off by default and only true is on", () => {

@@ -4,13 +4,11 @@ export function isGiftCheckoutUiEnabled(): boolean {
 }
 
 /**
- * Black Friday display. Default on (current behavior). Off only when explicitly "false".
- * Server apply uses the same rule via GIFT_BLACK_FRIDAY_ENABLED / this public var.
+ * Black Friday display is retired. The November 30 sale is over, so /gift shows
+ * regular prices. NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED is ignored.
  */
 export function isGiftBlackFridayUiEnabled(): boolean {
-  const v = process.env.NEXT_PUBLIC_GIFT_BLACK_FRIDAY_ENABLED;
-  if (v === undefined || v.trim() === "") return true;
-  return v.trim().toLowerCase() !== "false";
+  return false;
 }
 
 /** Installment UI. Default off. On only when exactly "true". */
