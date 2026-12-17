@@ -9,6 +9,25 @@ import { getSiteUrl, getStripe } from "@/lib/checkout/stripe.server";
 
 export const runtime = "nodejs";
 
+const SECRET_IN_LOG = /sk_(live|test)_|rk_(live|test)_|Bearer\s+|GHL_PRIVATE|PRIVATE_TOKEN|api[_-]?key|whsec_|WHOP_|ws_[A-Za-z0-9]/i;
+
+/** Stripe error fields safe to print. Tokens and webhook secrets are dropped. */
+function checkoutFailureDetail(err: unknown): { code?: string; type?: string; message: string } {
+  const raw = err && typeof err === "object" ? (err as { code?: unknown; type?: unknown }) : {};
+  return {
+    code: publicErrorToken(raw.code),
+    type: publicErrorToken(raw.type),
+    message: safeLogDetail(err),
+  };
+}
+
+function publicErrorToken(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  if (!trimmed || SECRET_IN_LOG.test(trimmed)) return undefined;
+  return trimmed.slice(0, 80);
+}
+
 export async function POST(req: Request) {
   let body: unknown = null;
   try {
@@ -42,7 +61,7 @@ export async function POST(req: Request) {
     });
     return NextResponse.json(r.body, { status: r.status });
   } catch (err) {
-    console.error("[checkout] failed", safeLogDetail(err));
+    console.error("[checkout] failed", checkoutFailureDetail(err));
     return NextResponse.json({ error: "Failed to create checkout" }, { status: 502 });
   }
 }
