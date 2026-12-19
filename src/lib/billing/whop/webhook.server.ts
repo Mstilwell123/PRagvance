@@ -1,6 +1,7 @@
 import { claimOnce, getJson, release, setJson } from "@/lib/kv.server";
 import { safeLogDetail } from "@/lib/checkout/paid";
 import { processWhopEvent } from "./events.server";
+import { readWhopWebhookSecret } from "./env";
 import { verifyWhopWebhook, type WhopEvent } from "./signature";
 
 const EVENT_TTL_SEC = 30 * 24 * 60 * 60;
@@ -33,7 +34,7 @@ export async function receiveWhopWebhook(
   env: NodeJS.ProcessEnv = process.env,
   nowMs = Date.now(),
 ): Promise<WebhookReceipt> {
-  const secret = env.WHOP_WEBHOOK_SECRET?.trim() ?? "";
+  const secret = readWhopWebhookSecret(env);
   if (!secret) return { status: 503, body: { error: "Webhook not configured" } };
 
   const verified = verifyWhopWebhook(rawBody, headers, secret, nowMs);

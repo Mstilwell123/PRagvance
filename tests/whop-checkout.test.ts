@@ -143,6 +143,22 @@ test("whop gift installments stay open when the stripe installment flag is unset
   assert.equal(calls[0].url, "https://api.whop.com/api/v1/checkout_configurations");
 });
 
+test("gift starter checkout uses the production Whop starter plan", async () => {
+  const { fetchImpl, calls } = capture({ id: "ch_starter", purchase_url: "https://whop.com/checkout/ch_starter/" });
+  const starter = await handleWhopGiftCheckout(
+    { tier: "starter", path: "direct", plan: "full" },
+    {
+      env: env({ WHOP_ENVIRONMENT: "production", STRIPE_CHECKOUT_ENABLED: "true" }),
+      siteUrl: () => "https://pragvance.ai",
+      fetchImpl,
+      checkoutRef: REF,
+    },
+  );
+  assert.equal(starter.status, 200);
+  assert.equal(calls[0].body.variant_id, "plan_IDtO3Dk8VZuBJ");
+  assert.equal((calls[0].body.metadata as Record<string, string>).product, "gift_starter");
+});
+
 test("production done-for-you setup split-pay uses the verified plan", async () => {
   const { fetchImpl, calls } = capture({ id: "ch_dfy", purchase_url: "https://whop.com/checkout/ch_dfy/" });
   const sandbox = await handleWhopCheckout(

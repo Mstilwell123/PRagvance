@@ -14,7 +14,7 @@ import { SITE } from "@/lib/site";
 
 const TITLE = ALACARTE_NAV_LABEL;
 const DESCRIPTION =
-  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You.";
+  "Pick a $99 one-time Grok Bot agent kit from Pragvance. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Whop or toward Done-for-You.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -66,7 +66,7 @@ export default function AgentsALaCartePage() {
       availability: "https://schema.org/PreOrder",
       url: ALACARTE_CANONICAL,
         description:
-        "$99 one-time kit. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Skool or toward Done-for-You.",
+        "$99 one-time kit. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Whop or toward Done-for-You.",
     },
   };
 

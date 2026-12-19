@@ -1,7 +1,12 @@
 import { PRICING } from "./pricing";
+import { WHOP_CHECKOUT } from "./billing/whop/storefront";
 
-/** Public AI Intellectual Capital landing page. Final domain is set (Nov 22, 2026). */
-export const AI_INTELLECTUAL_CAPITAL_URL = "https://aiintellectualcapital.com";
+/** Public AI Intellectual Capital checkout on Whop. */
+export const AI_INTELLECTUAL_CAPITAL_URL = WHOP_CHECKOUT.intellectualCapital;
+
+export const AI_WORKFORCE_URL = WHOP_CHECKOUT.aiWorkforce;
+export const AI_WORKFORCE_FOUNDERS_CHECKOUT_URL = WHOP_CHECKOUT.aiWorkforceFounders;
+export const AI_WORKFORCE_STANDARD_CHECKOUT_URL = WHOP_CHECKOUT.aiWorkforceStandard;
 
 export const SITE = {
   name: "Pragvance",
@@ -10,7 +15,7 @@ export const SITE = {
   url: "https://pragvance.ai",
   email: "support@pragvance.ai",
   location: "Oregon, USA",
-  skoolUrl: "https://www.skool.com/aiworkforce",
+  workforceUrl: AI_WORKFORCE_URL,
   swarmPrice: PRICING.aiWorkforce.short,
 } as const;
 
@@ -54,7 +59,7 @@ export const HEADER_NAV: readonly HeaderNavItem[] = [
   ...headerPages.slice(0, contactAt),
   ...(assessment ? [assessment] : []),
   ...headerPages.slice(contactAt),
-  { href: SITE.skoolUrl, label: "Join AI Workforce", external: true },
+  { href: SITE.workforceUrl, label: "Join AI Workforce", external: true },
 ];
 
 export const FAQ = [
@@ -64,7 +69,7 @@ export const FAQ = [
   },
   {
     q: "What is AI Workforce?",
-    a: "AI Workforce is weekly live training on Skool ($99/mo) to build a Grok Bot agent team for your business — from your first bot to roles and agents that work together. Classroom + community stay on Skool; we teach, you build on your real work.",
+    a: "AI Workforce is weekly live training on Whop (Founders $50/mo, Standard $100/mo) to build a Grok Bot agent team for your business — from your first bot to roles and agents that work together. Classroom + community stay with AI Workforce; we teach, you build on your real work.",
   },
   {
     q: "What is the AI Assessment?",

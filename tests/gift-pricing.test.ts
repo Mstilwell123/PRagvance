@@ -74,3 +74,15 @@ test("installment flag is off by default and only true is on", () => {
   assert.equal(giftInstallmentsEnabled({ STRIPE_GIFT_INSTALLMENTS_ENABLED: "1" }), false);
   assert.equal(giftInstallmentsEnabled({ STRIPE_GIFT_INSTALLMENTS_ENABLED: "true" }), true);
 });
+
+test("Whop gift UI shows split-pay without the Stripe installment public flag", async () => {
+  const { isGiftInstallmentUiEnabled } = await import("../src/lib/checkout/gift-public.ts");
+  const previous = process.env.NEXT_PUBLIC_GIFT_INSTALLMENTS_ENABLED;
+  delete process.env.NEXT_PUBLIC_GIFT_INSTALLMENTS_ENABLED;
+  try {
+    assert.equal(isGiftInstallmentUiEnabled(), false);
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_GIFT_INSTALLMENTS_ENABLED;
+    else process.env.NEXT_PUBLIC_GIFT_INSTALLMENTS_ENABLED = previous;
+  }
+});

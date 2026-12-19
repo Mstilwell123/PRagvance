@@ -68,6 +68,14 @@ test("checkout provider defaults to whop only when Whop env is set", () => {
   assert.equal(checkoutProvider({ CHECKOUT_PROVIDER: "whop" } as NodeJS.ProcessEnv), "whop");
   assert.equal(checkoutProvider({ ...whop, CHECKOUT_PROVIDER: "nope" }), "whop");
   assert.equal(checkoutProvider({ WHOP_API_KEY: "whop_test_key" } as NodeJS.ProcessEnv), "stripe");
+  assert.equal(
+    checkoutProvider({
+      Whop_API_KEY: "whop_mixed_key",
+      WHOP_ACCOUNT_ID: "biz_test",
+      WHOP_ENVIRONMENT: "production",
+    } as NodeJS.ProcessEnv),
+    "whop",
+  );
 });
 
 test("stripe checkout and webhook routes stay in place", () => {

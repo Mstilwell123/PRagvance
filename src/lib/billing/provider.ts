@@ -1,10 +1,11 @@
 import { readWhopEnvironment } from "./whop/catalog";
+import { readWhopApiKey } from "./whop/env";
 
 export type CheckoutProvider = "whop" | "stripe";
 
 /** True when the Whop API key, account, and environment are all set. */
 export function whopConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
-  return Boolean(env.WHOP_API_KEY?.trim() && env.WHOP_ACCOUNT_ID?.trim() && readWhopEnvironment(env));
+  return Boolean(readWhopApiKey(env) && env.WHOP_ACCOUNT_ID?.trim() && readWhopEnvironment(env));
 }
 
 /**

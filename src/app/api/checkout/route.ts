@@ -37,6 +37,7 @@ export async function POST(req: Request) {
   }
   const attribution = checkoutAttributionFromCookies(req.headers.get("cookie"));
   const provider = checkoutProvider();
+  const product = body && typeof body === "object" ? (body as { product?: unknown }).product : undefined;
   try {
     if (isGiftCheckoutRequest(body)) {
       if (provider === "whop") {
@@ -51,10 +52,18 @@ export async function POST(req: Request) {
       return NextResponse.json(r.body, { status: r.status });
     }
     if (provider === "whop") {
-      const r = await handleWhopCheckout(body, { siteUrl: getSiteUrl, attribution });
+      const whopBody =
+        product === "done_for_you_deposit" && body && typeof body === "object"
+          ? { ...(body as Record<string, unknown>), product: "done_for_you_setup" }
+          : body;
+      const r = await handleWhopCheckout(whopBody, { siteUrl: getSiteUrl, attribution });
       return NextResponse.json(r.body, { status: r.status });
     }
-    const r = await handleCheckout(body, {
+    const stripeBody =
+      product === "done_for_you_setup" && body && typeof body === "object"
+        ? { ...(body as Record<string, unknown>), product: "done_for_you_deposit" }
+        : body;
+    const r = await handleCheckout(stripeBody, {
       siteUrl: getSiteUrl,
       attribution,
       createSession: (p) => getStripe().checkout.sessions.create(p),

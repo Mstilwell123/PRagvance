@@ -52,7 +52,7 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-[color:var(--text-muted)]">
             <li>
               <a
-                href={SITE.skoolUrl}
+                href={SITE.workforceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[color:var(--electric-bright)]"

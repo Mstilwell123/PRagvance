@@ -3,6 +3,8 @@
 import { useState } from "react";
 import type { ProductKey } from "@/lib/checkout/products";
 
+type CheckoutProduct = ProductKey | "done_for_you_setup";
+
 /** Sends a product key only. A fallback href is used when the caller still has one. */
 export default function CheckoutButton({
   product,
@@ -11,7 +13,7 @@ export default function CheckoutButton({
   children,
   ariaLabel,
 }: {
-  product: ProductKey;
+  product: CheckoutProduct;
   fallbackHref?: string;
   className: string;
   children: React.ReactNode;

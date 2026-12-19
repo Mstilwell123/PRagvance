@@ -37,6 +37,8 @@ export default function HomePage() {
         <div className="section-pad mx-auto flex max-w-6xl py-2">
           <a
             href={AI_INTELLECTUAL_CAPITAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center rounded-full border border-[color:var(--gold)] px-3 py-1 text-xs font-semibold text-[color:var(--gold-bright)] transition hover:bg-[color:rgba(208,162,86,0.12)]"
           >
             AI Intellectual Capital
@@ -121,10 +123,10 @@ export default function HomePage() {
               <ul className="mt-4 space-y-2 text-sm text-[color:var(--text-muted)]">
                 <li>Weekly live training to build a Grok Bot agent team for your business.</li>
                 <li>First bot → roles → agents that work together.</li>
-                <li>Classroom + community on Skool. We teach; you build on your real work.</li>
+                <li>Classroom + community on Whop. We teach; you build on your real work.</li>
               </ul>
               <a
-                href={SITE.skoolUrl}
+                href={SITE.workforceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-sm font-semibold text-black transition hover:bg-[color:var(--gold-bright)]"
@@ -205,7 +207,7 @@ export default function HomePage() {
                 there — not a ten-product wall here.
               </p>
               <a
-                href="https://minutesintel.ai"
+                href="https://whop.com/pragvance-ai/minutesintel/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-block text-sm text-[color:var(--electric-bright)] hover:underline"
@@ -213,7 +215,7 @@ export default function HomePage() {
                 Visit MinutesIntel.ai →
               </a>
               <StartHereLink
-                href="https://minutesintel.ai"
+                href="https://whop.com/pragvance-ai/minutesintel/"
                 label="MinutesIntel.ai"
                 className="mt-3 block text-left"
               />

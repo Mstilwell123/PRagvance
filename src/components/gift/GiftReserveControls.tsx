@@ -28,21 +28,27 @@ export default function GiftReserveControls({
   path,
   buttonClass,
   installmentsEnabled = false,
+  checkoutOn: checkoutOnProp,
+  rail = "stripe",
 }: {
   tierName: string;
   path: UiPath;
   buttonClass: string;
   installmentsEnabled?: boolean;
+  checkoutOn?: boolean;
+  rail?: "whop" | "stripe";
 }) {
   const reserveLabel = path === "gift" ? "Reserve your gift" : "Reserve your spot";
-  const checkoutOn = isGiftCheckoutUiEnabled();
+  const checkoutOn = checkoutOnProp ?? isGiftCheckoutUiEnabled();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [plan, setPlan] = useState<"full" | "installment">("full");
   const api = apiTier(tierName);
   const pricing = GIFT_TIER_PRICING[api];
-  const showInstallments = installmentsEnabled && pricing.installmentCents !== null;
+  const splitPayOnly = rail === "whop" && pricing.installmentCents !== null;
+  const showInstallments = (installmentsEnabled || splitPayOnly) && pricing.installmentCents !== null;
+  const [plan, setPlan] = useState<"full" | "installment">(splitPayOnly ? "installment" : "full");
+  const checkoutPlan = splitPayOnly ? "installment" : plan;
   const [recipientName, setRecipientName] = useState("");
   const [recipientEmail, setRecipientEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -88,7 +94,7 @@ export default function GiftReserveControls({
     void startCheckout({
       tier: apiTier(tierName),
       path: "gift",
-      plan,
+      plan: checkoutPlan,
       recipientName,
       recipientEmail,
       message,
@@ -101,15 +107,17 @@ export default function GiftReserveControls({
       {showInstallments ? (
         <fieldset className="mb-3 space-y-1 text-left text-xs text-[color:var(--text-muted)]">
           <legend className="mb-1 font-medium text-[color:var(--text)]">Payment</legend>
-          <label className="flex items-center gap-2">
-            <input
-              type="radio"
-              name={`plan-${api}-${path}`}
-              checked={plan === "full"}
-              onChange={() => setPlan("full")}
-            />
-            Pay in full ({pricing.fullLabel})
-          </label>
+          {splitPayOnly ? null : (
+            <label className="flex items-center gap-2">
+              <input
+                type="radio"
+                name={`plan-${api}-${path}`}
+                checked={plan === "full"}
+                onChange={() => setPlan("full")}
+              />
+              Pay in full ({pricing.fullLabel})
+            </label>
+          )}
           <label className="flex items-center gap-2">
             <input
               type="radio"
@@ -126,7 +134,7 @@ export default function GiftReserveControls({
           type="button"
           className={`${buttonClass} w-full`}
           disabled={busy}
-          onClick={() => void startCheckout({ tier: apiTier(tierName), path: "direct", plan })}
+          onClick={() => void startCheckout({ tier: apiTier(tierName), path: "direct", plan: checkoutPlan })}
         >
           {busy ? "Continuing…" : "Continue to checkout"}
         </button>
@@ -190,7 +198,7 @@ export default function GiftReserveControls({
         </button>
       )}
       <p className="mt-3 text-center text-xs text-[color:var(--text-muted)]">
-        You will continue to a Stripe Checkout page. Payment is not taken on this page.
+        You will continue to {rail === "whop" ? "secure checkout on Whop" : "secure checkout"}. Payment is not taken on this page.
       </p>
       {error ? (
         <p className="mt-2 text-center text-xs text-[#f3cd7d]">

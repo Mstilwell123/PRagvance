@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Pragvance",
   },
   description:
-    "Staff a Grok Bot department — roles, skills, tools, routines. Join AI Workforce ($99/mo). Practical AI built to advance your business.",
+    "Staff a Grok Bot department — roles, skills, tools, routines. Join AI Workforce (from $50/mo). Practical AI built to advance your business.",
   keywords: [
     "Practical AI",
     "Grok Bot",

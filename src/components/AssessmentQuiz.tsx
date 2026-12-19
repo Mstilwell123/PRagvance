@@ -47,8 +47,8 @@ function bandFromScore(total: number, nextWant: NextWant): BandResult {
       return {
         band: bandName,
         title: "Operating layer — AI Workforce still fits",
-        body: `${scored} You already run AI as an operating layer. Weekly classroom keeps the roster sharp — ${SITE.swarmPrice} on Skool.`,
-        href: SITE.skoolUrl,
+        body: `${scored} You already run AI as an operating layer. Weekly classroom keeps the roster sharp — ${SITE.swarmPrice} on Whop.`,
+        href: SITE.workforceUrl,
         cta: `Join AI Workforce — ${SITE.swarmPrice}`,
         external: true,
       };
@@ -85,7 +85,7 @@ function bandFromScore(total: number, nextWant: NextWant): BandResult {
       band: bandName,
       title: "Real workflows, weak ops — AI Workforce",
       body: `${scored} You have real workflows but weak ops. AI Workforce (${SITE.swarmPrice}) builds the roster and routines.`,
-      href: SITE.skoolUrl,
+      href: SITE.workforceUrl,
       cta: `Join AI Workforce — ${SITE.swarmPrice}`,
       external: true,
     };
@@ -98,7 +98,7 @@ function bandFromScore(total: number, nextWant: NextWant): BandResult {
         band: bandName,
         title: `${bandName} — start with AI Workforce, or talk custom later`,
         body: `${scored} ${bandName}. AI Workforce (${SITE.swarmPrice}) is the right first step. Custom apps come after you have a system — contact us when ready.`,
-        href: SITE.skoolUrl,
+        href: SITE.workforceUrl,
         cta: `Join AI Workforce — ${SITE.swarmPrice}`,
         external: true,
       };
@@ -108,7 +108,7 @@ function bandFromScore(total: number, nextWant: NextWant): BandResult {
         band: bandName,
         title: `${bandName} — AI Workforce first`,
         body: `${scored} Scattered pilots. Start with AI Workforce (${SITE.swarmPrice}). A consultation fits once that foundation is in place.`,
-        href: SITE.skoolUrl,
+        href: SITE.workforceUrl,
         cta: `Join AI Workforce — ${SITE.swarmPrice}`,
         external: true,
       };
@@ -116,8 +116,8 @@ function bandFromScore(total: number, nextWant: NextWant): BandResult {
     return {
       band: bandName,
       title: `${bandName} — AI Workforce`,
-      body: `${scored} ${bandName}. Weekly live training on Skool to build a Grok Bot agent team — ${SITE.swarmPrice}.`,
-      href: SITE.skoolUrl,
+      body: `${scored} ${bandName}. Weekly live training on Whop to build a Grok Bot agent team — ${SITE.swarmPrice}.`,
+      href: SITE.workforceUrl,
       cta: `Join AI Workforce — ${SITE.swarmPrice}`,
       external: true,
     };
@@ -128,7 +128,7 @@ function bandFromScore(total: number, nextWant: NextWant): BandResult {
     band: "Assessment",
     title: "AI Workforce is a strong start",
     body: `${scored} Weekly live training — ${SITE.swarmPrice}.`,
-    href: SITE.skoolUrl,
+    href: SITE.workforceUrl,
     cta: `Join AI Workforce — ${SITE.swarmPrice}`,
     external: true,
   };

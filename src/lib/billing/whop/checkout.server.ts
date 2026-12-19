@@ -4,6 +4,7 @@ import { giftCheckoutEnabled, giftMetadata, validateGiftCheckout } from "@/lib/c
 import { checkoutEnabled, isBookingProduct, isProductKey } from "@/lib/checkout/products";
 import { WHOP_APP, isWhopPlanKey, readWhopEnvironment, type WhopPlanKey } from "./catalog";
 import { createCheckoutConfiguration, createHourlyInvoice, type WhopFetch } from "./client.server";
+import { readWhopApiKey } from "./env";
 import { giftPlanKey, planIdFor } from "./plans";
 
 type Json = { status: number; body: Record<string, unknown> };
@@ -74,7 +75,7 @@ function redirectFor(site: string, product: WhopPlanKey, ref: string): string {
 }
 
 function whopEnv(env: NodeJS.ProcessEnv): { apiKey: string; accountId: string; environment: "sandbox" | "production" } | null {
-  const apiKey = env.WHOP_API_KEY?.trim() ?? "";
+  const apiKey = readWhopApiKey(env);
   const accountId = env.WHOP_ACCOUNT_ID?.trim() ?? "";
   const environment = readWhopEnvironment(env);
   if (!apiKey || !accountId || !environment) return null;

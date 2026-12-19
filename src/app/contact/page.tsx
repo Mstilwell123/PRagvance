@@ -116,22 +116,22 @@ export default function ContactPage() {
         <div className="panel mt-8 space-y-3 p-6">
           <h2 className="text-xl font-semibold text-[color:var(--text)]">Ready to start Done-for-You Setup?</h2>
           <p className="text-sm text-[color:var(--text-muted)]">
-            $5,000 one-time setup plus $500/month support.
+            2 × $2,499 setup ($4,998 total) plus $500/month support.
           </p>
           <p className="text-sm font-semibold text-[color:var(--text)]">
-            $2,500 deposit
+            $2,499
             <br />
-            $2,500 on completion
+            2 × $2,499
           </p>
           <p className="text-sm text-[color:var(--text-muted)]">
-            We invoice the final $2,500 when your setup is handed over. The $2,500 deposit is non-refundable.
+            Secure checkout opens the Whop split-pay plan. The first $2,499 payment is non-refundable.
           </p>
           <CheckoutButton
-            product="done_for_you_deposit"
+            product="done_for_you_setup"
             className="flex w-full items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-sm font-semibold text-black hover:bg-[color:var(--gold-bright)]"
-            ariaLabel="Pay $2,500 deposit for Done-for-You Complete Setup"
+            ariaLabel="Pay 2 × $2,499 for Done-for-You Complete Setup"
           >
-            Pay $2,500 Deposit
+            Pay 2 × $2,499
           </CheckoutButton>
           <p className="text-xs text-[color:var(--text-muted)]">Have questions first? Send us a message below.</p>
           <StartHereLink

@@ -20,12 +20,13 @@ test("pricing Done-for-You card links to the landing page and keeps its terms", 
   assert.match(dfy, /href="\/done-for-you"/);
   assert.equal(dfy.includes("Pay $2,500 Deposit"), false);
   assert.equal(dfy.includes("Start Here"), false);
-  assert.match(dfy, /\$5,000/);
+  assert.match(dfy, /\$4,998/);
+  assert.match(dfy, /\$2,499/);
+  assert.match(dfy, /2 × \$2,499/);
   assert.match(dfy, /\$500/);
-  assert.match(dfy, /\$2,500 deposit/);
-  assert.match(dfy, /\$2,500 at handover in week 4/);
-  assert.equal(dfy.includes("on completion"), false);
-  assert.match(dfy, /The \$2,500 deposit is non-refundable/);
+  assert.equal(dfy.includes("$2,500 deposit"), false);
+  assert.equal(dfy.includes("$5,000"), false);
+  assert.match(dfy, /done_for_you_setup|2 × \$2,499/);
 
   const workforce = article(html, "p-aiw");
   assert.match(workforce, />Start Here</);
@@ -45,7 +46,7 @@ test("done-for-you page is indexable and presents only the client offer", () => 
   assert.equal(metadata.title, "Done For You AI Agents Setup");
   assert.match(String(metadata.description), /Done for you AI agents setup/);
   assert.match(String(metadata.description), /AI agent setup for small business/);
-  assert.match(String(metadata.description), /\$5,000/);
+  assert.match(String(metadata.description), /\$4,998|2 × \$2,499/);
   assert.match(String(metadata.description), /\$500/);
   assert.match(String(metadata.description), /process mapping/i);
   assert.match(String(metadata.description), /AI workflow/);
@@ -77,7 +78,8 @@ test("done-for-you page is indexable and presents only the client offer", () => 
   assert.equal((html.match(/Book your setup call/g) || []).length, 2);
   assert.match(html, /href="\/contact\?interest=done-for-you#contact"/);
   assert.match(html, /Example only, not a fixed menu\. Your agents are chosen for your business\./);
-  assert.match(html, /Up to five agents are included in the \$5,000 setup, and each agent beyond five is a one-time \$100\./);
+  assert.match(html, /Up to five agents are included in the \$4,998 setup, and each agent beyond five is a one-time \$100\./);
+  assert.match(html, /2 × \$2,499/);
   assert.match(html, /<h2[^>]*>How we map your business<\/h2>/);
   assert.match(html, /We take a detailed process of how you work, then we automate the workflow with AI agents\./);
   assert.match(
@@ -104,7 +106,7 @@ test("done-for-you page is indexable and presents only the client offer", () => 
   }
   assert.match(html, /"@type":"Service"/);
   assert.match(html, /"@type":"Offer"/);
-  assert.match(html, /"price":"5000"/);
+  assert.match(html, /"price":"4998"/);
   assert.match(html, /"price":"100"/);
   assert.match(html, /"price":"500"/);
   assert.match(html, /"@type":"FAQPage"/);
@@ -120,7 +122,6 @@ test("done-for-you page is indexable and presents only the client offer", () => 
     "minutes intel",
     "minutesintel",
     "process intake",
-    "deposit",
     "week 4",
     "ad tracking",
     "scribe",
@@ -152,7 +153,8 @@ test("done-for-you page is indexable and presents only the client offer", () => 
 
   const source = readFileSync("src/app/done-for-you/page.tsx", "utf8");
   assert.equal(source.includes("done_for_you_deposit"), false);
-  assert.equal(source.includes("CheckoutButton"), false);
+  assert.match(source, /done_for_you_setup/);
+  assert.match(source, /CheckoutButton/);
   assert.equal(source.includes("price_"), false);
   assert.equal(source.includes("buy.stripe.com"), false);
 });
@@ -165,6 +167,8 @@ test("sitemap and llms.txt include the Done-for-You page", () => {
 
   const llms = readFileSync("public/llms.txt", "utf8");
   assert.match(llms, /https:\/\/www\.pragvance\.ai\/done-for-you/);
-  assert.match(llms, /\$5,000 one-time setup plus \$500\/month support/);
-  assert.match(llms, /at handover in week 4/);
+  assert.match(llms, /2 × \$2,499/);
+  assert.match(llms, /\$4,998/);
+  assert.equal(llms.includes("$2,500"), false);
+  assert.equal(llms.includes("skool.com"), false);
 });
