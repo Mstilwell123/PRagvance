@@ -75,7 +75,8 @@ function parseHours(raw: unknown): number | null {
 function redirectFor(site: string, product: WhopPlanKey, ref: string): string {
   if (isProductKey(product) && isBookingProduct(product)) return `${site}/access/book?session_id=whop_${ref}`;
   if (product.startsWith("gift_")) return `${site}/gift?checkout=success`;
-  if (product === "agent_kit" || product === "agent_setup_call") return `${site}/agents-a-la-carte?checkout=success`;
+  if (product === "agent_kit") return `${site}/access/kits?session_id=whop_${ref}`;
+  if (product === "agent_setup_call") return `${site}/agents-a-la-carte?checkout=success`;
   if (product === "my_briefing") return `${site}/apps?checkout=success`;
   return `${site}/pricing?checkout=success`;
 }

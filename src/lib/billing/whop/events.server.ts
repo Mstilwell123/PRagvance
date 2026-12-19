@@ -7,6 +7,9 @@ import { getOrCreateBookingLink } from "@/lib/checkout/booking-link.server";
 import { isBookingProduct, isProductKey } from "@/lib/checkout/products";
 import { addCountedInvoice, giftOrderFromSession, kvGiftOrderStore } from "@/lib/checkout/gift-orders.server";
 import { notifyGiftFulfillment } from "@/lib/checkout/gift-notify.server";
+import { createOrGetKitOrder, kitSlugsFromMetadata, revokeKitOrderByPaymentId } from "@/lib/checkout/kit-orders.server";
+import { notifyKitFulfillment } from "@/lib/checkout/kit-notify.server";
+import { SITE } from "@/lib/site";
 import { syncPaidCheckoutToCrm } from "@/lib/crm.server";
 import { getTouchpointStore } from "@/lib/touchpoints.server";
 
@@ -235,6 +238,9 @@ async function fulfillPaid(
   if (metadata.kind === "education_gift") {
     await recordGiftPurchase(metadata, email, money, paymentId, membershipId, ref, eventId, env);
   }
+  if (product === "agent_kit") {
+    await recordKitPurchase(metadata, email, name, money, paymentId, ref, eventId, env);
+  }
   await recordSaleTouch(metadata, email, money, paymentId, eventId);
   const usable = email?.trim() ?? "";
   if (!isProductKey(product) || !EMAIL.test(usable)) return;
@@ -250,6 +256,34 @@ async function fulfillPaid(
   if (isBookingProduct(product)) {
     await getOrCreateBookingLink(sessionId, { productKey: product, videoId: isVideoId(metadata.video_id) ? metadata.video_id : null, email: usable, env });
   }
+}
+
+function kitSiteUrl(env: NodeJS.ProcessEnv): string {
+  const raw = env.NEXT_PUBLIC_SITE_URL?.trim() || SITE.url;
+  return raw.replace(/\/$/, "");
+}
+
+async function recordKitPurchase(
+  metadata: Record<string, string>,
+  email: string | null,
+  name: unknown,
+  money: { amount: number | null; currency: string | null },
+  paymentId: string | null,
+  ref: string | null,
+  eventId: string,
+  env: NodeJS.ProcessEnv,
+): Promise<void> {
+  const sessionId = ref ? `whop_${ref}` : paymentId ?? eventId;
+  const order = await createOrGetKitOrder({
+    sessionId,
+    buyerEmail: email,
+    buyerName: typeof name === "string" && name.trim() ? name.trim().slice(0, 120) : null,
+    agentSlugs: kitSlugsFromMetadata(metadata),
+    amountTotal: money.amount,
+    currency: money.currency,
+    paymentId,
+  });
+  await notifyKitFulfillment(order, kitSiteUrl(env), env);
 }
 
 async function onMembership(data: Record<string, unknown>, event: WhopEvent, status: string): Promise<void> {
@@ -315,6 +349,7 @@ async function onTerminal(paymentId: string | null, event: WhopEvent, status: "c
     status,
     updated_at: whenOf(event, event.data ?? {}),
   });
+  await revokeKitOrderByPaymentId(paymentId);
   if (status !== "canceled") return;
   const email = prior?.customer_email?.trim().toLowerCase() ?? "";
   if (!EMAIL.test(email)) return;
