@@ -1,7 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { WHOP_API_VERSION_DATE } from "../src/lib/billing/whop/catalog.ts";
 import { handleWhopCheckout, handleWhopGiftCheckout } from "../src/lib/billing/whop/checkout.server.ts";
+import { handleGiftCheckout } from "../src/lib/checkout/gift.server.ts";
 import type { WhopFetch } from "../src/lib/billing/whop/client.server.ts";
 
 const REF = "33333333-3333-4333-8333-333333333333";
@@ -82,7 +85,7 @@ test("hourly consult drafts an invoice for the hour quantity and does not send i
   assert.equal(calls.length, 1);
 });
 
-test("gift checkout uses the installment plan and skips a missing production plan", async () => {
+test("gift checkout uses installment plans and skips a tier with no whop plan", async () => {
   const { fetchImpl, calls } = capture({ id: "ch_gift", purchase_url: "https://sandbox.whop.com/checkout/ch_gift/" });
   const giftEnv = env({ STRIPE_CHECKOUT_ENABLED: "true", STRIPE_GIFT_INSTALLMENTS_ENABLED: "true" });
   const starter = await handleWhopGiftCheckout(
@@ -107,8 +110,107 @@ test("gift checkout uses the installment plan and skips a missing production pla
     { tier: "builder", path: "direct", plan: "installment" },
     { env: env({ WHOP_ENVIRONMENT: "production", STRIPE_CHECKOUT_ENABLED: "true", STRIPE_GIFT_INSTALLMENTS_ENABLED: "true" }), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
   );
-  assert.equal(builder.status, 503);
-  assert.equal(calls.length, 1);
+  assert.equal(builder.status, 200);
+  assert.equal(calls[1].body.variant_id, "plan_lvfAF0HUq7sKE");
+  assert.equal((calls[1].body.metadata as Record<string, string>).product, "gift_builder_installment");
+});
+
+test("whop gift installments stay open when the stripe installment flag is unset or false", async () => {
+  const { fetchImpl, calls } = capture({ id: "ch_gift_live", purchase_url: "https://whop.com/checkout/ch_gift_live/" });
+  const headstart = await handleWhopGiftCheckout(
+    { tier: "headstart", path: "direct", plan: "installment" },
+    {
+      env: env({ WHOP_ENVIRONMENT: "production", STRIPE_CHECKOUT_ENABLED: "true" }),
+      siteUrl: () => "https://pragvance.ai",
+      fetchImpl,
+      checkoutRef: REF,
+    },
+  );
+  assert.equal(headstart.status, 200);
+  assert.equal(calls[0].body.variant_id, "plan_xo76pYINK02gl");
+
+  const builder = await handleWhopGiftCheckout(
+    { tier: "builder", path: "direct", plan: "installment" },
+    {
+      env: env({ WHOP_ENVIRONMENT: "production", STRIPE_CHECKOUT_ENABLED: "true", STRIPE_GIFT_INSTALLMENTS_ENABLED: "false" }),
+      siteUrl: () => "https://pragvance.ai",
+      fetchImpl,
+      checkoutRef: REF,
+    },
+  );
+  assert.equal(builder.status, 200);
+  assert.equal(calls[1].body.variant_id, "plan_lvfAF0HUq7sKE");
+  assert.equal(calls[0].url, "https://api.whop.com/api/v1/checkout_configurations");
+});
+
+test("production done-for-you setup split-pay uses the verified plan", async () => {
+  const { fetchImpl, calls } = capture({ id: "ch_dfy", purchase_url: "https://whop.com/checkout/ch_dfy/" });
+  const sandbox = await handleWhopCheckout(
+    { product: "done_for_you_setup" },
+    { env: env(), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(sandbox.status, 503);
+  assert.equal(calls.length, 0);
+
+  const live = await handleWhopCheckout(
+    { product: "done_for_you_setup" },
+    { env: env({ WHOP_ENVIRONMENT: "production" }), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(live.status, 200);
+  assert.equal(calls[0].url, "https://api.whop.com/api/v1/checkout_configurations");
+  assert.equal(calls[0].body.variant_id, "plan_g2rTWSgmaRAHB");
+  const metadata = calls[0].body.metadata as Record<string, string>;
+  assert.equal(metadata.product, "done_for_you_setup");
+  assert.equal(metadata.app, "pragvance");
+});
+
+test("stripe gift installments stay gated and stripe routes stay in place", async () => {
+  let created = 0;
+  const blocked = await handleGiftCheckout(
+    { tier: "headstart", path: "direct", plan: "installment" },
+    {
+      env: {
+        STRIPE_CHECKOUT_ENABLED: "true",
+        STRIPE_PRICE_HEADSTART_INSTALLMENT: "price_headstart_installment_test",
+      } as NodeJS.ProcessEnv,
+      siteUrl: () => "https://pragvance.ai",
+      secretKey: () => "sk_test_dummy_not_a_real_key",
+      createSession: async () => {
+        created += 1;
+        return { url: "https://checkout.stripe.test/should-not-run" };
+      },
+    },
+  );
+  assert.equal(blocked.status, 403);
+  assert.equal(blocked.body.error, "Installments are not enabled");
+  assert.equal(created, 0);
+
+  const explicitOff = await handleGiftCheckout(
+    { tier: "builder", path: "direct", plan: "installment" },
+    {
+      env: {
+        STRIPE_CHECKOUT_ENABLED: "true",
+        STRIPE_GIFT_INSTALLMENTS_ENABLED: "false",
+        STRIPE_PRICE_BUILDER_INSTALLMENT: "price_builder_installment_test",
+      } as NodeJS.ProcessEnv,
+      siteUrl: () => "https://pragvance.ai",
+      secretKey: () => "sk_test_dummy_not_a_real_key",
+      createSession: async () => {
+        created += 1;
+        return { url: "https://checkout.stripe.test/should-not-run" };
+      },
+    },
+  );
+  assert.equal(explicitOff.status, 403);
+  assert.equal(created, 0);
+
+  const stripeHook = readFileSync(join(process.cwd(), "src/app/api/webhooks/stripe/route.ts"), "utf8");
+  const alias = readFileSync(join(process.cwd(), "src/app/api/webhook/stripe/route.ts"), "utf8");
+  const gift = readFileSync(join(process.cwd(), "src/lib/checkout/gift.server.ts"), "utf8");
+  assert.match(stripeHook, /handleWebhook/);
+  assert.match(alias, /webhooks\/stripe/);
+  assert.match(gift, /STRIPE_GIFT_INSTALLMENTS_ENABLED/);
+  assert.match(gift, /Installments are not enabled/);
 });
 
 test("checkout stays off until CHECKOUT_ENABLED and Whop env are set", async () => {

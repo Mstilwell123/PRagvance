@@ -24,7 +24,9 @@ test("plan ids follow the environment and are not secrets", () => {
   assert.equal(planIdFor("sandbox", "gift_headstart_installment"), "plan_mrv35s2gJ9yBf");
   assert.equal(planIdFor("production", "gift_headstart_installment"), "plan_xo76pYINK02gl");
   assert.equal(planIdFor("sandbox", "gift_builder_installment"), "plan_QQPbLnWi9xOyY");
-  assert.equal(planIdFor("production", "gift_builder_installment"), null);
+  assert.equal(planIdFor("production", "gift_builder_installment"), "plan_lvfAF0HUq7sKE");
+  assert.equal(planIdFor("sandbox", "done_for_you_setup"), null);
+  assert.equal(planIdFor("production", "done_for_you_setup"), "plan_g2rTWSgmaRAHB");
   assert.equal(planIdFor("sandbox", "training_visit"), "plan_lnq9R8zU4WLcX");
   assert.equal(planIdFor("production", "training_visit"), "plan_MsDQNaE9IvYpK");
   assert.equal(planIdFor("sandbox", "hourly_consult"), "plan_x6MpCy6eOh94M");
@@ -41,6 +43,11 @@ test("plan ids follow the environment and are not secrets", () => {
   }
 
   assert.equal(planKeyForPlanId("plan_fVREIRdvFE1hX"), "consulting_1hr");
+  assert.equal(planKeyForPlanId("plan_cWm0WWXyrpo1P"), "consulting_1hr");
+  assert.equal(planKeyForPlanId("plan_IDtO3Dk8VZuBJ"), "gift_starter");
+  assert.equal(planKeyForPlanId("plan_xo76pYINK02gl"), "gift_headstart_installment");
+  assert.equal(planKeyForPlanId("plan_lvfAF0HUq7sKE"), "gift_builder_installment");
+  assert.equal(planKeyForPlanId("plan_g2rTWSgmaRAHB"), "done_for_you_setup");
   assert.equal(planKeyForPlanId("plan_missing"), null);
   assert.equal(giftPlanKey("starter", "full"), "gift_starter");
   assert.equal(giftPlanKey("headstart", "installment"), "gift_headstart_installment");
