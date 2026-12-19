@@ -76,8 +76,15 @@ function AgentKitCard({
   );
 }
 
+const buyButton =
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-[color:var(--gold)] px-5 py-2.5 text-center text-sm font-semibold text-[#08111d] transition hover:bg-[color:var(--gold-bright)] disabled:cursor-wait disabled:opacity-70";
+const clearButton =
+  "inline-flex min-h-11 items-center justify-center rounded-full border border-[color:var(--line)] px-4 py-2 text-sm font-semibold text-[color:var(--text-muted)] transition hover:border-[color:var(--gold)] hover:text-[color:var(--text)]";
+
 export default function AgentCatalog() {
   const [selected, setSelected] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const selectedSet = useMemo(() => new Set(selected), [selected]);
   const count = selected.length;
   const total = count * KIT_DOLLARS;
@@ -86,22 +93,69 @@ export default function AgentCatalog() {
   const more = unassignedAgents();
 
   function toggle(slug: string) {
+    setError("");
     setSelected((current) =>
       current.includes(slug) ? current.filter((item) => item !== slug) : [...current, slug],
     );
   }
 
+  function clearSelection() {
+    setSelected([]);
+    setError("");
+  }
+
+  async function buySelected() {
+    if (selected.length === 0 || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product: "agent_kit", agent_slugs: selected }),
+      });
+      const data = (await response.json()) as { url?: string; error?: string };
+      if (response.ok && data.url) {
+        window.location.assign(data.url);
+        return;
+      }
+      setError(typeof data.error === "string" && data.error.trim() ? data.error : "Checkout is unavailable right now. Email support@pragvance.ai.");
+    } catch {
+      setError("Checkout is unavailable right now. Email support@pragvance.ai.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div>
       <h2 className="sr-only">The 20 agent kits</h2>
-      <div className="panel flex items-center px-4 py-2">
-        <p className="text-[13px] leading-5 text-[color:var(--text)] sm:text-sm" aria-live="polite">
-          <span className="font-semibold">{count} selected</span>
-          <span className="text-[color:var(--text-muted)]">
-            {" "}
-            · Total {formatUsd(total)} · {KIT_PRICE.amount} one-time per kit
-          </span>
-        </p>
+      <div className="panel sticky top-20 z-30 flex flex-col gap-3 border-[color:var(--gold)] px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-[13px] leading-5 text-[color:var(--text)] sm:text-sm" aria-live="polite">
+            <span className="font-semibold">{count} selected</span>
+            <span className="text-[color:var(--text-muted)]">
+              {" "}
+              · Total {formatUsd(total)} · {KIT_PRICE.amount} one-time per kit
+            </span>
+          </p>
+          {count === 0 ? (
+            <p className="mt-1 text-xs leading-5 text-[color:var(--text-muted)]">
+              Select one or more kits below to check out together
+            </p>
+          ) : null}
+          {error ? <p className="mt-1 text-xs leading-5 text-[#f3cd7d]">{error}</p> : null}
+        </div>
+        {count > 0 ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={buySelected} disabled={busy} className={buyButton}>
+              {busy ? "Opening checkout…" : `Buy ${count} ${count === 1 ? "kit" : "kits"} — ${formatUsd(total)}`}
+            </button>
+            <button type="button" onClick={clearSelection} className={clearButton}>
+              Clear
+            </button>
+          </div>
+        ) : null}
       </div>
 
       {root ? (

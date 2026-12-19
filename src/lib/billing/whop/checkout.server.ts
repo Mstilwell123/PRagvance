@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readStripeAttribution } from "@/lib/attribution";
 import { giftCheckoutEnabled, giftMetadata, validateGiftCheckout } from "@/lib/checkout/gift.server";
 import { checkoutEnabled, isBookingProduct, isProductKey } from "@/lib/checkout/products";
-import { agentBySlug } from "@/lib/agents-a-la-carte";
+import { agentBySlug, type Agent } from "@/lib/agents-a-la-carte";
 import { WHOP_APP, isWhopPlanKey, readWhopEnvironment, type WhopPlanKey } from "./catalog";
 import { createCheckoutConfiguration, createHourlyInvoice, type WhopFetch } from "./client.server";
 import { readWhopApiKey } from "./env";
@@ -12,6 +12,9 @@ type Json = { status: number; body: Record<string, unknown> };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_HOURS = 100;
+const KIT_DOLLARS = 99;
+const MAX_KIT_BUNDLE = 20;
+const AGENT_KIT_PRODUCT_ID = "prod_KYagnW8WeBs0W";
 
 export type WhopCheckoutDeps = {
   env?: NodeJS.ProcessEnv;
@@ -87,6 +90,33 @@ function agentCheckoutFields(raw: unknown, product: WhopPlanKey): Record<string,
   return { agent_slug: agent.slug, agent_name: agent.title };
 }
 
+/** Null when agent_slugs is absent. Unknown slugs and duplicates are dropped. */
+function selectedKitAgents(raw: unknown): Agent[] | null {
+  const body = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  if (!Array.isArray(body.agent_slugs)) return null;
+  const seen = new Set<string>();
+  const agents: Agent[] = [];
+  for (const item of body.agent_slugs) {
+    if (typeof item !== "string") continue;
+    const slug = item.trim();
+    if (!slug || seen.has(slug)) continue;
+    const agent = agentBySlug(slug);
+    if (!agent) continue;
+    seen.add(agent.slug);
+    agents.push(agent);
+    if (agents.length >= MAX_KIT_BUNDLE) break;
+  }
+  return agents;
+}
+
+function kitBundleFields(agents: Agent[]): Record<string, string> {
+  return {
+    kit_count: String(agents.length),
+    agent_slugs: agents.map((agent) => agent.slug).join(","),
+    agent_names: agents.map((agent) => agent.title).join(", ").slice(0, 450),
+  };
+}
+
 function whopEnv(env: NodeJS.ProcessEnv): { apiKey: string; accountId: string; environment: "sandbox" | "production" } | null {
   const apiKey = readWhopApiKey(env);
   const accountId = env.WHOP_ACCOUNT_ID?.trim() ?? "";
@@ -104,8 +134,14 @@ export async function handleWhopCheckout(raw: unknown, deps: WhopCheckoutDeps): 
 
   const configured = whopEnv(env);
   if (!configured) return { status: 503, body: { error: "Checkout not configured" } };
+
+  const kitAgents = product === "agent_kit" ? selectedKitAgents(raw) : null;
+  if (kitAgents && kitAgents.length === 0) {
+    return { status: 400, body: { error: "Select at least one valid agent kit" } };
+  }
+  const bundleKits = kitAgents && kitAgents.length >= 2 ? kitAgents : null;
   const planId = planIdFor(configured.environment, product);
-  if (!planId) return { status: 503, body: { error: "Price not configured" } };
+  if (!bundleKits && !planId) return { status: 503, body: { error: "Price not configured" } };
 
   let site: string;
   try {
@@ -116,13 +152,23 @@ export async function handleWhopCheckout(raw: unknown, deps: WhopCheckoutDeps): 
 
   const ref = deps.checkoutRef?.trim() || randomUUID();
   const user = buyerUser(raw, deps.attribution);
+  const kitFields =
+    kitAgents && kitAgents.length === 1
+      ? {
+          agent_slug: kitAgents[0].slug,
+          agent_name: kitAgents[0].title,
+          ...kitBundleFields(kitAgents),
+        }
+      : bundleKits
+        ? kitBundleFields(bundleKits)
+        : agentCheckoutFields(raw, product);
   const metadata = metadataFrom(
     {
       app: WHOP_APP,
       user,
       product,
       checkout_ref: ref,
-      ...agentCheckoutFields(raw, product),
+      ...kitFields,
     },
     deps.attribution,
   );
@@ -133,6 +179,7 @@ export async function handleWhopCheckout(raw: unknown, deps: WhopCheckoutDeps): 
     if (!hours) return { status: 400, body: { error: "Quantity must be a whole number of hours" } };
     const email = user.includes("@") ? user : "";
     if (!EMAIL.test(email)) return { status: 400, body: { error: "Email is required" } };
+    if (!planId) return { status: 503, body: { error: "Price not configured" } };
     const invoice = await createHourlyInvoice(
       {
         ...configured,
@@ -146,6 +193,24 @@ export async function handleWhopCheckout(raw: unknown, deps: WhopCheckoutDeps): 
     return { status: 200, body: { invoice_id: invoice.id, status: invoice.status || "draft" } };
   }
 
+  if (bundleKits) {
+    const checkout = await createCheckoutConfiguration(
+      {
+        ...configured,
+        inlineVariant: {
+          ...(configured.environment === "production" ? { productId: AGENT_KIT_PRODUCT_ID } : {}),
+          title: `${bundleKits.length} Pragvance Agent Kits`,
+          initialPrice: bundleKits.length * KIT_DOLLARS,
+        },
+        redirectUrl: redirectFor(site, product, ref),
+        metadata,
+      },
+      fetchImpl,
+    );
+    return { status: 200, body: { url: checkout.purchaseUrl } };
+  }
+
+  if (!planId) return { status: 503, body: { error: "Price not configured" } };
   const checkout = await createCheckoutConfiguration(
     {
       ...configured,
