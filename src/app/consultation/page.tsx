@@ -66,7 +66,7 @@ export default function ConsultationPage() {
             payment, Pragvance takes you to book the 60-minute video consultation.
           </p>
           <a
-            href={SITE.skoolUrl}
+            href={SITE.workforceUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={`${textLink} mt-3 inline-block text-sm`}
@@ -117,15 +117,14 @@ export default function ConsultationPage() {
         <h2 className="mt-12 text-2xl font-semibold text-[color:var(--gold-bright)]">Payment and refunds</h2>
         <div className="mt-4 space-y-4 text-sm text-[color:var(--text-muted)]">
           <p>
-            Paid services are charged in U.S. dollars when you buy, through Stripe or the platform
-            named at checkout. See the{" "}
+            Paid services are charged in U.S. dollars when you buy, through secure checkout on Whop. See the{" "}
             <Link href="/terms" className={textLink}>
               terms
             </Link>
             .
           </p>
           <p>
-            The terms say that for services other than the Done-for-You deposit, refund
+            The terms say that for services other than the first Done-for-You payment, refund
             requests are reviewed case by case unless a written agreement says otherwise. Email{" "}
             <a href={`mailto:${SITE.email}`} className={textLink}>
               {SITE.email}

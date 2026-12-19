@@ -48,12 +48,12 @@ export const KIT_PRICE = {
   amount: "$99",
   basis: "one-time",
   credit:
-    "The $99 is a one-time kit price. It also becomes a 30-day credit you can apply once, toward AI Workforce by Pragvance on Skool or toward Done-for-You.",
+    "The $99 is a one-time kit price. It also becomes a 30-day credit you can apply once, toward AI Workforce by Pragvance on Whop or toward Done-for-You.",
 } as const;
 
 export const SKOOL_PRICE = {
-  short: "$99/mo",
-  href: SITE.skoolUrl,
+  short: "from $50/mo",
+  href: SITE.workforceUrl,
 } as const;
 
 export const SETUP_CALL_PRICE = {

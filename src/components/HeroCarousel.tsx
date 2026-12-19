@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import "./HeroCarousel.css";
 
-const CLASSROOM = "https://www.skool.com/aiworkforce/classroom";
-const JOIN = "https://www.skool.com/aiworkforce";
+import { AI_WORKFORCE_URL } from "@/lib/site";
+
+const CLASSROOM = AI_WORKFORCE_URL;
+const JOIN = AI_WORKFORCE_URL;
 const INTERVAL = 6500;
 
 const COURSES = [

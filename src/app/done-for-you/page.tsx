@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CheckoutButton from "@/components/CheckoutButton";
 import { PRICING } from "@/lib/pricing";
 import { BRAND_OG, SITE } from "@/lib/site";
 
 const CANONICAL = "https://www.pragvance.ai/done-for-you";
 const TITLE = "Done For You AI Agents Setup";
 const DESCRIPTION =
-  "Done for you AI agents setup from Pragvance, an AI agent setup for small business. Process mapping comes first, then we automate the AI workflow. $5,000 for up to five agents, then $500 a month for support. Your people keep their jobs.";
+  "Done for you AI agents setup from Pragvance, an AI agent setup for small business. Process mapping comes first, then we automate the AI workflow. 2 × $2,499 ($4,998) for up to five agents, then $500 a month for support. Your people keep their jobs.";
 
 const BOOK_HREF = "/contact?interest=done-for-you#contact";
 const EXTRA_AGENT = "$100";
@@ -86,7 +87,7 @@ const PRICES = [
   {
     name: "Done For You setup",
     price: PRICING.doneForYou.setup,
-    detail: "Up to 5 agents included.",
+    detail: "2 × $2,499. Up to 5 agents included.",
     featured: true,
   },
   {
@@ -150,7 +151,7 @@ export default function DoneForYouPage() {
       {
         "@type": "Offer",
         name: "Done For You setup",
-        price: "5000",
+        price: "4998",
         priceCurrency: "USD",
         url: CANONICAL,
         description: INCLUDED_LINE,
@@ -211,7 +212,14 @@ export default function DoneForYouPage() {
           We set up a team of AI agents around how your business already works. Your people keep their
           jobs, and the repetitive work comes off their plate. No job replacement, but job realignment.
         </p>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <CheckoutButton
+            product="done_for_you_setup"
+            className={`${btnGold} w-full sm:w-auto`}
+            ariaLabel="Pay 2 × $2,499 for Done-for-You Complete Setup"
+          >
+            Pay 2 × $2,499
+          </CheckoutButton>
           <BookCall className={`${btnGold} w-full sm:w-auto`} />
         </div>
       </section>
@@ -353,7 +361,14 @@ export default function DoneForYouPage() {
         <h2 id="book-heading" className={heading}>
           Ready to hand off the busywork?
         </h2>
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <CheckoutButton
+            product="done_for_you_setup"
+            className={`${btnGold} w-full max-w-sm sm:w-auto`}
+            ariaLabel="Pay 2 × $2,499 for Done-for-You Complete Setup"
+          >
+            Pay 2 × $2,499
+          </CheckoutButton>
           <BookCall className={`${btnGold} w-full max-w-sm sm:w-auto`} />
         </div>
       </section>

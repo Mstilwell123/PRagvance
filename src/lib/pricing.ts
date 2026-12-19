@@ -1,7 +1,13 @@
 // Single source of truth for Pragvance prices (Pricing PRD v1.2, Oct 23 2026). USD.
 export const PRICING = {
-  aiWorkforce: { amount: "$99", basis: "/month", short: "$99/mo" },
-  doneForYou: { setup: "$5,000", setupBasis: "one-time setup", support: "$500", supportBasis: "/month support" },
+  aiWorkforce: { amount: "$50", basis: "/month", short: "from $50/mo", founders: "$50", standard: "$100" },
+  doneForYou: {
+    setup: "$4,998",
+    setupBasis: "2 × $2,499",
+    installment: "$2,499",
+    support: "$500",
+    supportBasis: "/month support",
+  },
   consultation: { amount: "$199", basis: "/ session", duration: "60 minutes" },
   custom: { label: "Custom quote" },
   assessment: { label: "Free" },

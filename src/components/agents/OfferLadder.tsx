@@ -55,7 +55,7 @@ export default function OfferLadder({
         {agent ? `Start with the ${agent.title} kit. Step up when you want more help.` : "Start with a kit. Step up when you want more help."}
       </h2>
       <p className="mt-4 max-w-3xl text-[color:var(--text-muted)]">
-        Three steps, in order. The kit credit can be used once, within 30 days, on Skool or on
+        Three steps, in order. The kit credit can be used once, within 30 days, on AI Workforce or on
         Done-for-You. It is not cash and cannot be used on both.
       </p>
       <ol className="mt-8 grid list-none gap-5 p-0 md:grid-cols-3">
@@ -76,20 +76,20 @@ export default function OfferLadder({
             )}
           </div>
         </li>
-        <li className="panel flex flex-col p-6" aria-labelledby="ladder-skool">
+        <li className="panel flex flex-col p-6" aria-labelledby="ladder-workforce">
           <p className="text-2xl font-semibold text-[color:var(--gold)]">2</p>
-          <h3 id="ladder-skool" className="mt-2 text-lg font-semibold text-[color:var(--text)]">
-            {SKOOL_NAME} on Skool, {SKOOL_PRICE.short}
+          <h3 id="ladder-workforce" className="mt-2 text-lg font-semibold text-[color:var(--text)]">
+            {SKOOL_NAME} on Whop, {SKOOL_PRICE.short}
           </h3>
           {lead(tier?.skool)}
           <p className="mt-2 text-sm leading-relaxed text-[color:var(--text-muted)]">
             Membership is {SKOOL_PRICE.short}, with weekly live training to build a Grok Bot agent team
             for your business. Use the kit credit toward your first month if you join within 30 days.
-            Classroom and community stay on Skool.
+            Classroom and community stay with AI Workforce on Whop.
           </p>
           <div className="mt-auto pt-6">
             <a href={SKOOL_PRICE.href} target="_blank" rel="noopener noreferrer" className={btnGold}>
-              Join {SKOOL_NAME} on Skool
+              Join {SKOOL_NAME} on Whop
             </a>
           </div>
         </li>

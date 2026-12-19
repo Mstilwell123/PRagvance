@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { isGiftBlackFridayUiEnabled, isGiftCheckoutUiEnabled, isGiftInstallmentUiEnabled } from "@/lib/checkout/gift-public";
+import type { CheckoutProvider } from "@/lib/billing/provider";
 import GiftReserveControls from "@/components/gift/GiftReserveControls";
 import { GIFT_TIER_PRICING } from "@/lib/checkout/gift-pricing";
 
@@ -141,20 +142,29 @@ function subscribeCheckout() {
   return () => {};
 }
 
-export default function GiftEducationPage() {
+export default function GiftEducationPage({
+  checkoutOn: checkoutOnProp,
+  installmentsOn: installmentsOnProp,
+  rail = "stripe",
+}: {
+  checkoutOn?: boolean;
+  installmentsOn?: boolean;
+  rail?: CheckoutProvider;
+} = {}) {
   const [path, setPath] = useState<Path>("gift");
   const isGift = path === "gift";
-  const checkoutOn = isGiftCheckoutUiEnabled();
+  const checkoutOn = checkoutOnProp ?? isGiftCheckoutUiEnabled();
   const blackFridayOn = isGiftBlackFridayUiEnabled();
-  const installmentsOn = isGiftInstallmentUiEnabled();
+  const installmentsOn = installmentsOnProp ?? (rail === "whop" ? true : isGiftInstallmentUiEnabled());
   const banner = useSyncExternalStore(subscribeCheckout, checkoutBanner, () => null);
+  const checkoutCopy = rail === "whop" ? "secure checkout on Whop" : "secure checkout";
 
   const faqs = FAQS.map((item) => {
     if (!checkoutOn) return item;
     if (item.q === "Do these buttons charge my card?") {
       return {
         q: item.q,
-        a: "When checkout is enabled, Continue to checkout opens a Stripe Checkout page. Payment is not taken on this page. If checkout is unavailable, you can still email support@pragvance.ai.",
+        a: `When checkout is enabled, Continue to checkout opens ${checkoutCopy}. Payment is not taken on this page. If checkout is unavailable, you can still email support@pragvance.ai.`,
       };
     }
     return item;
@@ -192,8 +202,10 @@ export default function GiftEducationPage() {
         <p className="mt-4 max-w-xl text-sm text-[color:var(--text-muted)]">
           {checkoutOn
             ? blackFridayOn
-              ? "Choose a tier and continue to checkout to pay in full at the Black Friday price. Payment is taken on Stripe Checkout, not on this page. There is no free trial on any tier."
-              : "Choose a tier and continue to checkout to pay in full. Payment is taken on Stripe Checkout, not on this page. There is no free trial on any tier."
+              ? `Choose a tier and continue to checkout to pay in full at the Black Friday price. Payment is taken on ${checkoutCopy}, not on this page. There is no free trial on any tier.`
+              : rail === "whop"
+                ? `Choose a tier and continue to ${checkoutCopy}. Starter is $497. Head Start is 3 payments of $1,000. Builder is 3 payments of $1,700. Payment is not taken on this page. There is no free trial on any tier.`
+                : `Choose a tier and continue to checkout to pay in full. Payment is taken on ${checkoutCopy}, not on this page. There is no free trial on any tier.`
             : "Buttons on this page collect interest only. They do not take payment. There is no free trial on any tier."}
         </p>
       </section>
@@ -255,6 +267,14 @@ export default function GiftEducationPage() {
         <div id="tier-cards" className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {TIERS.map((tier) => {
             const items = isGift ? tier.giftItems : tier.enrollItems;
+            const splitPay = rail === "whop" && Boolean(tier.plan);
+            const priceLabel = splitPay
+              ? tier.id === "head-start"
+                ? "3 × $1,000"
+                : "3 × $1,700"
+              : blackFridayOn
+                ? tier.sale
+                : tier.regular;
             return (
               <article
                 key={tier.id}
@@ -280,7 +300,7 @@ export default function GiftEducationPage() {
                   {tier.name}
                 </h3>
                 <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-4xl font-bold text-[#e8bd63]">{blackFridayOn ? tier.sale : tier.regular}</span>
+                  <span className="text-4xl font-bold text-[#e8bd63]">{priceLabel}</span>
                   {blackFridayOn ? (
                     <span className="text-lg text-[color:var(--text-muted)] line-through">
                       {tier.regular}
@@ -320,6 +340,8 @@ export default function GiftEducationPage() {
                   path={path}
                   buttonClass={`${btnGold} mt-auto w-full`}
                   installmentsEnabled={installmentsOn}
+                  checkoutOn={checkoutOn}
+                  rail={rail}
                 />
               </article>
             );
@@ -432,7 +454,7 @@ export default function GiftEducationPage() {
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[color:var(--text-muted)]">
                     {checkoutOn
-                      ? "Continue to checkout to pay in full for that tier. Payment is taken on Stripe Checkout, not on this page."
+                      ? `Continue to checkout for that tier. Payment is taken on ${checkoutCopy}, not on this page.`
                       : "Send interest for that tier. This is not a payment. We will follow up to complete enrollment when checkout is available."}
                   </p>
                 </article>
@@ -479,7 +501,7 @@ export default function GiftEducationPage() {
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-[color:var(--text-muted)]">
               {checkoutOn
-                ? "The Head Start and Builder certificate, with final review, is coming soon. It is not available today. Continue to checkout to pay in full. Payment is taken on Stripe Checkout, not on this page."
+                ? `The Head Start and Builder certificate, with final review, is coming soon. It is not available today. Continue to checkout. Payment is taken on ${checkoutCopy}, not on this page.`
                 : "The Head Start and Builder certificate, with final review, is coming soon. It is not available today. Interest buttons collect interest only and do not enroll you or take payment."}
             </p>
           </aside>
@@ -584,7 +606,7 @@ export default function GiftEducationPage() {
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-[color:var(--text-muted)]">
           {checkoutOn
-            ? "Choose Gift It or Enroll Direct, pick a tier, and continue to checkout to pay in full. Payment is taken on Stripe Checkout, not on this page."
+            ? `Choose Gift It or Enroll Direct, pick a tier, and continue to checkout. Payment is taken on ${checkoutCopy}, not on this page.`
             : "Choose Gift It or Enroll Direct, pick a tier, and send interest. We will follow up. This is not a purchase."}
         </p>
         <a href="#tiers" className={`${btnGold} mt-8`}>
@@ -597,7 +619,7 @@ export default function GiftEducationPage() {
           tier. The certificate with final review is coming soon. Refund and transfer terms: details
           coming soon. Starter is 6 months of membership. Head Start and Builder are 12 months. Six months of guided, text-based lessons are live today.{" "}
           {checkoutOn
-            ? "Continue to checkout to pay in full. Payment is taken on Stripe Checkout, not on this page."
+            ? `Continue to checkout. Payment is taken on ${checkoutCopy}, not on this page.`
             : "Buttons on this page collect interest only and do not process payment."}{" "}
           Pragvance does not
           guarantee employment, clients, income, or any particular result.

@@ -96,7 +96,7 @@ const HEADER_ORDER = [
   ["Pricing", "/pricing"],
   ["AI Assessment", "/assessment"],
   ["Contact", "/contact"],
-  ["Join AI Workforce", "https://www.skool.com/aiworkforce"],
+  ["Join AI Workforce", "https://whop.com/pragvance-ai/ai-workforce-28/"],
 ] as const;
 
 test("the header and phone menu lead with AI Spin Up and place AI Assessment between Pricing and Contact", () => {
@@ -129,7 +129,7 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.equal(primary.includes(">Home<"), false);
   assert.equal(primary.includes("SaaS B2B / B2C"), false);
   assert.equal(header.includes("/apps#b2b"), false);
-  const join = primary.match(/<a\b[^>]*href="https:\/\/www\.skool\.com\/aiworkforce"[^>]*>/);
+  const join = primary.match(/<a\b[^>]*href="https:\/\/whop\.com\/pragvance-ai\/ai-workforce-28\/"[^>]*>/);
   assert.ok(join);
   assert.match(join[0], /target="_blank"/);
   assert.match(join[0], /rel="noopener noreferrer"/);
@@ -185,11 +185,12 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   assert.equal(html.includes("The 20 agent kits"), true);
   assert.equal(html.includes("Draft preview"), false);
   assert.match(html, /\$99 one-time kit/);
-  assert.match(html, /AI Workforce by Pragvance on Skool/);
+  assert.match(html, /AI Workforce by Pragvance/);
   assert.match(html, /Done-for-You Complete Setup/);
-  assert.match(html, /https:\/\/www\.skool.com\/aiworkforce/);
+  assert.match(html, /https:\/\/whop.com\/pragvance-ai\/ai-workforce-28\//);
   assert.match(html, /href="\/done-for-you"/);
-  assert.match(html, /\$5,000/);
+  assert.match(html, /\$4,998|2 × \$2,499/);
+  assert.equal(html.includes("skool.com"), false);
   assert.match(html, /\$199–\$249/);
   assert.equal(html.includes("A single price has not been set yet."), false);
   assert.match(html, /Get the \$99 kit/);
@@ -427,8 +428,9 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(vidbot, /Who it(?:'|&#x27;|&apos;)s for:/);
   assert.match(vidbot, /Start with the VidBot kit/);
   assert.match(vidbot, /Hand VidBot one job/);
-  assert.match(vidbot, /AI Workforce by Pragvance on Skool/);
-  assert.match(vidbot, /\$5,000/);
+  assert.match(vidbot, /AI Workforce by Pragvance/);
+  assert.match(vidbot, /\$4,998|2 × \$2,499/);
+  assert.equal(vidbot.includes("skool.com"), false);
   assert.match(vidbot, /\$199–\$249/);
   assert.equal(vidbot.includes("stripe.com"), false);
   assert.equal(vidbot.includes("Week-1"), false);

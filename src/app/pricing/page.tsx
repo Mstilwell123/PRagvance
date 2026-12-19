@@ -80,10 +80,10 @@ export default function PricingPage() {
               <span className="text-sm text-[color:var(--text-muted)]">/month</span>
             </p>
             <p className="mt-2 text-sm text-[color:var(--text-muted)]">
-              Weekly training, practical resources, and a Skool community to help you build a Grok Bot
-              agent team for your own business.
+              Weekly training, practical resources, and a Whop community to help you build a Grok Bot
+              agent team for your own business. Founders {PRICING.aiWorkforce.founders}/mo, then Standard {PRICING.aiWorkforce.standard}/mo.
             </p>
-            <Points items={["Weekly training", "Practical resources", "Skool community"]} />
+            <Points items={["Weekly training", "Practical resources", "Whop community"]} />
             <StartHereLink href={PRODUCT_PAGES.aiWorkforce} label="AI Workforce" variant="button" className={primaryBtn} />
           </article>
 
@@ -111,7 +111,7 @@ export default function PricingPage() {
             <div className="mt-4 space-y-1">
               <p className="flex items-baseline gap-2">
                 <span className="text-4xl font-bold text-[#e8bd63]">{PRICING.doneForYou.setup}</span>
-                <span className="text-sm text-[color:var(--text-muted)]">one-time setup</span>
+                <span className="text-sm text-[color:var(--text-muted)]">{PRICING.doneForYou.setupBasis}</span>
               </p>
               <p className="flex items-baseline gap-2">
                 <span className="text-sm font-semibold text-[color:var(--text-muted)]">plus</span>
@@ -123,11 +123,18 @@ export default function PricingPage() {
               A defined setup for your business, with the implementation scope, handover, and support
               terms agreed before work begins.
             </p>
-            <p className="mb-6 mt-2 text-sm font-semibold text-[#f3cd7d]">$2,500 deposit<br />$2,500 at handover in week 4</p>
-            <Link href={PRODUCT_PAGES.doneForYou} className={`${primaryBtn} min-h-11`} aria-label="Learn more about Done-for-You Complete Setup">
+            <p className="mb-6 mt-2 text-sm font-semibold text-[#f3cd7d]">2 × $2,499<br />$4,998 total setup</p>
+            <CheckoutButton
+              product="done_for_you_setup"
+              className={`${primaryBtn} min-h-11`}
+              ariaLabel="Pay 2 × $2,499 for Done-for-You Complete Setup"
+            >
+              Pay 2 × $2,499
+            </CheckoutButton>
+            <Link href={PRODUCT_PAGES.doneForYou} className={`${secondaryBtn} mt-2 min-h-11`} aria-label="Learn more about Done-for-You Complete Setup">
               Learn more
             </Link>
-            <p className="mb-3 mt-2 text-center text-xs text-[color:var(--text-muted)]">50% deposit. Remaining $2,500 billed at handover in week 4. The $2,500 deposit is non-refundable.</p>
+            <p className="mb-3 mt-2 text-center text-xs text-[color:var(--text-muted)]">Two payments of $2,499 ($4,998 total). Secure checkout on Whop. The first $2,499 payment is non-refundable.</p>
           </article>
           {/* 5. Custom app / Saas */}
           <article className={card} aria-labelledby="p-custom">
@@ -156,7 +163,7 @@ export default function PricingPage() {
             <p className="mb-6 mt-3 text-sm text-[color:var(--text-muted)]">
               Train and test yourself on AI abilities.
             </p>
-            <a href={AI_INTELLECTUAL_CAPITAL_URL} className={secondaryBtn}>Start free training</a>
+            <a href={AI_INTELLECTUAL_CAPITAL_URL} className={secondaryBtn} target="_blank" rel="noopener noreferrer">Start on Whop</a>
           </article>
         </div>
 

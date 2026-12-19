@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import GiftEducationPage from "@/components/gift/GiftEducationPage";
+import { checkoutProvider } from "@/lib/billing/provider";
+import { checkoutEnabled } from "@/lib/checkout/products";
+import { isGiftCheckoutUiEnabled, isGiftInstallmentUiEnabled } from "@/lib/checkout/gift-public";
 import { BRAND_OG } from "@/lib/site";
 
 const DESC =
@@ -19,6 +22,9 @@ export const metadata: Metadata = {
 };
 
 export default function GiftPage() {
+  const rail = checkoutProvider();
+  const checkoutOn = isGiftCheckoutUiEnabled() || (rail === "whop" && checkoutEnabled());
+  const installmentsOn = rail === "whop" ? true : isGiftInstallmentUiEnabled();
   return (
     <>
       <BreadcrumbJsonLd
@@ -27,7 +33,7 @@ export default function GiftPage() {
           { name: "Gift Education", path: "/gift" },
         ]}
       />
-      <GiftEducationPage />
+      <GiftEducationPage checkoutOn={checkoutOn} installmentsOn={installmentsOn} rail={rail} />
     </>
   );
 }
