@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import KitCheckoutCta from "@/components/agents/KitCheckoutCta";
 
 /**
  * One kit on this page. The checkbox only toggles a local selection.
@@ -37,7 +38,9 @@ export default function ChiefOfStaffSelect() {
       <p className="h-6 text-sm font-semibold text-[color:var(--text)]" aria-live="polite">
         {selected ? "Selected · 1 kit · $99" : "Not selected"}
       </p>
-      <p className="text-sm text-[color:var(--text-muted)]">Checkout isn&apos;t open yet.</p>
+      <div className="mt-3">
+        <KitCheckoutCta agentSlug="chief-of-staff" agentName="Chief of Staff" />
+      </div>
     </div>
   );
 }

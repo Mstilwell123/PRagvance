@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AgentCatalog from "@/components/agents/AgentCatalog";
+import KitCheckoutCta from "@/components/agents/KitCheckoutCta";
 import OfferLadder from "@/components/agents/OfferLadder";
 import {
   AGENTS,
@@ -63,7 +64,7 @@ export default function AgentsALaCartePage() {
       name: "One-time à la carte agent kit",
       price: "99",
       priceCurrency: "USD",
-      availability: "https://schema.org/PreOrder",
+      availability: "https://schema.org/InStock",
       url: ALACARTE_CANONICAL,
         description:
         "$99 one-time kit. The $99 becomes a 30-day credit toward AI Workforce by Pragvance on Whop or toward Done-for-You.",
@@ -100,12 +101,7 @@ export default function AgentsALaCartePage() {
           30-day credit toward AI Workforce by Pragvance or Done-for-You.
         </p>
         <div className="mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-          <a
-            href="#kits"
-            className="inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-center text-sm font-semibold text-[#08111d] opacity-70"
-          >
-            Get the $99 kit
-          </a>
+          <KitCheckoutCta />
           <a
             href="#offer-ladder"
             className="inline-flex min-h-10 w-fit items-center justify-center rounded-full border border-[color:var(--line)] px-4 text-sm font-semibold text-[color:var(--text)] no-underline"
@@ -125,7 +121,7 @@ export default function AgentsALaCartePage() {
         className="border-y border-[color:var(--line)] bg-[color:var(--bg-space)]"
       >
         <div className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20">
-          <OfferLadder kitNote={false} kitLabel="Get the $99 kit" setupNote="" />
+          <OfferLadder kitLabel="Get the $99 kit" setupNote="" />
         </div>
       </section>
 

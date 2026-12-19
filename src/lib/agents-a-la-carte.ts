@@ -57,8 +57,9 @@ export const SKOOL_PRICE = {
 } as const;
 
 export const SETUP_CALL_PRICE = {
-  range: "$199–$249",
-  note: "A single price has not been set yet. Checkout for this call is not open on this page.",
+  amount: "$199",
+  basis: "one-time",
+  note: "A live setup call is $199 one-time.",
 } as const;
 
 export type AgentStatus = "verified" | "draft" | "role-pending";
@@ -535,6 +536,6 @@ export function statusLabel(status: AgentStatus): string {
 export function agentInquiry(agent: Agent): { note: string; message: string } {
   return {
     note: `Inquiry about the ${agent.title} à la carte kit. This form does not take payment.`,
-    message: `I have a question about the ${agent.title} kit. Kit checkout is not open.`,
+    message: `I have a question about the ${agent.title} kit.`,
   };
 }

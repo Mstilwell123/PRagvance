@@ -56,7 +56,7 @@ export default function ChiefOfStaffDetail() {
       "@type": "Offer",
       price: "99",
       priceCurrency: "USD",
-      availability: "https://schema.org/PreOrder",
+      availability: "https://schema.org/InStock",
       url: CHIEF_OF_STAFF_CANONICAL,
     },
   };
@@ -200,7 +200,7 @@ export default function ChiefOfStaffDetail() {
 
         <section id="offer-ladder" className="scroll-mt-24 border-t border-[color:var(--line)] bg-[color:var(--bg-space)]">
           <div className="section-pad mx-auto max-w-6xl py-16 md:py-20">
-            {agent ? <OfferLadder agent={agent} kitCheckout="closed" /> : null}
+            {agent ? <OfferLadder agent={agent} /> : null}
           </div>
         </section>
 

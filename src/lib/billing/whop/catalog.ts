@@ -19,7 +19,10 @@ export type WhopPlanKey =
   | "gift_headstart_installment"
   | "gift_builder_installment"
   | "training_visit"
-  | "hourly_consult";
+  | "hourly_consult"
+  | "agent_kit"
+  | "agent_setup_call"
+  | "my_briefing";
 
 export const WHOP_PLAN_KEYS: readonly WhopPlanKey[] = [
   "consulting_1hr",
@@ -32,6 +35,9 @@ export const WHOP_PLAN_KEYS: readonly WhopPlanKey[] = [
   "gift_builder_installment",
   "training_visit",
   "hourly_consult",
+  "agent_kit",
+  "agent_setup_call",
+  "my_briefing",
 ];
 
 /** Null means that environment has no sellable plan yet. */
@@ -47,6 +53,9 @@ export const WHOP_PLANS: Record<WhopEnvironment, Record<WhopPlanKey, string | nu
     gift_builder_installment: "plan_QQPbLnWi9xOyY",
     training_visit: "plan_lnq9R8zU4WLcX",
     hourly_consult: "plan_x6MpCy6eOh94M",
+    agent_kit: null,
+    agent_setup_call: null,
+    my_briefing: null,
   },
   production: {
     consulting_1hr: "plan_cWm0WWXyrpo1P",
@@ -62,6 +71,12 @@ export const WHOP_PLANS: Record<WhopEnvironment, Record<WhopPlanKey, string | nu
     gift_builder_installment: "plan_lvfAF0HUq7sKE",
     training_visit: "plan_MsDQNaE9IvYpK",
     hourly_consult: "plan_z4lImGWSS3UOy",
+    // Agents à la Carte Agent Kit, $99 one-time, on prod_KYagnW8WeBs0W.
+    agent_kit: "plan_OewEh9bK2kolh",
+    // Agents à la Carte Live Setup Call, $199 one-time, on prod_KYagnW8WeBs0W.
+    agent_setup_call: "plan_GulNVKf5Z9evq",
+    // My Briefing monthly, $30/mo, on prod_lUVZ62NLvxbqG.
+    my_briefing: "plan_JyVsDuRN6tMMs",
   },
 };
 

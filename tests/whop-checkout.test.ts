@@ -229,6 +229,57 @@ test("stripe gift installments stay gated and stripe routes stay in place", asyn
   assert.match(gift, /Installments are not enabled/);
 });
 
+test("production à la carte and My Briefing checkouts use the verified plans and kit metadata", async () => {
+  const { fetchImpl, calls } = capture({ id: "ch_kit", purchase_url: "https://whop.com/checkout/ch_kit/" });
+  const live = env({ WHOP_ENVIRONMENT: "production" });
+
+  const sandboxKit = await handleWhopCheckout(
+    { product: "agent_kit", agent_slug: "vidbot" },
+    { env: env(), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(sandboxKit.status, 503);
+  assert.equal(calls.length, 0);
+
+  const kit = await handleWhopCheckout(
+    { product: "agent_kit", agent_slug: "vidbot", plan_id: "plan_evil", amount: 1 },
+    { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(kit.status, 200);
+  assert.equal(calls[0].body.variant_id, "plan_OewEh9bK2kolh");
+  assert.equal(calls[0].body.redirect_url, "https://pragvance.ai/agents-a-la-carte?checkout=success");
+  const kitMeta = calls[0].body.metadata as Record<string, string>;
+  assert.equal(kitMeta.product, "agent_kit");
+  assert.equal(kitMeta.agent_slug, "vidbot");
+  assert.equal(kitMeta.agent_name, "VidBot");
+  assert.equal(JSON.stringify(calls[0].body).includes("plan_evil"), false);
+
+  const unknownSlug = await handleWhopCheckout(
+    { product: "agent_kit", agent_slug: "not-an-agent" },
+    { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(unknownSlug.status, 200);
+  assert.equal((calls[1].body.metadata as Record<string, string>).agent_slug, undefined);
+
+  const setup = await handleWhopCheckout(
+    { product: "agent_setup_call", agent_slug: "chief-of-staff" },
+    { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(setup.status, 200);
+  assert.equal(calls[2].body.variant_id, "plan_GulNVKf5Z9evq");
+  assert.equal((calls[2].body.metadata as Record<string, string>).product, "agent_setup_call");
+  assert.equal((calls[2].body.metadata as Record<string, string>).agent_slug, "chief-of-staff");
+  assert.equal((calls[2].body.metadata as Record<string, string>).agent_name, "Chief of Staff");
+
+  const briefing = await handleWhopCheckout(
+    { product: "my_briefing" },
+    { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+  );
+  assert.equal(briefing.status, 200);
+  assert.equal(calls[3].body.variant_id, "plan_JyVsDuRN6tMMs");
+  assert.equal(calls[3].body.redirect_url, "https://pragvance.ai/apps?checkout=success");
+  assert.equal((calls[3].body.metadata as Record<string, string>).product, "my_briefing");
+});
+
 test("checkout stays off until CHECKOUT_ENABLED and Whop env are set", async () => {
   const { fetchImpl, calls } = capture({ id: "ch_no", purchase_url: "https://sandbox.whop.com/checkout/ch_no/" });
   const disabled = await handleWhopCheckout({ product: "consulting_1hr" }, { env: env({ CHECKOUT_ENABLED: "false" }), siteUrl: () => "https://pragvance.ai", fetchImpl });

@@ -51,7 +51,8 @@ export async function POST(req: Request) {
       });
       return NextResponse.json(r.body, { status: r.status });
     }
-    if (provider === "whop") {
+    const whopOnly = product === "agent_kit" || product === "agent_setup_call" || product === "my_briefing";
+    if (provider === "whop" || whopOnly) {
       const whopBody =
         product === "done_for_you_deposit" && body && typeof body === "object"
           ? { ...(body as Record<string, unknown>), product: "done_for_you_setup" }
