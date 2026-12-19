@@ -29,6 +29,7 @@ export type KitOrderInput = {
 const orderKey = (sessionId: string) => `kit:order:${sessionId}`;
 const tokenKey = (accessToken: string) => `kit:token:${accessToken}`;
 const paymentKey = (paymentId: string) => `kit:payment:${paymentId}`;
+const revokedKey = (paymentId: string) => `kit:revoked:${paymentId}`;
 
 export function normalizeKitSlugs(values: readonly unknown[]): string[] {
   const seen = new Set<string>();
@@ -119,8 +120,19 @@ export async function markKitEmailSent(sessionId: string, sentAt = new Date().to
   return updated;
 }
 
+export async function kitPaymentRevoked(paymentId: string | null | undefined): Promise<boolean> {
+  const id = paymentId?.trim() ?? "";
+  if (!id) return false;
+  const row = await getJson<{ revoked?: boolean }>(revokedKey(id));
+  return row?.revoked === true;
+}
+
+/** Marks the payment revoked even if the paid webhook has not created the kit order yet. */
 export async function revokeKitOrderByPaymentId(paymentId: string): Promise<KitOrder | null> {
-  const order = await getKitOrderByPaymentId(paymentId);
+  const id = paymentId.trim();
+  if (!id) return null;
+  await setJson(revokedKey(id), { revoked: true, at: new Date().toISOString() });
+  const order = await getKitOrderByPaymentId(id);
   if (!order) return null;
   if (order.status === "refunded") return order;
   const updated = { ...order, status: "refunded" as const };

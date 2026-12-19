@@ -247,6 +247,38 @@ test("notifyKitFulfillment sends a branded buyer email once and skips missing ma
   }
 });
 
+test("a refund that arrives before payment.succeeded does not deliver kit access", async () => {
+  resetStores();
+  const prevInfo = console.info;
+  const logs: string[] = [];
+  console.info = (...args: unknown[]) => {
+    logs.push(args.map(String).join(" "));
+  };
+  try {
+    await processWhopEvent({
+      id: "msg_kit_refund_first",
+      type: "refund.created",
+      timestamp: "2026-12-19T18:00:00.000Z",
+      data: { id: "rf_kit_first", payment_id: "pay_kit_late", created_at: "2026-12-19T18:00:00.000Z" },
+    });
+    await processWhopEvent(
+      paidKitEvent({
+        ref: REF_ONE,
+        paymentId: "pay_kit_late",
+        metadata: { agent_slug: "vidbot" },
+      }),
+      {} as NodeJS.ProcessEnv,
+    );
+    const order = await getKitOrderBySessionId(SESSION_ONE);
+    assert.equal(order?.status, "refunded");
+    assert.equal(order?.emailSentAt, null);
+    assert.equal((await getKitOrderByToken(order!.accessToken))?.status, "refunded");
+    assert.equal(logs.filter((line) => line.includes("[kit]")).length, 0);
+  } finally {
+    console.info = prevInfo;
+  }
+});
+
 test("refund.created revokes the kit order and the private token", async () => {
   resetStores();
   const prevInfo = console.info;

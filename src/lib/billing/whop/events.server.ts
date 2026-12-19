@@ -7,7 +7,12 @@ import { getOrCreateBookingLink } from "@/lib/checkout/booking-link.server";
 import { isBookingProduct, isProductKey } from "@/lib/checkout/products";
 import { addCountedInvoice, giftOrderFromSession, kvGiftOrderStore } from "@/lib/checkout/gift-orders.server";
 import { notifyGiftFulfillment } from "@/lib/checkout/gift-notify.server";
-import { createOrGetKitOrder, kitSlugsFromMetadata, revokeKitOrderByPaymentId } from "@/lib/checkout/kit-orders.server";
+import {
+  createOrGetKitOrder,
+  kitPaymentRevoked,
+  kitSlugsFromMetadata,
+  revokeKitOrderByPaymentId,
+} from "@/lib/checkout/kit-orders.server";
 import { notifyKitFulfillment } from "@/lib/checkout/kit-notify.server";
 import { SITE } from "@/lib/site";
 import { syncPaidCheckoutToCrm } from "@/lib/crm.server";
@@ -283,6 +288,10 @@ async function recordKitPurchase(
     currency: money.currency,
     paymentId,
   });
+  if (order.status === "refunded" || (await kitPaymentRevoked(paymentId))) {
+    if (paymentId) await revokeKitOrderByPaymentId(paymentId);
+    return;
+  }
   await notifyKitFulfillment(order, kitSiteUrl(env), env);
 }
 
