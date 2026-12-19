@@ -246,7 +246,7 @@ test("production à la carte and My Briefing checkouts use the verified plans an
   );
   assert.equal(kit.status, 200);
   assert.equal(calls[0].body.variant_id, "plan_OewEh9bK2kolh");
-  assert.equal(calls[0].body.redirect_url, "https://pragvance.ai/agents-a-la-carte?checkout=success");
+  assert.equal(calls[0].body.redirect_url, `https://pragvance.ai/access/kits?session_id=whop_${REF}`);
   const kitMeta = calls[0].body.metadata as Record<string, string>;
   assert.equal(kitMeta.product, "agent_kit");
   assert.equal(kitMeta.agent_slug, "vidbot");
@@ -269,6 +269,7 @@ test("production à la carte and My Briefing checkouts use the verified plans an
   assert.equal((calls[2].body.metadata as Record<string, string>).product, "agent_setup_call");
   assert.equal((calls[2].body.metadata as Record<string, string>).agent_slug, "chief-of-staff");
   assert.equal((calls[2].body.metadata as Record<string, string>).agent_name, "Chief of Staff");
+  assert.equal(calls[2].body.redirect_url, "https://pragvance.ai/agents-a-la-carte?checkout=success");
 
   const briefing = await handleWhopCheckout(
     { product: "my_briefing" },
@@ -292,7 +293,7 @@ test("one selected agent_slugs kit uses the $99 plan and bundle metadata", async
   assert.equal(calls.length, 1);
   assert.equal(calls[0].body.variant_id, "plan_OewEh9bK2kolh");
   assert.equal(calls[0].body.variant, undefined);
-  assert.equal(calls[0].body.redirect_url, "https://pragvance.ai/agents-a-la-carte?checkout=success");
+  assert.equal(calls[0].body.redirect_url, `https://pragvance.ai/access/kits?session_id=whop_${REF}`);
   const metadata = calls[0].body.metadata as Record<string, string>;
   assert.equal(metadata.product, "agent_kit");
   assert.equal(metadata.agent_slug, "vidbot");
