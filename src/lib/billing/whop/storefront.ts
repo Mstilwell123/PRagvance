@@ -18,4 +18,7 @@ export const WHOP_CHECKOUT = {
   spinUpLaunch: "https://whop.com/checkout/plan_hCopM8aDBf6Ae",
   voicetalk: `${WHOP_STORE}/voicetalk/`,
   idClare: `${WHOP_STORE}/id-clare/`,
+  agentKit: "https://whop.com/checkout/plan_OewEh9bK2kolh",
+  agentSetupCall: "https://whop.com/checkout/plan_GulNVKf5Z9evq",
+  myBriefing: "https://whop.com/checkout/plan_JyVsDuRN6tMMs",
 } as const;

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readStripeAttribution } from "@/lib/attribution";
 import { giftCheckoutEnabled, giftMetadata, validateGiftCheckout } from "@/lib/checkout/gift.server";
 import { checkoutEnabled, isBookingProduct, isProductKey } from "@/lib/checkout/products";
+import { agentBySlug } from "@/lib/agents-a-la-carte";
 import { WHOP_APP, isWhopPlanKey, readWhopEnvironment, type WhopPlanKey } from "./catalog";
 import { createCheckoutConfiguration, createHourlyInvoice, type WhopFetch } from "./client.server";
 import { readWhopApiKey } from "./env";
@@ -71,7 +72,19 @@ function parseHours(raw: unknown): number | null {
 function redirectFor(site: string, product: WhopPlanKey, ref: string): string {
   if (isProductKey(product) && isBookingProduct(product)) return `${site}/access/book?session_id=whop_${ref}`;
   if (product.startsWith("gift_")) return `${site}/gift?checkout=success`;
+  if (product === "agent_kit" || product === "agent_setup_call") return `${site}/agents-a-la-carte?checkout=success`;
+  if (product === "my_briefing") return `${site}/apps?checkout=success`;
   return `${site}/pricing?checkout=success`;
+}
+
+/** Known kit slug and title only. Unknown or missing slugs are dropped. */
+function agentCheckoutFields(raw: unknown, product: WhopPlanKey): Record<string, string> {
+  if (product !== "agent_kit" && product !== "agent_setup_call") return {};
+  const body = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const slug = typeof body.agent_slug === "string" ? body.agent_slug.trim() : "";
+  const agent = agentBySlug(slug);
+  if (!agent) return {};
+  return { agent_slug: agent.slug, agent_name: agent.title };
 }
 
 function whopEnv(env: NodeJS.ProcessEnv): { apiKey: string; accountId: string; environment: "sandbox" | "production" } | null {
@@ -109,6 +122,7 @@ export async function handleWhopCheckout(raw: unknown, deps: WhopCheckoutDeps): 
       user,
       product,
       checkout_ref: ref,
+      ...agentCheckoutFields(raw, product),
     },
     deps.attribution,
   );

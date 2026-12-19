@@ -1,6 +1,6 @@
 import Link from "next/link";
 import AgentPortrait from "@/components/agents/AgentPortrait";
-import KitCtaPlaceholder from "@/components/agents/KitCtaPlaceholder";
+import KitCheckoutCta from "@/components/agents/KitCheckoutCta";
 import OfferLadder from "@/components/agents/OfferLadder";
 import {
   ALACARTE_NAV_LABEL,
@@ -78,7 +78,7 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
             </p>
           ) : null}
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
-            <KitCtaPlaceholder />
+            <KitCheckoutCta agentSlug={agent.slug} agentName={agent.title} />
             <a href="#offer-ladder" className={btnGhost}>
               See your path from one kit to a full AI department
             </a>

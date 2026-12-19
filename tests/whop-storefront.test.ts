@@ -21,6 +21,8 @@ import {
   SITE,
 } from "../src/lib/site.ts";
 import { WHOP_CHECKOUT } from "../src/lib/billing/whop/storefront.ts";
+import HubPage from "../src/app/agents-a-la-carte/page.tsx";
+import AgentPage from "../src/app/agents-a-la-carte/[slug]/page.tsx";
 
 function walk(dir: string): string[] {
   const out: string[] = [];
@@ -127,12 +129,42 @@ test("apps cards with a Whop plan open that Whop destination", () => {
     "VoiceTalk.app": WHOP_CHECKOUT.voicetalk,
     "ID-Clare": WHOP_CHECKOUT.idClare,
   };
+  assert.equal(WHOP_CHECKOUT.agentKit, "https://whop.com/checkout/plan_OewEh9bK2kolh");
+  assert.equal(WHOP_CHECKOUT.agentSetupCall, "https://whop.com/checkout/plan_GulNVKf5Z9evq");
+  assert.equal(WHOP_CHECKOUT.myBriefing, "https://whop.com/checkout/plan_JyVsDuRN6tMMs");
   for (const app of APPS) {
     if (app.name === "My Briefing") {
       assert.equal(app.url.startsWith("https://mybriefing.us"), true);
+      assert.equal(app.checkoutUrl, WHOP_CHECKOUT.myBriefing);
+      assert.match(html, /https:\/\/mybriefing\.us\//);
+      assert.match(html, /https:\/\/whop\.com\/checkout\/plan_JyVsDuRN6tMMs/);
+      assert.match(html, /Subscribe \$30\/mo/);
       continue;
     }
     assert.equal(app.url, expected[app.name], app.name);
     assert.match(html, new RegExp(app.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
+});
+
+test("à la carte kit and setup-call CTAs use /api/checkout with Whop fallbacks", async () => {
+  const kitCta = readFileSync(join(process.cwd(), "src/components/agents/KitCheckoutCta.tsx"), "utf8");
+  const setupCta = readFileSync(join(process.cwd(), "src/components/agents/SetupCallCheckoutCta.tsx"), "utf8");
+  const button = readFileSync(join(process.cwd(), "src/components/CheckoutButton.tsx"), "utf8");
+  assert.match(kitCta, /product="agent_kit"/);
+  assert.match(kitCta, /WHOP_CHECKOUT\.agentKit/);
+  assert.match(kitCta, /agentSlug/);
+  assert.match(setupCta, /product="agent_setup_call"/);
+  assert.match(setupCta, /WHOP_CHECKOUT\.agentSetupCall/);
+  assert.match(button, /\/api\/checkout/);
+  assert.match(button, /agent_slug/);
+
+  const hub = renderToStaticMarkup(createElement(HubPage));
+  assert.match(hub, /Get the \$99 kit/);
+  assert.match(hub, /Book the \$199 live setup call/);
+  assert.equal(hub.includes("$199–$249"), false);
+
+  const vidbot = renderToStaticMarkup(await AgentPage({ params: Promise.resolve({ slug: "vidbot" }) }));
+  assert.match(vidbot, /Get the \$99 kit/);
+  assert.match(vidbot, /Book the \$199 live setup call/);
+  assert.match(vidbot, /aria-label="Get the \$99 VidBot kit"/);
 });

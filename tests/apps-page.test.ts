@@ -106,6 +106,10 @@ test("each /apps card is one external link covering the whole card", () => {
     } else {
       assert.match(card, />Start Here</);
     }
+    if (name === "My Briefing") {
+      assert.match(html, /href="https:\/\/whop\.com\/checkout\/plan_JyVsDuRN6tMMs"/);
+      assert.match(html, />Subscribe \$30\/mo</);
+    }
     assert.match(card, /p-3/);
     if (name === "MinutesIntel.ai") {
       assert.match(card, /src="\/brand\/minutesintel\/minutesintel-mark\.png"/);

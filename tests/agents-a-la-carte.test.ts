@@ -191,9 +191,11 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   assert.match(html, /href="\/done-for-you"/);
   assert.match(html, /\$4,998|2 × \$2,499/);
   assert.equal(html.includes("skool.com"), false);
-  assert.match(html, /\$199–\$249/);
+  assert.match(html, /\$199 one-time/);
+  assert.equal(html.includes("$199–$249"), false);
   assert.equal(html.includes("A single price has not been set yet."), false);
   assert.match(html, /Get the \$99 kit/);
+  assert.match(html, /Book the \$199 live setup call/);
   assert.equal(html.includes("Checkout opens soon"), false);
   assert.equal(html.includes("checkout not open"), false);
   assert.equal(html.includes("not connected to Stripe"), false);
@@ -431,11 +433,14 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(vidbot, /AI Workforce by Pragvance/);
   assert.match(vidbot, /\$4,998|2 × \$2,499/);
   assert.equal(vidbot.includes("skool.com"), false);
-  assert.match(vidbot, /\$199–\$249/);
+  assert.match(vidbot, /\$199 one-time/);
+  assert.equal(vidbot.includes("$199–$249"), false);
   assert.equal(vidbot.includes("stripe.com"), false);
   assert.equal(vidbot.includes("Week-1"), false);
   assert.equal(vidbot.includes("An OBS Studio how-to helper."), false);
-  assert.match(vidbot, /Get the \$99 kit — checkout not open/);
+  assert.match(vidbot, /Get the \$99 kit/);
+  assert.match(vidbot, /Book the \$199 live setup call/);
+  assert.equal(vidbot.includes("checkout not open"), false);
 
   const news = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "news-curator" }) }),
@@ -494,8 +499,9 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(staff, /Add Chief of Staff to the agents you already run/);
   assert.match(staff, /three or more AI agents/);
   assert.match(staff, /He keeps your other agents working together/);
-  assert.match(staff, /Checkout isn(?:'|&#x27;|&apos;)t open yet/);
-  assert.equal(staff.includes("Get the $99 kit"), false);
+  assert.equal(staff.includes("Checkout isn't open yet"), false);
+  assert.match(staff, /Get the \$99 kit/);
+  assert.match(staff, /Book the \$199 live setup call/);
   assert.equal(staff.includes("replace your team"), false);
   assert.match(staff, /href="\/agents-a-la-carte\/coo"/);
   assert.match(staff, /href="\/agents-a-la-carte\/website-builder"/);
@@ -510,7 +516,8 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
 
   const cosMeta = await generateMetadata({ params: Promise.resolve({ slug: "chief-of-staff" }) });
   assert.equal(cosMeta.alternates?.canonical, "https://pragvance.ai/agents-a-la-carte/chief-of-staff");
-  assert.match(String(cosMeta.description), /Checkout isn't open yet/);
+  assert.equal(String(cosMeta.description).includes("Checkout isn't open yet"), false);
+  assert.match(String(cosMeta.description), /\$99 one-time install/);
   assert.equal(String(cosMeta.description).includes("each request gets an owner"), false);
   const cosRobots = cosMeta.robots;
   assert.equal(cosRobots && typeof cosRobots === "object" && !Array.isArray(cosRobots) && cosRobots.index, true);

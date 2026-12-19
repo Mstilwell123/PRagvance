@@ -1,3 +1,5 @@
+import { WHOP_CHECKOUT } from "./billing/whop/storefront";
+
 // Single source of truth for Pragvance prices (Pricing PRD v1.2, Oct 23 2026). USD.
 export const PRICING = {
   aiWorkforce: { amount: "$50", basis: "/month", short: "from $50/mo", founders: "$50", standard: "$100" },
@@ -24,5 +26,5 @@ export const PRODUCT_PAGES = {
 export const PRODUCTS = [
   { name: "MinutesIntel.ai", href: "https://www.minutesintel.ai/" },
   { name: "App N Saas Builder", href: "https://www.appnsaasbuilder.com/" },
-  { name: "My Briefing", href: "https://mybriefing.us/" },
+  { name: "My Briefing", href: "https://mybriefing.us/", checkout: WHOP_CHECKOUT.myBriefing },
 ] as const;

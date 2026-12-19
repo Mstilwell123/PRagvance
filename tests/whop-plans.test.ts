@@ -31,6 +31,12 @@ test("plan ids follow the environment and are not secrets", () => {
   assert.equal(planIdFor("production", "training_visit"), "plan_MsDQNaE9IvYpK");
   assert.equal(planIdFor("sandbox", "hourly_consult"), "plan_x6MpCy6eOh94M");
   assert.equal(planIdFor("production", "hourly_consult"), "plan_z4lImGWSS3UOy");
+  assert.equal(planIdFor("sandbox", "agent_kit"), null);
+  assert.equal(planIdFor("production", "agent_kit"), "plan_OewEh9bK2kolh");
+  assert.equal(planIdFor("sandbox", "agent_setup_call"), null);
+  assert.equal(planIdFor("production", "agent_setup_call"), "plan_GulNVKf5Z9evq");
+  assert.equal(planIdFor("sandbox", "my_briefing"), null);
+  assert.equal(planIdFor("production", "my_briefing"), "plan_JyVsDuRN6tMMs");
 
   for (const environment of ["sandbox", "production"] as const) {
     for (const key of WHOP_PLAN_KEYS) {
@@ -48,6 +54,9 @@ test("plan ids follow the environment and are not secrets", () => {
   assert.equal(planKeyForPlanId("plan_xo76pYINK02gl"), "gift_headstart_installment");
   assert.equal(planKeyForPlanId("plan_lvfAF0HUq7sKE"), "gift_builder_installment");
   assert.equal(planKeyForPlanId("plan_g2rTWSgmaRAHB"), "done_for_you_setup");
+  assert.equal(planKeyForPlanId("plan_OewEh9bK2kolh"), "agent_kit");
+  assert.equal(planKeyForPlanId("plan_GulNVKf5Z9evq"), "agent_setup_call");
+  assert.equal(planKeyForPlanId("plan_JyVsDuRN6tMMs"), "my_briefing");
   assert.equal(planKeyForPlanId("plan_missing"), null);
   assert.equal(giftPlanKey("starter", "full"), "gift_starter");
   assert.equal(giftPlanKey("headstart", "installment"), "gift_headstart_installment");
@@ -85,6 +94,9 @@ test("stripe checkout and webhook routes stay in place", () => {
   assert.match(checkout, /handleCheckout/);
   assert.match(checkout, /getStripe/);
   assert.match(checkout, /handleWhopCheckout/);
+  assert.match(checkout, /agent_kit/);
+  assert.match(checkout, /agent_setup_call/);
+  assert.match(checkout, /my_briefing/);
   assert.match(stripeHook, /handleWebhook/);
   assert.match(alias, /webhooks\/stripe/);
 });

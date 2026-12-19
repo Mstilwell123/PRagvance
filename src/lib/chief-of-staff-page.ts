@@ -7,7 +7,7 @@ export const CHIEF_OF_STAFF_CANONICAL = "https://pragvance.ai/agents-a-la-carte/
 export const CHIEF_OF_STAFF_TITLE = "Chief of Staff AI agent kit";
 
 export const CHIEF_OF_STAFF_DESCRIPTION =
-  "Chief of Staff: Get your time back from managing your AI team. You make the decisions; it keeps the work moving. $99 one-time install. Checkout isn't open yet.";
+  "Chief of Staff: Get your time back from managing your AI team. You make the decisions; it keeps the work moving. $99 one-time install.";
 
 export const CHIEF_OF_STAFF_PROMISE =
   "Get your time back from managing your AI team. You make the decisions; it keeps the work moving.";

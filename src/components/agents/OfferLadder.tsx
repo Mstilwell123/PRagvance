@@ -1,5 +1,6 @@
 import Link from "next/link";
-import KitCtaPlaceholder from "@/components/agents/KitCtaPlaceholder";
+import KitCheckoutCta from "@/components/agents/KitCheckoutCta";
+import SetupCallCheckoutCta from "@/components/agents/SetupCallCheckoutCta";
 import { PRICING } from "@/lib/pricing";
 import {
   DFY_NAME,
@@ -16,23 +17,17 @@ const btnGold =
   "inline-flex min-h-11 items-center justify-center rounded-full bg-[color:var(--gold)] px-6 py-3 text-center text-sm font-semibold text-[#08111d] transition hover:bg-[color:var(--gold-bright)]";
 
 /**
- * Three rungs, always in this order: $99 kit, Skool membership, Done-for-You.
+ * Three rungs, always in this order: $99 kit, AI Workforce, Done-for-You.
  * With an agent, each rung opens with the agent's tier wording; prices and
  * terms stay identical on every page.
  */
 export default function OfferLadder({
   agent,
-  kitCheckout = "placeholder",
-  kitNote = true,
   kitLabel,
   setupNote,
 }: {
   agent?: Agent;
-  /** "closed" replaces the kit button with a plain sentence. Other pages keep the placeholder. */
-  kitCheckout?: "placeholder" | "closed";
-  /** Hub hides the placeholder note. Detail pages keep it. */
-  kitNote?: boolean;
-  /** Hub uses a label with no checkout wording. Detail pages keep the default. */
+  /** Hub uses a short kit label. Detail pages keep the default. */
   kitLabel?: string;
   /** Hub can drop the checkout sentence. Detail pages keep the shared note. */
   setupNote?: string;
@@ -69,11 +64,7 @@ export default function OfferLadder({
             Installed on your own Grok Bot account. {KIT_PRICE.credit}
           </p>
           <div className="mt-auto pt-6">
-            {kitCheckout === "closed" ? (
-              <p className="text-sm leading-relaxed text-[color:var(--text-muted)]">Checkout isn&apos;t open yet.</p>
-            ) : (
-              <KitCtaPlaceholder note={kitNote} label={kitLabel} />
-            )}
+            <KitCheckoutCta agentSlug={agent?.slug} agentName={agent?.title} label={kitLabel} />
           </div>
         </li>
         <li className="panel flex flex-col p-6" aria-labelledby="ladder-workforce">
@@ -112,12 +103,15 @@ export default function OfferLadder({
           </div>
         </li>
       </ol>
-      <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[color:var(--text-muted)]">
-        <span className="font-semibold text-[color:var(--text)]">
-          Optional live setup call, {SETUP_CALL_PRICE.range}.
-        </span>
-        {resolvedSetupNote ? <> {resolvedSetupNote}</> : null}
-      </p>
+      <div className="mt-6 flex max-w-3xl flex-col items-start gap-3">
+        <p className="text-sm leading-relaxed text-[color:var(--text-muted)]">
+          <span className="font-semibold text-[color:var(--text)]">
+            Optional live setup call, {SETUP_CALL_PRICE.amount} {SETUP_CALL_PRICE.basis}.
+          </span>
+          {resolvedSetupNote ? <> {resolvedSetupNote}</> : null}
+        </p>
+        <SetupCallCheckoutCta agentSlug={agent?.slug} agentName={agent?.title} />
+      </div>
     </aside>
   );
 }
