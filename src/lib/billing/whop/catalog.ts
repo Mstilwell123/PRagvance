@@ -14,6 +14,7 @@ export type WhopPlanKey =
   | "done_for_you_deposit"
   | "done_for_you_balance"
   | "done_for_you_support"
+  | "done_for_you_setup"
   | "gift_starter"
   | "gift_headstart_installment"
   | "gift_builder_installment"
@@ -25,6 +26,7 @@ export const WHOP_PLAN_KEYS: readonly WhopPlanKey[] = [
   "done_for_you_deposit",
   "done_for_you_balance",
   "done_for_you_support",
+  "done_for_you_setup",
   "gift_starter",
   "gift_headstart_installment",
   "gift_builder_installment",
@@ -32,13 +34,14 @@ export const WHOP_PLAN_KEYS: readonly WhopPlanKey[] = [
   "hourly_consult",
 ];
 
-/** Null means that environment has no sellable plan yet (production Builder installment). */
+/** Null means that environment has no sellable plan yet. */
 export const WHOP_PLANS: Record<WhopEnvironment, Record<WhopPlanKey, string | null>> = {
   sandbox: {
     consulting_1hr: "plan_fVREIRdvFE1hX",
     done_for_you_deposit: "plan_DHhnhm6iF6l65",
     done_for_you_balance: "plan_0btYYa9qYefL2",
     done_for_you_support: "plan_MnbX4C3bV651s",
+    done_for_you_setup: null,
     gift_starter: "plan_CdfZt4CLY8gtG",
     gift_headstart_installment: "plan_mrv35s2gJ9yBf",
     gift_builder_installment: "plan_QQPbLnWi9xOyY",
@@ -50,9 +53,13 @@ export const WHOP_PLANS: Record<WhopEnvironment, Record<WhopPlanKey, string | nu
     done_for_you_deposit: "plan_kDY5YPWiK1gkl",
     done_for_you_balance: "plan_PzmBCI4mk4BNf",
     done_for_you_support: "plan_HvejWvOkY81ry",
+    // Done-for-You Setup split-pay, 2 × $2,499, on prod_Zx9kxPOrhojMZ.
+    done_for_you_setup: "plan_g2rTWSgmaRAHB",
     gift_starter: "plan_IDtO3Dk8VZuBJ",
+    // Gift Head Start, 3 × $1,000, on prod_hTHgiMCE7HVw2.
     gift_headstart_installment: "plan_xo76pYINK02gl",
-    gift_builder_installment: null,
+    // Gift Builder, 3 × $1,700, on prod_hTHgiMCE7HVw2.
+    gift_builder_installment: "plan_lvfAF0HUq7sKE",
     training_visit: "plan_MsDQNaE9IvYpK",
     hourly_consult: "plan_z4lImGWSS3UOy",
   },

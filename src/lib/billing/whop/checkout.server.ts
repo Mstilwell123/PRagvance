@@ -1,11 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readStripeAttribution } from "@/lib/attribution";
-import {
-  giftCheckoutEnabled,
-  giftInstallmentsEnabled,
-  giftMetadata,
-  validateGiftCheckout,
-} from "@/lib/checkout/gift.server";
+import { giftCheckoutEnabled, giftMetadata, validateGiftCheckout } from "@/lib/checkout/gift.server";
 import { checkoutEnabled, isBookingProduct, isProductKey } from "@/lib/checkout/products";
 import { WHOP_APP, isWhopPlanKey, readWhopEnvironment, type WhopPlanKey } from "./catalog";
 import { createCheckoutConfiguration, createHourlyInvoice, type WhopFetch } from "./client.server";
@@ -154,9 +149,7 @@ export async function handleWhopGiftCheckout(raw: unknown, deps: WhopCheckoutDep
   const parsed = validateGiftCheckout(raw);
   if (!parsed.ok) return { status: 400, body: { error: parsed.error } };
   if (!giftCheckoutEnabled(env)) return { status: 403, body: { error: "Checkout is not enabled" } };
-  if (parsed.value.plan === "installment" && !giftInstallmentsEnabled(env)) {
-    return { status: 403, body: { error: "Installments are not enabled" } };
-  }
+  // Split-pay gift plans are catalog ids on this rail. STRIPE_GIFT_INSTALLMENTS_ENABLED gates Stripe only.
 
   const configured = whopEnv(env);
   if (!configured) return { status: 503, body: { error: "Checkout not configured" } };
