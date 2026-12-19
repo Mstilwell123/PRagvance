@@ -38,28 +38,51 @@ export type CheckoutConfigurationResult = {
   purchaseUrl: string;
 };
 
+export type InlineCheckoutVariant = {
+  productId?: string;
+  title: string;
+  initialPrice: number;
+};
+
 /** POST /checkout_configurations. Metadata is copied onto the payment and membership. */
 export async function createCheckoutConfiguration(
   input: {
     environment: WhopEnvironment;
     apiKey: string;
     accountId: string;
-    planId: string;
+    planId?: string;
+    inlineVariant?: InlineCheckoutVariant;
     redirectUrl: string;
     metadata: Record<string, string>;
   },
   fetchImpl: WhopFetch,
 ): Promise<CheckoutConfigurationResult> {
+  const request: Record<string, unknown> = {
+    account_id: input.accountId,
+    mode: "payment",
+    redirect_url: input.redirectUrl,
+    metadata: input.metadata,
+  };
+  if (input.inlineVariant) {
+    request.variant = {
+      account_id: input.accountId,
+      ...(input.inlineVariant.productId ? { product_id: input.inlineVariant.productId } : {}),
+      title: input.inlineVariant.title.slice(0, 80),
+      billing_type: "one_time",
+      initial_price: input.inlineVariant.initialPrice,
+      currency: "usd",
+      visibility: "hidden",
+      release_method: "buy_now",
+    };
+  } else if (input.planId) {
+    request.variant_id = input.planId;
+  } else {
+    throw new Error("whop checkout configuration missing variant");
+  }
   const payload = await whopPost(
     input.environment,
     "/checkout_configurations",
-    {
-      account_id: input.accountId,
-      variant_id: input.planId,
-      mode: "payment",
-      redirect_url: input.redirectUrl,
-      metadata: input.metadata,
-    },
+    request,
     input.apiKey,
     fetchImpl,
   );
