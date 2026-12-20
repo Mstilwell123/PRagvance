@@ -2,10 +2,45 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { AGENTS } from "../src/lib/agents-a-la-carte.ts";
 import { WHOP_API_VERSION_DATE } from "../src/lib/billing/whop/catalog.ts";
 import { handleWhopCheckout, handleWhopGiftCheckout } from "../src/lib/billing/whop/checkout.server.ts";
 import { handleGiftCheckout } from "../src/lib/checkout/gift.server.ts";
 import type { WhopFetch } from "../src/lib/billing/whop/client.server.ts";
+
+const WHOP_VARIANT_TITLE_MAX = 80;
+const WHOP_VARIANT_DESCRIPTION_MAX = 1000;
+
+function kitVariant(body: Record<string, unknown>): Record<string, unknown> {
+  const variant = body.variant as Record<string, unknown> | undefined;
+  assert.ok(variant, "named kit checkout must send an inline Whop variant");
+  return variant;
+}
+
+function assertKitCheckoutListsNames(
+  body: Record<string, unknown>,
+  agents: readonly { slug: string; title: string }[],
+) {
+  assert.equal(body.variant_id, undefined);
+  const variant = kitVariant(body);
+  const title = String(variant.title ?? "");
+  const description = String(variant.description ?? "");
+  assert.ok(title.length > 0 && title.length <= WHOP_VARIANT_TITLE_MAX, `title length ${title.length}`);
+  assert.ok(description.length > 0 && description.length <= WHOP_VARIANT_DESCRIPTION_MAX, `description length ${description.length}`);
+  assert.equal(variant.initial_price, agents.length * 99);
+  assert.equal(variant.billing_type, "one_time");
+  assert.equal(variant.currency, "usd");
+  const visible = `${title}\n${description}`;
+  for (const agent of agents) {
+    assert.equal(visible.includes(agent.title), true, `${agent.title} missing from Whop checkout copy`);
+    assert.equal(description.includes(agent.title), true, `${agent.title} missing from Whop checkout description`);
+  }
+  const metadata = body.metadata as Record<string, string>;
+  assert.equal(metadata.product, "agent_kit");
+  assert.equal(metadata.kit_count, String(agents.length));
+  assert.equal(metadata.agent_slugs, agents.map((agent) => agent.slug).join(","));
+  assert.equal(metadata.agent_names, agents.map((agent) => agent.title).join(", "));
+}
 
 const REF = "33333333-3333-4333-8333-333333333333";
 
@@ -237,51 +272,60 @@ test("production à la carte and My Briefing checkouts use the verified plans an
     { product: "agent_kit", agent_slug: "vidbot" },
     { env: env(), siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
   );
-  assert.equal(sandboxKit.status, 503);
-  assert.equal(calls.length, 0);
+  assert.equal(sandboxKit.status, 200);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, "https://sandbox-api.whop.com/api/v1/checkout_configurations");
+  assert.equal(kitVariant(calls[0].body).initial_price, 99);
+  assert.equal(String(kitVariant(calls[0].body).title).includes("VidBot"), true);
+  assert.equal(String(kitVariant(calls[0].body).description).includes("VidBot"), true);
 
   const kit = await handleWhopCheckout(
     { product: "agent_kit", agent_slug: "vidbot", plan_id: "plan_evil", amount: 1 },
     { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
   );
   assert.equal(kit.status, 200);
-  assert.equal(calls[0].body.variant_id, "plan_OewEh9bK2kolh");
-  assert.equal(calls[0].body.redirect_url, `https://pragvance.ai/access/kits?session_id=whop_${REF}`);
-  const kitMeta = calls[0].body.metadata as Record<string, string>;
+  assert.equal(calls[1].body.variant_id, undefined);
+  assert.equal(kitVariant(calls[1].body).product_id, "prod_KYagnW8WeBs0W");
+  assert.equal(kitVariant(calls[1].body).initial_price, 99);
+  assert.equal(String(kitVariant(calls[1].body).title).includes("VidBot"), true);
+  assert.equal(String(kitVariant(calls[1].body).description).includes("VidBot"), true);
+  assert.equal(calls[1].body.redirect_url, `https://pragvance.ai/access/kits?session_id=whop_${REF}`);
+  const kitMeta = calls[1].body.metadata as Record<string, string>;
   assert.equal(kitMeta.product, "agent_kit");
   assert.equal(kitMeta.agent_slug, "vidbot");
   assert.equal(kitMeta.agent_name, "VidBot");
-  assert.equal(JSON.stringify(calls[0].body).includes("plan_evil"), false);
+  assert.equal(JSON.stringify(calls[1].body).includes("plan_evil"), false);
 
   const unknownSlug = await handleWhopCheckout(
     { product: "agent_kit", agent_slug: "not-an-agent" },
     { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
   );
   assert.equal(unknownSlug.status, 200);
-  assert.equal((calls[1].body.metadata as Record<string, string>).agent_slug, undefined);
+  assert.equal(calls[2].body.variant_id, "plan_OewEh9bK2kolh");
+  assert.equal((calls[2].body.metadata as Record<string, string>).agent_slug, undefined);
 
   const setup = await handleWhopCheckout(
     { product: "agent_setup_call", agent_slug: "chief-of-staff" },
     { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
   );
   assert.equal(setup.status, 200);
-  assert.equal(calls[2].body.variant_id, "plan_GulNVKf5Z9evq");
-  assert.equal((calls[2].body.metadata as Record<string, string>).product, "agent_setup_call");
-  assert.equal((calls[2].body.metadata as Record<string, string>).agent_slug, "chief-of-staff");
-  assert.equal((calls[2].body.metadata as Record<string, string>).agent_name, "Chief of Staff");
-  assert.equal(calls[2].body.redirect_url, "https://pragvance.ai/agents-a-la-carte?checkout=success");
+  assert.equal(calls[3].body.variant_id, "plan_GulNVKf5Z9evq");
+  assert.equal((calls[3].body.metadata as Record<string, string>).product, "agent_setup_call");
+  assert.equal((calls[3].body.metadata as Record<string, string>).agent_slug, "chief-of-staff");
+  assert.equal((calls[3].body.metadata as Record<string, string>).agent_name, "Chief of Staff");
+  assert.equal(calls[3].body.redirect_url, "https://pragvance.ai/agents-a-la-carte?checkout=success");
 
   const briefing = await handleWhopCheckout(
     { product: "my_briefing" },
     { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
   );
   assert.equal(briefing.status, 200);
-  assert.equal(calls[3].body.variant_id, "plan_JyVsDuRN6tMMs");
-  assert.equal(calls[3].body.redirect_url, "https://pragvance.ai/apps?checkout=success");
-  assert.equal((calls[3].body.metadata as Record<string, string>).product, "my_briefing");
+  assert.equal(calls[4].body.variant_id, "plan_JyVsDuRN6tMMs");
+  assert.equal(calls[4].body.redirect_url, "https://pragvance.ai/apps?checkout=success");
+  assert.equal((calls[4].body.metadata as Record<string, string>).product, "my_briefing");
 });
 
-test("one selected agent_slugs kit uses the $99 plan and bundle metadata", async () => {
+test("one selected agent_slugs kit uses an inline $99 variant named for that agent", async () => {
   const { fetchImpl, calls } = capture({ id: "ch_one", purchase_url: "https://whop.com/checkout/ch_one/" });
   const live = env({ WHOP_ENVIRONMENT: "production" });
   const result = await handleWhopCheckout(
@@ -291,16 +335,12 @@ test("one selected agent_slugs kit uses the $99 plan and bundle metadata", async
   assert.equal(result.status, 200);
   assert.equal(result.body.url, "https://whop.com/checkout/ch_one/");
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].body.variant_id, "plan_OewEh9bK2kolh");
-  assert.equal(calls[0].body.variant, undefined);
+  assertKitCheckoutListsNames(calls[0].body, [{ slug: "vidbot", title: "VidBot" }]);
+  assert.equal(kitVariant(calls[0].body).product_id, "prod_KYagnW8WeBs0W");
   assert.equal(calls[0].body.redirect_url, `https://pragvance.ai/access/kits?session_id=whop_${REF}`);
   const metadata = calls[0].body.metadata as Record<string, string>;
-  assert.equal(metadata.product, "agent_kit");
   assert.equal(metadata.agent_slug, "vidbot");
   assert.equal(metadata.agent_name, "VidBot");
-  assert.equal(metadata.agent_slugs, "vidbot");
-  assert.equal(metadata.agent_names, "VidBot");
-  assert.equal(metadata.kit_count, "1");
   assert.equal(JSON.stringify(calls[0].body).includes("plan_evil"), false);
   assert.equal(JSON.stringify(calls[0].body).includes('"initial_price":1'), false);
 });
@@ -326,7 +366,12 @@ test("four selected kits use an inline hidden one-time variant priced on the ser
   const variant = calls[0].body.variant as Record<string, unknown>;
   assert.equal(variant.account_id, "biz_test");
   assert.equal(variant.product_id, "prod_KYagnW8WeBs0W");
-  assert.equal(variant.title, "4 Pragvance Agent Kits");
+  assertKitCheckoutListsNames(calls[0].body, [
+    { slug: "app-builder", title: "App Builder" },
+    { slug: "chief-of-staff", title: "Chief of Staff" },
+    { slug: "website-builder", title: "Website Builder" },
+    { slug: "research-desk", title: "Research Desk" },
+  ]);
   assert.equal(variant.billing_type, "one_time");
   assert.equal(variant.initial_price, 396);
   assert.equal(variant.currency, "usd");
@@ -357,7 +402,10 @@ test("agent_slugs are deduplicated, unknown slugs are dropped, and empty selecti
   assert.equal(calls[0].body.variant_id, undefined);
   const variant = calls[0].body.variant as Record<string, unknown>;
   assert.equal(variant.initial_price, 198);
-  assert.equal(variant.title, "2 Pragvance Agent Kits");
+  assertKitCheckoutListsNames(calls[0].body, [
+    { slug: "vidbot", title: "VidBot" },
+    { slug: "social-bot", title: "Social Bot" },
+  ]);
   const metadata = calls[0].body.metadata as Record<string, string>;
   assert.equal(metadata.kit_count, "2");
   assert.equal(metadata.agent_slugs, "vidbot,social-bot");
@@ -383,7 +431,10 @@ test("agent_slugs are deduplicated, unknown slugs are dropped, and empty selecti
     { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
   );
   assert.equal(legacy.status, 200);
-  assert.equal(calls[1].body.variant_id, "plan_OewEh9bK2kolh");
+  assert.equal(calls[1].body.variant_id, undefined);
+  assert.equal(kitVariant(calls[1].body).initial_price, 99);
+  assert.equal(String(kitVariant(calls[1].body).title).includes("VidBot"), true);
+  assert.equal(String(kitVariant(calls[1].body).description).includes("VidBot"), true);
   assert.equal((calls[1].body.metadata as Record<string, string>).agent_slug, "vidbot");
   assert.equal((calls[1].body.metadata as Record<string, string>).kit_count, undefined);
 
@@ -394,6 +445,38 @@ test("agent_slugs are deduplicated, unknown slugs are dropped, and empty selecti
   assert.equal(bare.status, 200);
   assert.equal(calls[2].body.variant_id, "plan_OewEh9bK2kolh");
   assert.equal((calls[2].body.metadata as Record<string, string>).agent_slug, undefined);
+});
+
+test("1, 5, and 20 selected kits enumerate every agent name within Whop title and description limits", async () => {
+  const { fetchImpl, calls } = capture({ id: "ch_named", purchase_url: "https://whop.com/checkout/ch_named/" });
+  const live = env({ WHOP_ENVIRONMENT: "production" });
+  const five = AGENTS.slice(0, 5);
+  const cases = [
+    AGENTS.filter((agent) => agent.slug === "vidbot"),
+    five,
+    [...AGENTS],
+  ];
+  for (const agents of cases) {
+    const result = await handleWhopCheckout(
+      { product: "agent_kit", agent_slugs: agents.map((agent) => agent.slug), amount: 1, initial_price: 1 },
+      { env: live, siteUrl: () => "https://pragvance.ai", fetchImpl, checkoutRef: REF },
+    );
+    assert.equal(result.status, 200);
+    const body = calls[calls.length - 1].body;
+    assertKitCheckoutListsNames(body, agents);
+    const variant = kitVariant(body);
+    if (agents.length === 20) {
+      assert.equal(String(variant.title), "Pragvance Agent Kits (20)");
+      assert.equal(String(variant.description).includes(agents.map((agent) => agent.title).join(", ")), true);
+    }
+    if (agents.length === 1) {
+      assert.equal(String(variant.title).includes("VidBot"), true);
+    }
+  }
+  assert.equal(calls.length, 3);
+  assert.equal(kitVariant(calls[0].body).initial_price, 99);
+  assert.equal(kitVariant(calls[1].body).initial_price, 495);
+  assert.equal(kitVariant(calls[2].body).initial_price, 1980);
 });
 
 test("checkout stays off until CHECKOUT_ENABLED and Whop env are set", async () => {

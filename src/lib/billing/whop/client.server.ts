@@ -38,9 +38,15 @@ export type CheckoutConfigurationResult = {
   purchaseUrl: string;
 };
 
+/** Whop v1 inline variant title is customer-visible and capped at 80 characters. */
+export const WHOP_VARIANT_TITLE_MAX = 80;
+/** Whop v1 inline variant description is customer-visible and capped at 1000 characters. */
+export const WHOP_VARIANT_DESCRIPTION_MAX = 1000;
+
 export type InlineCheckoutVariant = {
   productId?: string;
   title: string;
+  description?: string;
   initialPrice: number;
 };
 
@@ -67,12 +73,17 @@ export async function createCheckoutConfiguration(
     request.variant = {
       account_id: input.accountId,
       ...(input.inlineVariant.productId ? { product_id: input.inlineVariant.productId } : {}),
-      title: input.inlineVariant.title.slice(0, 80),
+      title: input.inlineVariant.title.slice(0, WHOP_VARIANT_TITLE_MAX),
+      ...(input.inlineVariant.description
+        ? { description: input.inlineVariant.description.slice(0, WHOP_VARIANT_DESCRIPTION_MAX) }
+        : {}),
       billing_type: "one_time",
       initial_price: input.inlineVariant.initialPrice,
       currency: "usd",
       visibility: "hidden",
       release_method: "buy_now",
+      // Distinct kit selections share a price; reuse would keep a previous title/description.
+      force_create_new_plan: true,
     };
   } else if (input.planId) {
     request.variant_id = input.planId;

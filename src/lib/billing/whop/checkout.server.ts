@@ -4,7 +4,13 @@ import { giftCheckoutEnabled, giftMetadata, validateGiftCheckout } from "@/lib/c
 import { checkoutEnabled, isBookingProduct, isProductKey } from "@/lib/checkout/products";
 import { agentBySlug, type Agent } from "@/lib/agents-a-la-carte";
 import { WHOP_APP, isWhopPlanKey, readWhopEnvironment, type WhopPlanKey } from "./catalog";
-import { createCheckoutConfiguration, createHourlyInvoice, type WhopFetch } from "./client.server";
+import {
+  createCheckoutConfiguration,
+  createHourlyInvoice,
+  WHOP_VARIANT_DESCRIPTION_MAX,
+  WHOP_VARIANT_TITLE_MAX,
+  type WhopFetch,
+} from "./client.server";
 import { readWhopApiKey } from "./env";
 import { giftPlanKey, planIdFor } from "./plans";
 
@@ -118,6 +124,36 @@ function kitBundleFields(agents: Agent[]): Record<string, string> {
   };
 }
 
+/** Customer-visible Whop copy. Title max 80; description max 1000 and always lists every name. */
+export function kitCheckoutCopy(agents: readonly Agent[]): { title: string; description: string } {
+  const names = agents.map((agent) => agent.title);
+  const list = names.join(", ");
+  const count = names.length;
+  const description = (count === 1 ? `Selected kit: ${list}` : `Selected kits (${count}): ${list}`).slice(
+    0,
+    WHOP_VARIANT_DESCRIPTION_MAX,
+  );
+  const prefixed = count === 1 ? `Pragvance Agent Kit: ${list}` : `Pragvance Agent Kits (${count}): ${list}`;
+  let title = prefixed;
+  if (prefixed.length > WHOP_VARIANT_TITLE_MAX) {
+    title =
+      list.length <= WHOP_VARIANT_TITLE_MAX
+        ? list
+        : count === 1
+          ? list.slice(0, WHOP_VARIANT_TITLE_MAX)
+          : `Pragvance Agent Kits (${count})`;
+  }
+  return { title: title.slice(0, WHOP_VARIANT_TITLE_MAX), description };
+}
+
+/** Named kits from agent_slugs, or a single agent_slug from a detail-page CTA. */
+function namedKitAgents(raw: unknown, kitAgents: Agent[] | null): Agent[] | null {
+  if (kitAgents) return kitAgents.length > 0 ? kitAgents : null;
+  const fields = agentCheckoutFields(raw, "agent_kit");
+  const agent = fields.agent_slug ? agentBySlug(fields.agent_slug) : undefined;
+  return agent ? [agent] : null;
+}
+
 function whopEnv(env: NodeJS.ProcessEnv): { apiKey: string; accountId: string; environment: "sandbox" | "production" } | null {
   const apiKey = readWhopApiKey(env);
   const accountId = env.WHOP_ACCOUNT_ID?.trim() ?? "";
@@ -140,9 +176,10 @@ export async function handleWhopCheckout(raw: unknown, deps: WhopCheckoutDeps): 
   if (kitAgents && kitAgents.length === 0) {
     return { status: 400, body: { error: "Select at least one valid agent kit" } };
   }
+  const namedKits = product === "agent_kit" ? namedKitAgents(raw, kitAgents) : null;
   const bundleKits = kitAgents && kitAgents.length >= 2 ? kitAgents : null;
   const planId = planIdFor(configured.environment, product);
-  if (!bundleKits && !planId) return { status: 503, body: { error: "Price not configured" } };
+  if (!namedKits && !planId) return { status: 503, body: { error: "Price not configured" } };
 
   let site: string;
   try {
@@ -194,14 +231,16 @@ export async function handleWhopCheckout(raw: unknown, deps: WhopCheckoutDeps): 
     return { status: 200, body: { invoice_id: invoice.id, status: invoice.status || "draft" } };
   }
 
-  if (bundleKits) {
+  if (namedKits) {
+    const copy = kitCheckoutCopy(namedKits);
     const checkout = await createCheckoutConfiguration(
       {
         ...configured,
         inlineVariant: {
           ...(configured.environment === "production" ? { productId: AGENT_KIT_PRODUCT_ID } : {}),
-          title: `${bundleKits.length} Pragvance Agent Kits`,
-          initialPrice: bundleKits.length * KIT_DOLLARS,
+          title: copy.title,
+          description: copy.description,
+          initialPrice: namedKits.length * KIT_DOLLARS,
         },
         redirectUrl: redirectFor(site, product, ref),
         metadata,

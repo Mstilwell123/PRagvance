@@ -7,6 +7,7 @@ import {
   ALACARTE_MAP_INTRO,
   ALACARTE_MAP_NOTE,
   KIT_PRICE,
+  agentBySlug,
   agentPath,
   agentsOnBranch,
   mindMapRoot,
@@ -86,6 +87,10 @@ export default function AgentCatalog() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const selectedSet = useMemo(() => new Set(selected), [selected]);
+  const selectedAgents = useMemo(
+    () => selected.map((slug) => agentBySlug(slug)).filter((agent): agent is Agent => Boolean(agent)),
+    [selected],
+  );
   const count = selected.length;
   const total = count * KIT_DOLLARS;
   const root = mindMapRoot();
@@ -130,8 +135,11 @@ export default function AgentCatalog() {
   return (
     <div>
       <h2 className="sr-only">The 20 agent kits</h2>
-      <div className="panel sticky top-20 z-30 flex flex-col gap-3 border-[color:var(--gold)] px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
+      <div
+        data-kit-selection-bar=""
+        className="panel sticky top-20 z-30 flex flex-col gap-3 border-[color:var(--gold)] px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md sm:flex-row sm:items-start sm:justify-between"
+      >
+        <div className="min-w-0 flex-1">
           <p className="text-[13px] leading-5 text-[color:var(--text)] sm:text-sm" aria-live="polite">
             <span className="font-semibold">{count} selected</span>
             <span className="text-[color:var(--text-muted)]">
@@ -143,11 +151,34 @@ export default function AgentCatalog() {
             <p className="mt-1 text-xs leading-5 text-[color:var(--text-muted)]">
               Select one or more kits below to check out together
             </p>
-          ) : null}
+          ) : (
+            <ul
+              className="mt-2 flex max-h-[min(46vh,24rem)] flex-wrap gap-1.5 overflow-y-auto pr-1"
+              aria-label="Selected kits"
+            >
+              {selectedAgents.map((agent) => (
+                <li
+                  key={agent.slug}
+                  data-selected-kit={agent.slug}
+                  className="inline-flex max-w-full items-center gap-1 rounded-full border border-[color:var(--line)] bg-[color:var(--bg-elevated)] py-0.5 pl-2.5 pr-1 text-xs leading-5 text-[color:var(--text)]"
+                >
+                  <span className="whitespace-nowrap">{agent.title}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${agent.title} from selection`}
+                    onClick={() => toggle(agent.slug)}
+                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-[color:var(--text-muted)] transition hover:bg-[color:var(--gold)] hover:text-[#08111d]"
+                  >
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           {error ? <p className="mt-1 text-xs leading-5 text-[#f3cd7d]">{error}</p> : null}
         </div>
         {count > 0 ? (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 sm:pt-0.5">
             <button type="button" onClick={buySelected} disabled={busy} className={buyButton}>
               {busy ? "Opening checkout…" : `Buy ${count} ${count === 1 ? "kit" : "kits"} — ${formatUsd(total)}`}
             </button>

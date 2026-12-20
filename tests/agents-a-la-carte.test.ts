@@ -375,6 +375,131 @@ test("each hub card stretches one link over the card and the checkbox does not n
   }
 });
 
+async function withAgentCatalog(
+  run: (ctx: {
+    React: typeof import("react");
+    container: HTMLElement;
+    select: (slug: string) => Promise<void>;
+  }) => Promise<void>,
+) {
+  const { JSDOM } = await import("jsdom");
+  const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
+    url: "http://localhost/agents-a-la-carte",
+    pretendToBeVisual: true,
+  });
+  const previous = {
+    window: globalThis.window,
+    document: globalThis.document,
+    HTMLElement: globalThis.HTMLElement,
+    Node: globalThis.Node,
+    self: globalThis.self,
+  };
+  for (const [key, value] of Object.entries({
+    window: dom.window,
+    document: dom.window.document,
+    HTMLElement: dom.window.HTMLElement,
+    Node: dom.window.Node,
+    self: dom.window,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  })) {
+    Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });
+  }
+  try {
+    const React = await import("react");
+    const { createRoot } = await import("react-dom/client");
+    const { default: AgentCatalog } = await import("../src/components/agents/AgentCatalog.tsx");
+    const container = dom.window.document.getElementById("root");
+    assert.ok(container);
+    const root = createRoot(container);
+    await React.act(async () => {
+      root.render(React.createElement(AgentCatalog));
+    });
+    const select = async (slug: string) => {
+      const overlay = container.querySelector(`a[data-card-link][href="/agents-a-la-carte/${slug}"]`);
+      assert.ok(overlay, slug);
+      const card = overlay.closest("[data-agent-card]");
+      assert.ok(card, slug);
+      const button = card.querySelector("button");
+      assert.ok(button, slug);
+      await React.act(async () => {
+        button.click();
+      });
+    };
+    await run({ React, container, select });
+    await React.act(async () => {
+      root.unmount();
+    });
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });
+    }
+    dom.window.close();
+  }
+}
+
+function stickyBar(container: HTMLElement): HTMLElement {
+  const bar = container.querySelector("[data-kit-selection-bar]");
+  assert.ok(bar, "sticky kit selection bar");
+  return bar as HTMLElement;
+}
+
+function assertStickyBarLists(container: HTMLElement, agents: readonly { slug: string; title: string }[]) {
+  const bar = stickyBar(container);
+  const text = bar.textContent ?? "";
+  assert.equal(/\+\s*\d+\s*more/i.test(text), false, "sticky bar must not truncate names with +N more");
+  const chips = [...bar.querySelectorAll("[data-selected-kit]")];
+  assert.equal(chips.length, agents.length);
+  for (const agent of agents) {
+    assert.equal(text.includes(agent.title), true, agent.title);
+    const chip = bar.querySelector(`[data-selected-kit="${agent.slug}"]`);
+    assert.ok(chip, agent.slug);
+    assert.equal((chip.textContent ?? "").includes(agent.title), true, agent.slug);
+    const remove = chip.querySelector("button");
+    assert.ok(remove, `${agent.slug} remove`);
+    assert.match(remove.getAttribute("aria-label") ?? "", new RegExp(`Remove ${agent.title}`));
+  }
+}
+
+test("the sticky selection bar lists every selected agent name for 1, 5, and 20 kits", async () => {
+  await withAgentCatalog(async ({ React, container, select }) => {
+    const one = AGENTS[13];
+    await select(one.slug);
+    assert.match(container.textContent ?? "", /1 selected/);
+    assertStickyBarLists(container, [one]);
+
+    const five = AGENTS.slice(0, 5);
+    await select(one.slug);
+    for (const agent of five) await select(agent.slug);
+    assert.match(container.textContent ?? "", /5 selected/);
+    assertStickyBarLists(container, five);
+
+    for (const agent of five) await select(agent.slug);
+    for (const agent of AGENTS) await select(agent.slug);
+    assert.match(container.textContent ?? "", /20 selected/);
+    assertStickyBarLists(container, AGENTS);
+
+    const firstChip = stickyBar(container).querySelector(`[data-selected-kit="${AGENTS[0].slug}"] button`);
+    assert.ok(firstChip);
+    await React.act(async () => {
+      firstChip.click();
+    });
+    assert.match(container.textContent ?? "", /19 selected/);
+    assertStickyBarLists(
+      container,
+      AGENTS.filter((agent) => agent.slug !== AGENTS[0].slug),
+    );
+    assert.equal((stickyBar(container).textContent ?? "").includes(AGENTS[0].title), false);
+
+    const clear = [...stickyBar(container).querySelectorAll("button")].find((button) => button.textContent === "Clear");
+    assert.ok(clear);
+    await React.act(async () => {
+      clear.click();
+    });
+    assert.match(container.textContent ?? "", /0 selected/);
+    assert.equal(stickyBar(container).querySelectorAll("[data-selected-kit]").length, 0);
+  });
+});
+
 test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS.length, 20);
   assert.deepEqual(
