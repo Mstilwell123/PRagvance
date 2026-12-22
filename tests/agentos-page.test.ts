@@ -41,7 +41,7 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /Grok Bot, Grok Build, and Cursor/);
   assert.match(
     html,
-    /Start with Grok Bot, or bring your own AI agent through Grok Bot, into a structure with jobs and reporting lines\. Bring your own AI comes with a disclaimer \(TBD\)\./,
+    /Start with Grok Bot, and bring your own AI agent through Grok Bot when you already have one\. Each agent goes into a structure with jobs and reporting lines\. Bring your own AI comes with a disclaimer \(TBD\)\./,
   );
   assert.equal(html.includes("Claude"), false);
   assert.equal(html.includes("Codex"), false);
@@ -116,7 +116,8 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /id="right-for-you"/);
   assert.match(html, /<h2[^>]*>Agent OS is right for you if<\/h2>/);
   assert.match(html, /You want a team of AI agents working toward one business goal/);
-  assert.match(html, /Grok Bot first, or to bring your own AI agent through Grok Bot/);
+  assert.match(html, /You want to start with Grok Bot, or bring your own AI agent through Grok Bot, and keep the team coordinated\./);
+  assert.match(html, />Research</);
   assert.match(html, /You lose track of what each AI tool is doing/);
   assert.match(html, /working around the clock/);
   assert.match(html, /You want to watch costs and set budgets/);

@@ -46,7 +46,7 @@ const STEPS = [
   },
   {
     title: "Hire agents into roles",
-    body: "Start with Grok Bot, or bring your own AI agent through Grok Bot, into a structure with jobs and reporting lines. Bring your own AI comes with a disclaimer (TBD).",
+    body: "Start with Grok Bot, and bring your own AI agent through Grok Bot when you already have one. Each agent goes into a structure with jobs and reporting lines. Bring your own AI comes with a disclaimer (TBD).",
   },
   {
     title: "Sit on the board",
@@ -154,7 +154,7 @@ const DASH_NAV = ["Dashboard", "Tasks", "Routines", "Goals", "Agents", "Org", "B
 
 const DASH_AGENTS = [
   { name: "Grok Bot", role: "Lead agent", status: "Running", task: "Turn the digitized intake steps into assigned work" },
-  { name: "Grok Bot", role: "Research", status: "Idle", task: "Draft the weekly operations brief" },
+  { name: "Research", role: "Operations brief", status: "Idle", task: "Draft the weekly operations brief" },
   { name: "Grok Build", role: "Build", status: "Idle", task: "Update the handoff checklist" },
   { name: "Cursor", role: "Review", status: "Waiting", task: "Check the finished draft against the workflow" },
 ] as const;
@@ -214,7 +214,7 @@ const BEFORE_AFTER = [
 
 const RIGHT_FOR_YOU = [
   "You want a team of AI agents working toward one business goal.",
-  "You want Grok Bot first, or to bring your own AI agent through Grok Bot, and have the team coordinated.",
+  "You want to start with Grok Bot, or bring your own AI agent through Grok Bot, and keep the team coordinated.",
   "You lose track of what each AI tool is doing.",
   "You want agents working around the clock, while you can review the work and step in when needed.",
   "You want to watch costs and set budgets.",
