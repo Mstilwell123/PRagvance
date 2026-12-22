@@ -350,29 +350,59 @@ export default function AgentOsPage() {
           Examples include Claude, Codex, Cursor, and OpenClaw. Each agent has a job. Each job reports
           up the line. The owner acts as the board, approving strategy, hires, and budgets.
         </p>
-        <div
-          className="panel mt-10 max-w-3xl p-6"
-          role="note"
-          aria-label="Example company structure"
+        <figure
+          id="org-chart"
+          className="panel mt-10 max-w-3xl p-5 md:p-6"
+          aria-label="Example org chart of an Agent OS agent team"
         >
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
+          <figcaption className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
             Example only
-          </p>
-          <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[color:var(--text)]">
-            <li className="rounded-xl border border-[color:var(--gold)] bg-[color:var(--bg-elevated)] px-4 py-3">
-              Board — you approve strategy, hires, and budgets
-            </li>
-            <li className="ml-0 rounded-xl border border-[color:var(--line)] px-4 py-3 md:ml-6">
-              Lead agent — turns the goal into work and reporting
-            </li>
-            <li className="ml-0 rounded-xl border border-[color:var(--line)] px-4 py-3 md:ml-12">
-              Working agents — Claude, Codex, Cursor, OpenClaw, each with one role
-            </li>
-          </ol>
-          <p className="mt-4 text-sm leading-relaxed text-[color:var(--text-muted)]">
+          </figcaption>
+          <div className="mt-6 flex flex-col items-center">
+            <div className="w-full max-w-xs rounded-xl border border-[color:var(--gold)] bg-[color:var(--bg-elevated)] px-4 py-3 text-center">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[color:var(--gold-bright)]">Board</p>
+              <p className="mt-1 text-sm font-semibold text-[color:var(--text)]">Human owner</p>
+              <p className="mt-1 text-xs leading-relaxed text-[color:var(--text-muted)]">
+                Approves strategy, hires, and budgets
+              </p>
+            </div>
+            <div aria-hidden="true" className="h-6 w-px bg-[color:var(--gold)]" />
+            <div className="w-full max-w-xs rounded-xl border border-[color:var(--gold)] bg-[color:var(--bg-panel)] px-4 py-3 text-center">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[color:var(--gold-bright)]">Lead agent</p>
+              <p className="mt-1 text-sm font-semibold text-[color:var(--text)]">Grok Bot</p>
+              <p className="mt-1 text-xs leading-relaxed text-[color:var(--text-muted)]">
+                Turns the goal into work and reporting
+              </p>
+            </div>
+            <div aria-hidden="true" className="h-6 w-px bg-[color:var(--gold)]" />
+            <div className="grid w-full grid-cols-3">
+              {[
+                { role: "Marketing", detail: "Campaigns and content" },
+                { role: "Operations", detail: "Routines and handoffs" },
+                { role: "Support", detail: "Questions and follow-up" },
+              ].map((agent, index) => (
+                <div key={agent.role} className="relative flex min-w-0 flex-col items-center px-1 pt-6 md:px-2">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-0 h-px bg-[color:var(--gold)] ${
+                      index === 0 ? "left-1/2 right-0" : index === 2 ? "left-0 right-1/2" : "left-0 right-0"
+                    }`}
+                  />
+                  <span aria-hidden="true" className="absolute top-0 h-6 w-px bg-[color:var(--gold)]" />
+                  <div className="w-full rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-panel)] px-2 py-3 text-center md:px-3">
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-[color:var(--gold-bright)]">
+                      {agent.role}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[color:var(--text-muted)]">{agent.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="mt-5 text-sm leading-relaxed text-[color:var(--text-muted)]">
             Your roster is chosen for your business. This is a picture of the structure, not a fixed menu.
           </p>
-        </div>
+        </figure>
       </section>
 
       <section
