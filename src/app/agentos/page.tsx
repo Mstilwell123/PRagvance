@@ -389,6 +389,9 @@ export default function AgentOsPage() {
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--text-muted)] md:text-base">
               Grok Bot will use Grok Build.
             </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--text-muted)] md:text-base">
+              Each client uses their own Grok Bot account and, through Cursor, builds with Grok Build.
+            </p>
             <ul className="mt-6 flex flex-wrap gap-3" aria-labelledby="works-with-heading">
               {WORKS_WITH.map((name) => (
                 <li
