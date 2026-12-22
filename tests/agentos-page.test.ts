@@ -47,6 +47,34 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(step2, /Start with Grok Bot/);
   assert.ok(step2.indexOf("Grok Bot") < step2.indexOf("Claude"));
   assert.match(step2, /disclaimer \(TBD\)/);
+  assert.match(html, /id="works-with"/);
+  assert.match(html, /Works with the AI agents you already use/);
+  assert.match(html, /Start with Grok Bot, or bring your own AI\./);
+  const worksWith = html.slice(html.indexOf('id="works-with"'), html.indexOf('id="structure"'));
+  const agentOrder = [
+    "Grok Bot",
+    "OpenClaw",
+    "Claude Code",
+    "Codex",
+    "Cursor",
+    "Gemini CLI",
+    "OpenCode",
+    "Pi",
+    "Hermes",
+    "Grok Build",
+    "Kimi Code",
+    "GitHub Copilot",
+    "Google Antigravity",
+  ];
+  let cursor = 0;
+  for (const name of agentOrder) {
+    const at = worksWith.indexOf(`>${name}<`, cursor);
+    assert.ok(at > cursor, name);
+    cursor = at;
+  }
+  assert.equal(worksWith.includes("<img"), false);
+  assert.ok(html.indexOf("Sit on the board") < html.indexOf('id="works-with"'));
+  assert.ok(html.indexOf('id="works-with"') < html.indexOf('id="structure"'));
   assert.match(html, /roles and reporting lines/);
   assert.match(html, /id="org-chart"/);
   assert.match(html, /Example org chart of an Agent OS agent team/);

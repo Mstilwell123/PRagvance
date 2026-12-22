@@ -222,6 +222,22 @@ const RIGHT_FOR_YOU = [
   "You want to check on your agents from your phone.",
 ] as const;
 
+const WORKS_WITH = [
+  "Grok Bot",
+  "OpenClaw",
+  "Claude Code",
+  "Codex",
+  "Cursor",
+  "Gemini CLI",
+  "OpenCode",
+  "Pi",
+  "Hermes",
+  "Grok Build",
+  "Kimi Code",
+  "GitHub Copilot",
+  "Google Antigravity",
+] as const;
+
 const MAP_NODES = [
   "Process Work captures the workflow step by step",
   "Lead agent turns it into tasks",
@@ -376,6 +392,25 @@ export default function AgentOsPage() {
                 <p className="mt-2 text-sm leading-relaxed text-[color:var(--text-muted)]">{step.body}</p>
               </article>
             ))}
+          </div>
+          <div id="works-with" className="mt-12">
+            <h3 id="works-with-heading" className="text-xl font-semibold leading-snug text-[color:var(--text)] md:text-2xl">
+              Works with the AI agents you already use
+            </h3>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[color:var(--text-muted)] md:text-base">
+              Start with Grok Bot, or bring your own AI.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-3" aria-labelledby="works-with-heading">
+              {WORKS_WITH.map((name) => (
+                <li
+                  key={name}
+                  className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-[color:var(--line)] bg-[color:var(--bg-panel)] px-4 py-2 text-sm font-medium text-[color:var(--text)]"
+                >
+                  <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[color:var(--gold)]" />
+                  <span>{name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
