@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/aiworkforce",
     "/pricing",
     "/done-for-you",
+    "/agentos",
     "/gift",
     "/assessment",
     "/apps",
