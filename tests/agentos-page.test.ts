@@ -38,16 +38,18 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /Pragvance sets up and runs your AI agent team/);
   assert.match(html, /Pragvance sets up and runs the client(?:'|&#x27;)s AI agent team/);
   assert.match(html, /dashboard that runs a team of AI agents like a company/);
-  assert.match(html, /Claude, Codex, and Cursor/);
+  assert.match(html, /Grok Bot, Grok Build, and Cursor/);
   assert.match(
     html,
-    /Start with Grok Bot, or bring your own AI such as Claude, Codex, or Cursor, into a structure with jobs and reporting lines\. Bring your own AI comes with a disclaimer \(TBD\)\./,
+    /Start with Grok Bot, or bring your own AI agent through Grok Bot, into a structure with jobs and reporting lines\. Bring your own AI comes with a disclaimer \(TBD\)\./,
   );
+  assert.equal(html.includes("Claude"), false);
+  assert.equal(html.includes("Codex"), false);
   assert.equal(html.includes("OpenClaw"), false);
   assert.equal(html.includes("Hermes"), false);
   const step2 = html.slice(html.indexOf("Hire agents into roles"), html.indexOf("Sit on the board"));
   assert.match(step2, /Start with Grok Bot/);
-  assert.ok(step2.indexOf("Grok Bot") < step2.indexOf("Claude"));
+  assert.match(step2, /bring your own AI agent through Grok Bot/);
   assert.match(step2, /disclaimer \(TBD\)/);
   assert.match(html, /id="works-with"/);
   assert.match(html, /Works with the AI agents you already use/);
@@ -114,7 +116,7 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /id="right-for-you"/);
   assert.match(html, /<h2[^>]*>Agent OS is right for you if<\/h2>/);
   assert.match(html, /You want a team of AI agents working toward one business goal/);
-  assert.match(html, /Grok Bot first, or your own such as Claude, Codex or Cursor/);
+  assert.match(html, /Grok Bot first, or to bring your own AI agent through Grok Bot/);
   assert.match(html, /You lose track of what each AI tool is doing/);
   assert.match(html, /working around the clock/);
   assert.match(html, /You want to watch costs and set budgets/);
@@ -138,7 +140,18 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /Example data/);
   assert.match(html, /Grok Bot/);
   const agentsBlock = html.slice(html.indexOf(">Agents<"), html.indexOf("Agents enabled"));
-  assert.ok(agentsBlock.indexOf("Grok Bot") < agentsBlock.indexOf("Claude"));
+  assert.ok(agentsBlock.indexOf("Grok Bot") < agentsBlock.indexOf("Grok Build"));
+  assert.match(html, /Grok Bot saved a draft brief for review/);
+  assert.match(html, /id="morning-update"/);
+  assert.match(html, /Each morning, a scheduled routine gives the owner or manager an update/);
+  assert.match(html, /what the agents did, spend against budget, and what needs approval/);
+  assert.match(html, /readable on a phone/);
+  assert.match(html, /Sample data/);
+  assert.match(html, /Before any agent is set up, we map how your business actually works/);
+  assert.match(html, /ready-made team for their type of business/);
+  assert.match(html, /many separate client companies/);
+  assert.match(html, /AI operating system for that business team/);
+  assert.match(html, /AI agent team/);
   for (const item of ["Dashboard", "Tasks", "Routines", "Goals", "Agents", "Org", "Board"]) {
     assert.match(html, new RegExp(`>${item}<`));
   }
@@ -156,9 +169,10 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /md:hidden/);
   const setupAt = html.indexOf('id="setup"');
   const dashboardAt = html.indexOf('id="dashboard"');
+  const morningAt = html.indexOf('id="morning-update"');
   const mapAt = html.indexOf('id="mind-map"');
   const pillarsAt = html.indexOf('id="pillars"');
-  assert.ok(setupAt < dashboardAt && dashboardAt < mapAt && mapAt < pillarsAt);
+  assert.ok(setupAt < dashboardAt && dashboardAt < morningAt && morningAt < mapAt && mapAt < pillarsAt);
   assert.match(html, /<h2[^>]*>Four things have to work<\/h2>/);
   assert.match(html, /the tasks, the org, the training, and the/);
   assert.match(html, /Task manager for agents/);
@@ -226,7 +240,7 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(serviceLd?.description ?? "", /Agent OS/);
   const faqLd = blocks.find((block) => block["@type"] === "FAQPage");
   assert.ok(faqLd?.mainEntity);
-  assert.equal(faqLd.mainEntity.length, 5);
+  assert.equal(faqLd.mainEntity.length, 6);
   for (const item of faqLd.mainEntity) {
     const details = html.slice(html.indexOf(`>${item.name}<`));
     const answer = details.slice(details.indexOf("<p"), details.indexOf("</p>"));
@@ -247,6 +261,9 @@ test("sitemap and llms.txt include Agent OS, and main nav does not", () => {
 
   const llms = readFileSync("public/llms.txt", "utf8");
   assert.match(llms, /https:\/\/pragvance\.ai\/agentos/);
+  const robots = readFileSync("src/app/robots.ts", "utf8");
+  assert.match(robots, /allow: "\/"/);
+  assert.equal(robots.includes("/agentos"), false);
 
   assert.equal(NAV.some((item) => item.href === "/agentos"), false);
   assert.equal(HEADER_NAV.some((item) => item.href === "/agentos"), false);

@@ -46,7 +46,7 @@ const STEPS = [
   },
   {
     title: "Hire agents into roles",
-    body: "Start with Grok Bot, or bring your own AI such as Claude, Codex, or Cursor, into a structure with jobs and reporting lines. Bring your own AI comes with a disclaimer (TBD).",
+    body: "Start with Grok Bot, or bring your own AI agent through Grok Bot, into a structure with jobs and reporting lines. Bring your own AI comes with a disclaimer (TBD).",
   },
   {
     title: "Sit on the board",
@@ -154,8 +154,8 @@ const DASH_NAV = ["Dashboard", "Tasks", "Routines", "Goals", "Agents", "Org", "B
 
 const DASH_AGENTS = [
   { name: "Grok Bot", role: "Lead agent", status: "Running", task: "Turn the digitized intake steps into assigned work" },
-  { name: "Claude", role: "Research", status: "Idle", task: "Draft the weekly operations brief" },
-  { name: "Codex", role: "Build", status: "Idle", task: "Update the handoff checklist" },
+  { name: "Grok Bot", role: "Research", status: "Idle", task: "Draft the weekly operations brief" },
+  { name: "Grok Build", role: "Build", status: "Idle", task: "Update the handoff checklist" },
   { name: "Cursor", role: "Review", status: "Waiting", task: "Check the finished draft against the workflow" },
 ] as const;
 
@@ -175,7 +175,7 @@ const DASH_CHARTS = [
 const DASH_ACTIVITY = [
   "Grok Bot finished the intake handoff",
   "Board approved the weekly routine",
-  "Claude saved a draft brief for review",
+  "Grok Bot saved a draft brief for review",
 ] as const;
 
 const BEFORE_AFTER = [
@@ -214,7 +214,7 @@ const BEFORE_AFTER = [
 
 const RIGHT_FOR_YOU = [
   "You want a team of AI agents working toward one business goal.",
-  "You use several AI tools (Grok Bot first, or your own such as Claude, Codex or Cursor) and want them coordinated.",
+  "You want Grok Bot first, or to bring your own AI agent through Grok Bot, and have the team coordinated.",
   "You lose track of what each AI tool is doing.",
   "You want agents working around the clock, while you can review the work and step in when needed.",
   "You want to watch costs and set budgets.",
@@ -252,6 +252,10 @@ const FAQ = [
   {
     q: "How is Agent OS different from Done For You?",
     a: "Done For You maps how your business already works and sets up agents around that process. Agent OS gives a company a standing team of AI agents, with roles, reporting lines, budgets, and a dashboard. Both are Pragvance services.",
+  },
+  {
+    q: "What do I see each morning?",
+    a: "A scheduled routine updates the dashboard with what the agents did, spend against budget, and what needs approval. The update is readable on a phone.",
   },
 ] as const;
 
@@ -364,9 +368,10 @@ export default function AgentOsPage() {
             A dashboard that runs a team of AI agents like a company
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
-            Agent OS is where the team lives. You see the goal, the roster, the work in flight, and the
-            spend in one place. Pragvance sets up and runs the client&apos;s AI agent team, so
-            &ldquo;OS&rdquo; does not mean you have to become the operator.
+            Agent OS is where the AI agent team lives. It is the AI operating system for that business
+            team: the goal, the roster, the work in flight, and the spend in one place. Pragvance sets
+            up and runs the client&apos;s AI agent team, so &ldquo;OS&rdquo; does not mean you have to
+            become the operator.
           </p>
           <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
             {STEPS.map((step, index) => (
@@ -418,7 +423,7 @@ export default function AgentOsPage() {
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
           You set a business goal, then hire agents into a structure with roles and reporting lines.
-          Examples include Claude, Codex, and Cursor. Each agent has a job. Each job reports
+          Examples include Grok Bot, Grok Build, and Cursor. Each agent has a job. Each job reports
           up the line. The owner acts as the board, approving strategy, hires, and budgets.
         </p>
         <figure
@@ -584,13 +589,16 @@ export default function AgentOsPage() {
           Setting up an AI agent team, done with you
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
-          Agent OS sits alongside Done For You as a Pragvance service. We set the company up, hire the
-          agents into their roles, and keep the dashboard running. You approve the strategy, the hires,
-          and the budgets. Pragvance sets up and runs your AI agent team.
+          Agent OS sits alongside Done For You as a Pragvance service. Before any agent is set up, we
+          map how your business actually works. Then we set the company up, hire the agents into their
+          roles, and keep the dashboard running. You approve the strategy, the hires, and the budgets.
+          Pragvance sets up and runs your AI agent team. This is a working team we run with you, not
+          software you install yourself.
         </p>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
-          One deployment can run many separate companies. Bring your own AI keys. The work stays on
-          your accounts, and the log stays with the company that did it.
+          A client can start from a ready-made team for their type of business. One deployment can run
+          many separate client companies, each with its own goal, roster, and books. Bring your own AI
+          keys. The work stays on your accounts, and the log stays with the company that did it.
         </p>
         <div className="panel mt-10 max-w-3xl p-6" role="note" aria-label="Set up">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
@@ -708,6 +716,56 @@ export default function AgentOsPage() {
             </div>
           </figure>
         </div>
+      </section>
+
+      <section
+        id="morning-update"
+        className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20"
+        aria-labelledby="morning-heading"
+      >
+        <p className={kicker}>Morning update</p>
+        <h2 id="morning-heading" className={heading}>
+          Each morning, the dashboard shows what needs you
+        </h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+          Each morning, a scheduled routine gives the owner or manager an update through a revised
+          dashboard. It shows what the agents did, spend against budget, and what needs approval. The
+          update is readable on a phone.
+        </p>
+        <figure className="panel mt-10 max-w-xl p-5 md:p-6" aria-label="Sample morning dashboard update">
+          <figcaption className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm font-semibold text-[color:var(--text)]">Morning update</span>
+            <span className="rounded-full border border-[color:var(--gold)] px-3 py-1 text-xs font-semibold text-[color:var(--gold-bright)]">
+              Sample data
+            </span>
+          </figcaption>
+          <div className="mt-5 grid grid-cols-1 gap-3">
+            <article className="rounded-xl border border-[color:var(--line)] p-4">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[color:var(--gold-bright)]">
+                What the agents did
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[color:var(--text)]">
+                Grok Bot finished the intake handoff. Grok Build updated the handoff checklist.
+              </p>
+            </article>
+            <article className="rounded-xl border border-[color:var(--line)] p-4">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[color:var(--gold-bright)]">
+                Spend against budget
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[color:var(--text)]">
+                Example spend is inside the example budget. This is sample data, not a client result.
+              </p>
+            </article>
+            <article className="rounded-xl border border-[color:var(--line)] p-4">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[color:var(--gold-bright)]">
+                Needs approval
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[color:var(--text)]">
+                The weekly routine is waiting for board review.
+              </p>
+            </article>
+          </div>
+        </figure>
       </section>
 
       <section
