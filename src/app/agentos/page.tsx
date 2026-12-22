@@ -222,7 +222,7 @@ const RIGHT_FOR_YOU = [
   "You want to check on your agents from your phone.",
 ] as const;
 
-const WORKS_WITH = ["Cursor", "Claude", "Codex"] as const;
+const WORKS_WITH = ["Grok Bot", "Grok Build", "Cursor"] as const;
 
 const MAP_NODES = [
   "Process Work captures the workflow step by step",
@@ -384,7 +384,7 @@ export default function AgentOsPage() {
               Works with the AI agents you already use
             </h3>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[color:var(--text-muted)] md:text-base">
-              We prefer Cursor, Claude, or Codex.
+              Bring your own AI agent through Grok Bot.
             </p>
             <ul className="mt-6 flex flex-wrap gap-3" aria-labelledby="works-with-heading">
               {WORKS_WITH.map((name) => (

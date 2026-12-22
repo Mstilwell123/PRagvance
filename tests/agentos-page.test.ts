@@ -51,10 +51,10 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(step2, /disclaimer \(TBD\)/);
   assert.match(html, /id="works-with"/);
   assert.match(html, /Works with the AI agents you already use/);
-  assert.match(html, /We prefer Cursor, Claude, or Codex\./);
-  assert.equal(html.includes("Start with Grok Bot, or bring your own AI."), false);
+  assert.match(html, /Bring your own AI agent through Grok Bot\./);
+  assert.equal(html.includes("We prefer Cursor, Claude, or Codex."), false);
   const worksWith = html.slice(html.indexOf('id="works-with"'), html.indexOf('id="structure"'));
-  const agentOrder = ["Cursor", "Claude", "Codex"];
+  const agentOrder = ["Grok Bot", "Grok Build", "Cursor"];
   let cursor = 0;
   for (const name of agentOrder) {
     const at = worksWith.indexOf(`>${name}<`, cursor);
@@ -62,7 +62,8 @@ test("agentos page is indexable and describes the Pragvance service", () => {
     cursor = at;
   }
   assert.equal((worksWith.match(/<li\b/g) || []).length, 3);
-  assert.equal(worksWith.includes("Grok Bot"), false);
+  assert.equal(worksWith.includes(">Claude<"), false);
+  assert.equal(worksWith.includes(">Codex<"), false);
   assert.equal(worksWith.includes("Claude Code"), false);
   assert.equal(worksWith.includes("OpenClaw"), false);
   assert.equal(worksWith.includes("Hermes"), false);
