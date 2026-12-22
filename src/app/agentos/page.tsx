@@ -604,7 +604,30 @@ export default function AgentOsPage() {
             </text>
           </svg>
         </div>
-        <ol id="mind-map-branches" className="mt-8 space-y-3 md:sr-only">
+        <div className="relative mt-10 md:hidden" aria-hidden="true">
+          <div className="panel mx-auto max-w-sm border-[color:var(--gold)] p-4 text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">Center</p>
+            <p className="mt-2 text-base font-semibold text-[color:var(--text)]">Digitized workflow</p>
+          </div>
+          <div aria-hidden="true" className="relative h-4">
+            <span className="absolute left-1/2 top-0 h-4 w-px -translate-x-1/2 bg-[color:var(--gold)]" />
+            <span className="absolute left-4 right-1/2 top-4 h-px bg-[color:var(--gold)]" />
+          </div>
+          <ol className="relative ml-4 border-l border-[color:var(--gold)] pl-5">
+            {MAP_NODES.map((node) => (
+              <li key={node} className="relative pt-4">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[-1.25rem] top-8 h-px w-5 bg-[color:var(--gold)]"
+                />
+                <div className="panel p-4">
+                  <p className="text-base leading-relaxed text-[color:var(--text)]">{node}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <ol id="mind-map-branches" className="sr-only">
           <li className="panel p-4">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">Center</p>
             <p className="mt-2 text-base font-semibold text-[color:var(--text)]">Digitized workflow</p>

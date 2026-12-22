@@ -83,7 +83,8 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /Result is logged and improved/);
   assert.match(html, /id="mind-map-branches"/);
   assert.match(html, /aria-describedby="mind-map-branches"/);
-  assert.equal(html.includes("md:hidden"), false);
+  assert.match(html, /border-l border-\[color:var\(--gold\)\]/);
+  assert.match(html, /md:hidden/);
   const setupAt = html.indexOf('id="setup"');
   const dashboardAt = html.indexOf('id="dashboard"');
   const mapAt = html.indexOf('id="mind-map"');
