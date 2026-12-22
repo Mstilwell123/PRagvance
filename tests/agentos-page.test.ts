@@ -62,7 +62,7 @@ test("agentos page is indexable and describes the Pragvance service", () => {
     html,
     /Setup includes our Process Work\. We digitize your workflow, step by step, so your agents know exactly how to accomplish the work\. We take a detailed process of how you work, then we automate the workflow with AI agents\./,
   );
-  assert.equal(html.toLowerCase().includes("scribe"), false);
+  assert.equal(/\bscribe\b/i.test(html), false);
   assert.match(html, /id="dashboard"/);
   assert.match(html, /<h2[^>]*>A sample Agent OS dashboard<\/h2>/);
   assert.match(html, /Sample dashboard/);
@@ -81,6 +81,9 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /Working agents, Grok Bot first, build and run the steps/);
   assert.match(html, /Board, the owner, approves/);
   assert.match(html, /Result is logged and improved/);
+  assert.match(html, /id="mind-map-branches"/);
+  assert.match(html, /aria-describedby="mind-map-branches"/);
+  assert.equal(html.includes("md:hidden"), false);
   const setupAt = html.indexOf('id="setup"');
   const dashboardAt = html.indexOf('id="dashboard"');
   const mapAt = html.indexOf('id="mind-map"');

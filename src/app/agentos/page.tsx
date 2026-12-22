@@ -554,6 +554,7 @@ export default function AgentOsPage() {
             viewBox="0 0 920 420"
             role="img"
             aria-label="Mind map of agents developing workflows from a digitized workflow"
+            aria-describedby="mind-map-branches"
             className="h-auto w-full"
           >
             <rect x="0" y="0" width="920" height="420" rx="16" fill="#000d1a" stroke="rgba(208,162,86,0.35)" />
@@ -603,7 +604,7 @@ export default function AgentOsPage() {
             </text>
           </svg>
         </div>
-        <ol className="mt-8 space-y-3 md:hidden">
+        <ol id="mind-map-branches" className="mt-8 space-y-3 md:sr-only">
           <li className="panel p-4">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">Center</p>
             <p className="mt-2 text-base font-semibold text-[color:var(--text)]">Digitized workflow</p>
