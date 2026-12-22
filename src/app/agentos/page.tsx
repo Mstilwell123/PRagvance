@@ -178,6 +178,50 @@ const DASH_ACTIVITY = [
   "Claude saved a draft brief for review",
 ] as const;
 
+const BEFORE_AFTER = [
+  {
+    without:
+      "Several AI chat and coding windows are open at once. You cannot see which one is doing what, and the work is lost when a session restarts.",
+    with:
+      "Work is tracked as tasks, with the conversation kept on the task. Sessions persist, so a restart does not wipe the job.",
+  },
+  {
+    without: "Someone gathers context by hand and reminds the AI what the business is doing.",
+    with:
+      "Context flows from the company goal down to each task, so agents know what to do and why. Pragvance digitizes the workflow first with Process Work, so that context is written down.",
+  },
+  {
+    without:
+      "Agent setups are scattered. Task management and coordination get reinvented each time.",
+    with:
+      "The org chart, tasks, delegation, and approvals are built in. You run a team, not a pile of scripts.",
+  },
+  {
+    without: "An AI loop can keep running and spend money on usage before anyone notices.",
+    with: "Spend is tracked, budget alerts flag the cost, and the agent pauses automatically at the budget.",
+  },
+  {
+    without:
+      "Recurring jobs such as support, social posts, and reports wait for someone to start them by hand.",
+    with:
+      "Routines create assigned tasks on a schedule. You can inspect the outputs and the run history.",
+  },
+  {
+    without: "Someone has to babysit an AI tool to get an idea finished.",
+    with: "You add a task. The agent works on it until it is done, and the work is reviewed.",
+  },
+] as const;
+
+const RIGHT_FOR_YOU = [
+  "You want a team of AI agents working toward one business goal.",
+  "You use several AI tools (Grok Bot first, or your own such as Claude, Codex or Cursor) and want them coordinated.",
+  "You lose track of what each AI tool is doing.",
+  "You want agents working around the clock, while you can review the work and step in when needed.",
+  "You want to watch costs and set budgets.",
+  "You want managing agents to feel like using a task manager.",
+  "You want to check on your agents from your phone.",
+] as const;
+
 const MAP_NODES = [
   "Process Work captures the workflow step by step",
   "Lead agent turns it into tasks",
@@ -427,6 +471,79 @@ export default function AgentOsPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section
+        id="before-after"
+        className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20"
+        aria-labelledby="before-after-heading"
+      >
+        <p className={kicker}>Before and after</p>
+        <h2 id="before-after-heading" className={heading}>
+          What changes when the agent team has a place to work
+        </h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+          Pragvance sets up and runs your AI agent team. These are the problems that show up when the
+          work lives in separate tools, and what changes once the team runs on Agent OS.
+        </p>
+        <div className="mt-10 overflow-hidden rounded-2xl border border-[color:var(--line)]">
+          <table className="w-full border-collapse text-left">
+            <caption className="sr-only">
+              Problems without Agent OS and how Agent OS handles them
+            </caption>
+            <thead className="hidden bg-[color:var(--bg-elevated)] md:table-header-group">
+              <tr>
+                <th scope="col" className="w-1/2 px-5 py-4 text-sm font-semibold text-[color:var(--text)]">
+                  Without Agent OS
+                </th>
+                <th scope="col" className="w-1/2 px-5 py-4 text-sm font-semibold text-[color:var(--gold-bright)]">
+                  With Agent OS
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {BEFORE_AFTER.map((row) => (
+                <tr key={row.without} className="block border-t border-[color:var(--line)] md:table-row">
+                  <td className="block px-5 py-4 align-top md:table-cell md:w-1/2">
+                    <p className="text-xs font-medium uppercase tracking-[0.16em] text-[color:var(--text-muted)] md:hidden">
+                      Without Agent OS
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[color:var(--text-muted)] md:mt-0">{row.without}</p>
+                  </td>
+                  <td className="block border-t border-[color:var(--line)] px-5 py-4 align-top md:table-cell md:w-1/2 md:border-t-0 md:border-l">
+                    <p className="text-xs font-medium uppercase tracking-[0.16em] text-[color:var(--gold-bright)] md:hidden">
+                      With Agent OS
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[color:var(--text)] md:mt-0">{row.with}</p>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section
+        id="right-for-you"
+        className="scroll-mt-24 border-y border-[color:var(--line)] bg-[color:var(--bg-space)]"
+        aria-labelledby="right-for-you-heading"
+      >
+        <div className="section-pad mx-auto max-w-6xl py-16 md:py-20">
+          <p className={kicker}>Fit</p>
+          <h2 id="right-for-you-heading" className={heading}>
+            Agent OS is right for you if
+          </h2>
+          <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {RIGHT_FOR_YOU.map((item) => (
+              <li key={item} className="panel flex min-w-0 gap-3 p-5">
+                <span aria-hidden className="mt-0.5 text-[color:var(--gold-bright)]">
+                  ✓
+                </span>
+                <span className="text-sm leading-relaxed text-[color:var(--text)] md:text-base">{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
