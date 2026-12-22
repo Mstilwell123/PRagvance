@@ -73,6 +73,83 @@ const RUNS = [
   },
 ] as const;
 
+const PILLARS = [
+  {
+    title: "Task manager for agents",
+    lead: "Declare the intent. Agents do the work. You verify the output.",
+    points: [
+      "Tasks stay attached to the goal, so work does not live in a chat thread.",
+      "Approvals and review gates keep a person in the loop before work moves on.",
+      "Agents act as proactive coworkers: they pick up assigned work and keep it moving.",
+      "Routines and workflows are auditable, so you can see what ran and who signed off.",
+      "Verification uses diffs, screenshots, and tests, so you check the output, not a promise.",
+    ],
+  },
+  {
+    title: "Org chart for agents",
+    lead: "Roles, permissions, and boundaries for humans and agents.",
+    points: [
+      "A mixed human and agent org chart puts people and agents on the same map.",
+      "Each role has clear responsibilities, so work has an owner.",
+      "Delegation and specialization keep the right job with the right agent.",
+      "Governance decides who can do what, including hires, spend, and approvals.",
+      "Scoped secrets and company boundaries keep access inside the company that needs it.",
+    ],
+  },
+  {
+    title: "Agent training",
+    lead: "Design, train, and evaluate the AI employees.",
+    points: [
+      "A skill studio holds shared skills the whole organization can use.",
+      "Evals and saved test runs show whether an agent still does the job.",
+      "Learning loops and quality checks catch weak output before it ships.",
+      "Performance reviews for agents make the standard visible.",
+      "Skill version history and restore let you roll back a skill that drifted.",
+      "Reusable team templates stand up the next company faster.",
+    ],
+  },
+  {
+    title: "The operating system",
+    lead: "The infrastructure that makes the work run.",
+    points: [
+      "A cross-provider runtime lets you use any model and any agent.",
+      "Sandboxing keeps agent work contained.",
+      "Integrations and MCP servers connect the tools the team already uses.",
+      "Sign-on, governance, role-based access, and cost controls keep the company in bounds.",
+      "Data privacy and internal trace collection stay inside the company.",
+      "Personal and shared app connections cover both individual and team tools.",
+      "Run history with opt-in tracing records what happened when you choose to keep it.",
+    ],
+  },
+] as const;
+
+const NOT_ITEMS = [
+  {
+    title: "Not just a chatbot",
+    body: "Conversations stay attached to tasks, plans, decisions, and outputs.",
+  },
+  {
+    title: "Not an agent framework",
+    body: "We don't tell you how to build agents. We tell you how to run a company made of them.",
+  },
+  {
+    title: "Not just a workflow builder",
+    body: "Routines operate within an organization, with roles, goals, budgets, and governance.",
+  },
+  {
+    title: "Not a prompt manager",
+    body: "Agents bring their own prompts, models, and runtimes. Agent OS manages the organization they work in.",
+  },
+  {
+    title: "Not limited to one agent",
+    body: "Start with one agent and grow into a team with shared skills, delegation, and review.",
+  },
+  {
+    title: "Not only for code review",
+    body: "Coding and pull request review fit alongside research, operations, content, and other work.",
+  },
+] as const;
+
 const FAQ = [
   {
     q: "What is Agent OS?",
@@ -307,7 +384,67 @@ export default function AgentOsPage() {
         </p>
       </section>
 
-      <section id="faq" className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20" aria-labelledby="faq-heading">
+      <section
+        id="pillars"
+        className="scroll-mt-24 border-y border-[color:var(--line)] bg-[color:var(--bg-space)]"
+        aria-labelledby="pillars-heading"
+      >
+        <div className="section-pad mx-auto max-w-6xl py-16 md:py-20">
+          <p className={kicker}>Four pillars</p>
+          <h2 id="pillars-heading" className={heading}>
+            Four things have to work
+          </h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+            For a team of AI agents to actually produce, the tasks, the org, the training, and the
+            infrastructure all have to work. Miss one, and the team stalls.
+          </p>
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+            {PILLARS.map((pillar, index) => (
+              <article key={pillar.title} className="panel h-full min-w-0 p-6">
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
+                  Pillar {index + 1}
+                </p>
+                <h3 className="mt-3 text-lg font-semibold leading-snug text-[color:var(--text)]">{pillar.title}</h3>
+                <p className="mt-2 text-sm font-medium leading-relaxed text-[color:var(--text)]">{pillar.lead}</p>
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[color:var(--text-muted)]">
+                  {pillar.points.map((point) => (
+                    <li key={point} className="flex gap-2">
+                      <span aria-hidden className="mt-0.5 text-[color:var(--gold-bright)]">
+                        ✓
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="not"
+        className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20"
+        aria-labelledby="not-heading"
+      >
+        <p className={kicker}>Clear limits</p>
+        <h2 id="not-heading" className={heading}>
+          What Agent OS is not
+        </h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+          Agent OS is the company layer around the agents. These are the jobs it does not take on.
+        </p>
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+          {NOT_ITEMS.map((item) => (
+            <article key={item.title} className="panel h-full min-w-0 p-6">
+              <h3 className="text-lg font-semibold leading-snug text-[color:var(--text)]">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[color:var(--text-muted)]">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="faq" className="section-pad mx-auto max-w-6xl scroll-mt-24 border-t border-[color:var(--line)] py-16 md:py-20" aria-labelledby="faq-heading">
         <p className={kicker}>Questions</p>
         <h2 id="faq-heading" className={heading}>
           FAQ
