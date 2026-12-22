@@ -63,6 +63,29 @@ test("agentos page is indexable and describes the Pragvance service", () => {
     /Setup includes our Process Work\. We digitize your workflow, step by step, so your agents know exactly how to accomplish the work\. We take a detailed process of how you work, then we automate the workflow with AI agents\./,
   );
   assert.equal(html.toLowerCase().includes("scribe"), false);
+  assert.match(html, /id="dashboard"/);
+  assert.match(html, /<h2[^>]*>A sample Agent OS dashboard<\/h2>/);
+  assert.match(html, /Sample dashboard/);
+  assert.match(html, /Example data/);
+  assert.match(html, /Grok Bot/);
+  const agentsBlock = html.slice(html.indexOf(">Agents<"), html.indexOf("Agents enabled"));
+  assert.ok(agentsBlock.indexOf("Grok Bot") < agentsBlock.indexOf("Claude"));
+  for (const item of ["Dashboard", "Tasks", "Routines", "Goals", "Agents", "Org", "Board"]) {
+    assert.match(html, new RegExp(`>${item}<`));
+  }
+  assert.match(html, /id="mind-map"/);
+  assert.match(html, /<h2[^>]*>How agents develop workflows<\/h2>/);
+  assert.match(html, /Digitized workflow/);
+  assert.match(html, /Process Work captures the workflow step by step/);
+  assert.match(html, /Lead agent turns it into tasks/);
+  assert.match(html, /Working agents, Grok Bot first, build and run the steps/);
+  assert.match(html, /Board, the owner, approves/);
+  assert.match(html, /Result is logged and improved/);
+  const setupAt = html.indexOf('id="setup"');
+  const dashboardAt = html.indexOf('id="dashboard"');
+  const mapAt = html.indexOf('id="mind-map"');
+  const pillarsAt = html.indexOf('id="pillars"');
+  assert.ok(setupAt < dashboardAt && dashboardAt < mapAt && mapAt < pillarsAt);
   assert.match(html, /<h2[^>]*>Four things have to work<\/h2>/);
   assert.match(html, /the tasks, the org, the training, and the/);
   assert.match(html, /Task manager for agents/);

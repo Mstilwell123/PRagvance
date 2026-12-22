@@ -150,6 +150,42 @@ const NOT_ITEMS = [
   },
 ] as const;
 
+const DASH_NAV = ["Dashboard", "Tasks", "Routines", "Goals", "Agents", "Org", "Board"] as const;
+
+const DASH_AGENTS = [
+  { name: "Grok Bot", role: "Lead agent", status: "Running", task: "Turn the digitized intake steps into assigned work" },
+  { name: "Claude", role: "Research", status: "Idle", task: "Draft the weekly operations brief" },
+  { name: "Codex", role: "Build", status: "Idle", task: "Update the handoff checklist" },
+  { name: "Cursor", role: "Review", status: "Waiting", task: "Check the finished draft against the workflow" },
+] as const;
+
+const DASH_TILES = [
+  { label: "Agents enabled", value: "4", detail: "3 idle, 1 running, 0 errors" },
+  { label: "Tasks in progress", value: "2", detail: "5 open, 1 blocked" },
+  { label: "Month spend", value: "0.00", detail: "Example budget, not a client result" },
+  { label: "Pending approvals", value: "1", detail: "Awaiting board review" },
+] as const;
+
+const DASH_CHARTS = [
+  { title: "Run activity", bars: [28, 46, 22, 60, 38, 52, 34] },
+  { title: "Tasks by status", bars: [40, 24, 18, 12, 30] },
+  { title: "Success rate", bars: [48, 52, 44, 58, 50, 62, 55] },
+] as const;
+
+const DASH_ACTIVITY = [
+  "Grok Bot finished the intake handoff",
+  "Board approved the weekly routine",
+  "Claude saved a draft brief for review",
+] as const;
+
+const MAP_NODES = [
+  "Process Work captures the workflow step by step",
+  "Lead agent turns it into tasks",
+  "Working agents, Grok Bot first, build and run the steps",
+  "Board, the owner, approves",
+  "Result is logged and improved",
+] as const;
+
 const FAQ = [
   {
     q: "What is Agent OS?",
@@ -390,6 +426,197 @@ export default function AgentOsPage() {
             Setup includes our Process Work. We digitize your workflow, step by step, so your agents know exactly how to accomplish the work. We take a detailed process of how you work, then we automate the workflow with AI agents.
           </p>
         </div>
+      </section>
+
+      <section
+        id="dashboard"
+        className="scroll-mt-24 border-y border-[color:var(--line)] bg-[color:var(--bg-space)]"
+        aria-labelledby="dashboard-heading"
+      >
+        <div className="section-pad mx-auto max-w-6xl py-16 md:py-20">
+          <p className={kicker}>Sample dashboard</p>
+          <h2 id="dashboard-heading" className={heading}>
+            A sample Agent OS dashboard
+          </h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+            This is a sample of the dashboard Pragvance sets up. The figures are example data, not
+            results from a client company.
+          </p>
+          <figure className="mt-10 overflow-hidden rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-void)]">
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--line)] px-4 py-3">
+              <span className="text-sm font-semibold tracking-[0.12em] text-[color:var(--text)]">
+                AGENT OS <span className="text-[color:var(--gold)]">DASHBOARD</span>
+              </span>
+              <span className="rounded-full border border-[color:var(--gold)] px-3 py-1 text-xs font-semibold text-[color:var(--gold-bright)]">
+                Sample dashboard
+              </span>
+            </figcaption>
+            <div className="grid min-w-0 lg:grid-cols-[11rem_minmax(0,1fr)]">
+              <nav
+                aria-label="Sample dashboard sections"
+                className="flex flex-wrap gap-2 border-b border-[color:var(--line)] p-3 lg:flex-col lg:border-b-0 lg:border-r"
+              >
+                {DASH_NAV.map((item, index) => (
+                  <span
+                    key={item}
+                    className={`rounded-lg px-3 py-2 text-sm ${
+                      index === 0
+                        ? "bg-[color:var(--bg-elevated)] font-semibold text-[color:var(--gold-bright)]"
+                        : "text-[color:var(--text-muted)]"
+                    }`}
+                  >
+                    {item}
+                  </span>
+                ))}
+              </nav>
+              <div className="min-w-0 p-4 md:p-5">
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">Agents</p>
+                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {DASH_AGENTS.map((agent) => (
+                    <article key={agent.name} className="panel min-w-0 p-4">
+                      <p className="text-sm font-semibold text-[color:var(--text)]">{agent.name}</p>
+                      <p className="mt-1 text-xs text-[color:var(--text-muted)]">{agent.role}</p>
+                      <p className="mt-3 text-xs font-medium text-[color:var(--gold-bright)]">{agent.status}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-[color:var(--text-muted)]">{agent.task}</p>
+                    </article>
+                  ))}
+                </div>
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {DASH_TILES.map((tile) => (
+                    <article key={tile.label} className="panel min-w-0 p-4">
+                      <p className="text-xs uppercase tracking-[0.14em] text-[color:var(--text-muted)]">{tile.label}</p>
+                      <p className="mt-2 text-3xl font-semibold text-[color:var(--text)]">{tile.value}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[color:var(--text-muted)]">{tile.detail}</p>
+                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold-bright)]">
+                        Example data
+                      </p>
+                    </article>
+                  ))}
+                </div>
+                <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+                  {DASH_CHARTS.map((chart) => (
+                    <article key={chart.title} className="panel min-w-0 p-4">
+                      <p className="text-sm font-semibold text-[color:var(--text)]">{chart.title}</p>
+                      <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold-bright)]">
+                        Example data
+                      </p>
+                      <div className="mt-4 flex h-20 items-end gap-1.5" aria-hidden="true">
+                        {chart.bars.map((height, index) => (
+                          <span
+                            key={`${chart.title}-${index}`}
+                            className="flex-1 rounded-sm bg-[color:var(--gold)]"
+                            style={{ height: `${height}px`, opacity: 0.45 + (index % 3) * 0.18 }}
+                          />
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+                <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+                  <article className="panel min-w-0 p-4">
+                    <p className="text-sm font-semibold text-[color:var(--text)]">Recent activity</p>
+                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[color:var(--text-muted)]">
+                      {DASH_ACTIVITY.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </article>
+                  <article className="panel min-w-0 p-4">
+                    <p className="text-sm font-semibold text-[color:var(--text)]">Recent tasks</p>
+                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[color:var(--text-muted)]">
+                      <li>Digitize the intake workflow</li>
+                      <li>Assign the first Grok Bot task</li>
+                      <li>Hold the draft for board review</li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section
+        id="mind-map"
+        className="section-pad mx-auto max-w-6xl scroll-mt-24 py-16 md:py-20"
+        aria-labelledby="mind-map-heading"
+      >
+        <p className={kicker}>Workflows</p>
+        <h2 id="mind-map-heading" className={heading}>
+          How agents develop workflows
+        </h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+          Agents do not invent the work from a blank page. They develop workflows from the process
+          your company already runs.
+        </p>
+        <div className="mt-10 hidden md:block">
+          <svg
+            viewBox="0 0 920 420"
+            role="img"
+            aria-label="Mind map of agents developing workflows from a digitized workflow"
+            className="h-auto w-full"
+          >
+            <rect x="0" y="0" width="920" height="420" rx="16" fill="#000d1a" stroke="rgba(208,162,86,0.35)" />
+            <line x1="460" y1="210" x2="170" y2="78" stroke="#d0a256" strokeWidth="1.5" />
+            <line x1="460" y1="210" x2="750" y2="78" stroke="#d0a256" strokeWidth="1.5" />
+            <line x1="460" y1="210" x2="150" y2="330" stroke="#d0a256" strokeWidth="1.5" />
+            <line x1="460" y1="210" x2="770" y2="330" stroke="#d0a256" strokeWidth="1.5" />
+            <line x1="460" y1="210" x2="460" y2="352" stroke="#d0a256" strokeWidth="1.5" />
+            <rect x="330" y="168" width="260" height="84" rx="16" fill="#0a1628" stroke="#d0a256" />
+            <text x="460" y="204" textAnchor="middle" fill="#e5b862" fontSize="13" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              Center
+            </text>
+            <text x="460" y="228" textAnchor="middle" fill="#f5f4f1" fontSize="18" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              Digitized workflow
+            </text>
+            <rect x="36" y="36" width="268" height="84" rx="14" fill="#001020" stroke="rgba(208,162,86,0.45)" />
+            <text x="170" y="70" textAnchor="middle" fill="#f5f4f1" fontSize="14" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              Process Work captures the
+            </text>
+            <text x="170" y="92" textAnchor="middle" fill="#f5f4f1" fontSize="14" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              workflow step by step
+            </text>
+            <rect x="616" y="36" width="268" height="84" rx="14" fill="#001020" stroke="rgba(208,162,86,0.45)" />
+            <text x="750" y="70" textAnchor="middle" fill="#f5f4f1" fontSize="14" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              Lead agent turns it
+            </text>
+            <text x="750" y="92" textAnchor="middle" fill="#f5f4f1" fontSize="14" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              into tasks
+            </text>
+            <rect x="24" y="292" width="252" height="96" rx="14" fill="#001020" stroke="rgba(208,162,86,0.45)" />
+            <text x="150" y="328" textAnchor="middle" fill="#f5f4f1" fontSize="14" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              Working agents, Grok Bot
+            </text>
+            <text x="150" y="350" textAnchor="middle" fill="#f5f4f1" fontSize="14" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              first, build and run the steps
+            </text>
+            <rect x="644" y="292" width="252" height="96" rx="14" fill="#001020" stroke="rgba(208,162,86,0.45)" />
+            <text x="770" y="328" textAnchor="middle" fill="#f5f4f1" fontSize="14" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              Board, the owner,
+            </text>
+            <text x="770" y="350" textAnchor="middle" fill="#f5f4f1" fontSize="14" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              approves
+            </text>
+            <rect x="334" y="318" width="252" height="72" rx="14" fill="#001020" stroke="rgba(208,162,86,0.45)" />
+            <text x="460" y="360" textAnchor="middle" fill="#f5f4f1" fontSize="14" fontFamily="ui-sans-serif, system-ui, sans-serif">
+              Result is logged and improved
+            </text>
+          </svg>
+        </div>
+        <ol className="mt-8 space-y-3 md:hidden">
+          <li className="panel p-4">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">Center</p>
+            <p className="mt-2 text-base font-semibold text-[color:var(--text)]">Digitized workflow</p>
+          </li>
+          {MAP_NODES.map((node, index) => (
+            <li key={node} className="panel p-4">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
+                Branch {index + 1}
+              </p>
+              <p className="mt-2 text-base leading-relaxed text-[color:var(--text)]">{node}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section
