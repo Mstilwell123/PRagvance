@@ -46,7 +46,7 @@ const STEPS = [
   },
   {
     title: "Hire agents into roles",
-    body: "Start with Grok Bot, or bring your own AI such as Claude, Codex, Cursor, or OpenClaw, into a structure with jobs and reporting lines. Bring your own AI comes with a disclaimer (TBD).",
+    body: "Start with Grok Bot, or bring your own AI such as Claude, Codex, or Cursor, into a structure with jobs and reporting lines. Bring your own AI comes with a disclaimer (TBD).",
   },
   {
     title: "Sit on the board",
@@ -222,21 +222,7 @@ const RIGHT_FOR_YOU = [
   "You want to check on your agents from your phone.",
 ] as const;
 
-const WORKS_WITH = [
-  "Grok Bot",
-  "OpenClaw",
-  "Claude Code",
-  "Codex",
-  "Cursor",
-  "Gemini CLI",
-  "OpenCode",
-  "Pi",
-  "Hermes",
-  "Grok Build",
-  "Kimi Code",
-  "GitHub Copilot",
-  "Google Antigravity",
-] as const;
+const WORKS_WITH = ["Claude", "Codex", "Cursor"] as const;
 
 const MAP_NODES = [
   "Process Work captures the workflow step by step",
@@ -426,7 +412,7 @@ export default function AgentOsPage() {
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
           You set a business goal, then hire agents into a structure with roles and reporting lines.
-          Examples include Claude, Codex, Cursor, and OpenClaw. Each agent has a job. Each job reports
+          Examples include Claude, Codex, and Cursor. Each agent has a job. Each job reports
           up the line. The owner acts as the board, approving strategy, hires, and budgets.
         </p>
         <figure

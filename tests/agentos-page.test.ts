@@ -38,11 +38,13 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /Pragvance sets up and runs your AI agent team/);
   assert.match(html, /Pragvance sets up and runs the client(?:'|&#x27;)s AI agent team/);
   assert.match(html, /dashboard that runs a team of AI agents like a company/);
-  assert.match(html, /Claude, Codex, Cursor, and OpenClaw/);
+  assert.match(html, /Claude, Codex, and Cursor/);
   assert.match(
     html,
-    /Start with Grok Bot, or bring your own AI such as Claude, Codex, Cursor, or OpenClaw, into a structure with jobs and reporting lines\. Bring your own AI comes with a disclaimer \(TBD\)\./,
+    /Start with Grok Bot, or bring your own AI such as Claude, Codex, or Cursor, into a structure with jobs and reporting lines\. Bring your own AI comes with a disclaimer \(TBD\)\./,
   );
+  assert.equal(html.includes("OpenClaw"), false);
+  assert.equal(html.includes("Hermes"), false);
   const step2 = html.slice(html.indexOf("Hire agents into roles"), html.indexOf("Sit on the board"));
   assert.match(step2, /Start with Grok Bot/);
   assert.ok(step2.indexOf("Grok Bot") < step2.indexOf("Claude"));
@@ -51,27 +53,18 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /Works with the AI agents you already use/);
   assert.match(html, /Start with Grok Bot, or bring your own AI\./);
   const worksWith = html.slice(html.indexOf('id="works-with"'), html.indexOf('id="structure"'));
-  const agentOrder = [
-    "Grok Bot",
-    "OpenClaw",
-    "Claude Code",
-    "Codex",
-    "Cursor",
-    "Gemini CLI",
-    "OpenCode",
-    "Pi",
-    "Hermes",
-    "Grok Build",
-    "Kimi Code",
-    "GitHub Copilot",
-    "Google Antigravity",
-  ];
+  const agentOrder = ["Claude", "Codex", "Cursor"];
   let cursor = 0;
   for (const name of agentOrder) {
     const at = worksWith.indexOf(`>${name}<`, cursor);
     assert.ok(at > cursor, name);
     cursor = at;
   }
+  assert.equal((worksWith.match(/<li\b/g) || []).length, 3);
+  assert.equal(worksWith.includes(">Grok Bot<"), false);
+  assert.equal(worksWith.includes("Claude Code"), false);
+  assert.equal(worksWith.includes("OpenClaw"), false);
+  assert.equal(worksWith.includes("Hermes"), false);
   assert.equal(worksWith.includes("<img"), false);
   assert.ok(html.indexOf("Sit on the board") < html.indexOf('id="works-with"'));
   assert.ok(html.indexOf('id="works-with"') < html.indexOf('id="structure"'));
