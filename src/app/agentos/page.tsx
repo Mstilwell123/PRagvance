@@ -46,7 +46,7 @@ const STEPS = [
   },
   {
     title: "Hire agents into roles",
-    body: "Bring agents such as Claude, Codex, Cursor, or OpenClaw into a structure with jobs and reporting lines.",
+    body: "Start with Grok Bot, or bring your own AI such as Claude, Codex, Cursor, or OpenClaw, into a structure with jobs and reporting lines. Bring your own AI comes with a disclaimer (TBD).",
   },
   {
     title: "Sit on the board",

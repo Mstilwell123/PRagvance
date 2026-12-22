@@ -39,6 +39,14 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /Pragvance sets up and runs the client(?:'|&#x27;)s AI agent team/);
   assert.match(html, /dashboard that runs a team of AI agents like a company/);
   assert.match(html, /Claude, Codex, Cursor, and OpenClaw/);
+  assert.match(
+    html,
+    /Start with Grok Bot, or bring your own AI such as Claude, Codex, Cursor, or OpenClaw, into a structure with jobs and reporting lines\. Bring your own AI comes with a disclaimer \(TBD\)\./,
+  );
+  const step2 = html.slice(html.indexOf("Hire agents into roles"), html.indexOf("Sit on the board"));
+  assert.match(step2, /Start with Grok Bot/);
+  assert.ok(step2.indexOf("Grok Bot") < step2.indexOf("Claude"));
+  assert.match(step2, /disclaimer \(TBD\)/);
   assert.match(html, /roles and reporting lines/);
   assert.match(html, /acts as the board/);
   assert.match(html, /approving strategy, hires, and budgets/);
