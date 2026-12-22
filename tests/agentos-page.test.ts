@@ -55,6 +55,14 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /Every task, tool call, and decision is logged/);
   assert.match(html, /One deployment can run many separate companies/);
   assert.match(html, /[Bb]ring your own AI keys/);
+  assert.match(html, /id="setup"/);
+  assert.match(html, /role="note"[^>]*aria-label="Set up"|aria-label="Set up"[^>]*role="note"/);
+  assert.match(html, />Set up</);
+  assert.match(
+    html,
+    /Setup includes our Process Work\. We digitize your workflow, step by step, so your agents know exactly how to accomplish the work\. We take a detailed process of how you work, then we automate the workflow with AI agents\./,
+  );
+  assert.equal(html.toLowerCase().includes("scribe"), false);
   assert.match(html, /<h2[^>]*>Four things have to work<\/h2>/);
   assert.match(html, /the tasks, the org, the training, and the/);
   assert.match(html, /Task manager for agents/);

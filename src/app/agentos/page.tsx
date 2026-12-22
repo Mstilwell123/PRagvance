@@ -382,6 +382,14 @@ export default function AgentOsPage() {
           One deployment can run many separate companies. Bring your own AI keys. The work stays on
           your accounts, and the log stays with the company that did it.
         </p>
+        <div className="panel mt-10 max-w-3xl p-6" role="note" aria-label="Set up">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--gold-bright)]">
+            Set up
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-[color:var(--text-muted)]">
+            Setup includes our Process Work. We digitize your workflow, step by step, so your agents know exactly how to accomplish the work. We take a detailed process of how you work, then we automate the workflow with AI agents.
+          </p>
+        </div>
       </section>
 
       <section
