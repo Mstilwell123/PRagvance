@@ -386,6 +386,9 @@ export default function AgentOsPage() {
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[color:var(--text-muted)] md:text-base">
               Bring your own AI agent through Grok Bot.
             </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--text-muted)] md:text-base">
+              Grok Bot will use Grok Build.
+            </p>
             <ul className="mt-6 flex flex-wrap gap-3" aria-labelledby="works-with-heading">
               {WORKS_WITH.map((name) => (
                 <li

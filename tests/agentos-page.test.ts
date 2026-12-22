@@ -52,6 +52,7 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(html, /id="works-with"/);
   assert.match(html, /Works with the AI agents you already use/);
   assert.match(html, /Bring your own AI agent through Grok Bot\./);
+  assert.match(html, /Grok Bot will use Grok Build\./);
   assert.equal(html.includes("We prefer Cursor, Claude, or Codex."), false);
   const worksWith = html.slice(html.indexOf('id="works-with"'), html.indexOf('id="structure"'));
   const agentOrder = ["Grok Bot", "Grok Build", "Cursor"];
