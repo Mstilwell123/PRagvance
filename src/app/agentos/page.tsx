@@ -166,12 +166,6 @@ const DASH_TILES = [
   { label: "Pending approvals", value: "1", detail: "Awaiting board review" },
 ] as const;
 
-const DASH_CHARTS = [
-  { title: "Run activity", bars: [28, 46, 22, 60, 38, 52, 34] },
-  { title: "Tasks by status", bars: [40, 24, 18, 12, 30] },
-  { title: "Success rate", bars: [48, 52, 44, 58, 50, 62, 55] },
-] as const;
-
 const DASH_ACTIVITY = [
   "Grok Bot finished the intake handoff",
   "Board approved the weekly routine",
@@ -672,25 +666,6 @@ export default function AgentOsPage() {
                       <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold-bright)]">
                         Example data
                       </p>
-                    </article>
-                  ))}
-                </div>
-                <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-                  {DASH_CHARTS.map((chart) => (
-                    <article key={chart.title} className="panel min-w-0 p-4">
-                      <p className="text-sm font-semibold text-[color:var(--text)]">{chart.title}</p>
-                      <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--gold-bright)]">
-                        Example data
-                      </p>
-                      <div className="mt-4 flex h-20 items-end gap-1.5" aria-hidden="true">
-                        {chart.bars.map((height, index) => (
-                          <span
-                            key={`${chart.title}-${index}`}
-                            className="flex-1 rounded-sm bg-[color:var(--gold)]"
-                            style={{ height: `${height}px`, opacity: 0.45 + (index % 3) * 0.18 }}
-                          />
-                        ))}
-                      </div>
                     </article>
                   ))}
                 </div>

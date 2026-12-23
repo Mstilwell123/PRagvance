@@ -143,6 +143,12 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   const agentsBlock = html.slice(html.indexOf(">Agents<"), html.indexOf("Agents enabled"));
   assert.ok(agentsBlock.indexOf("Grok Bot") < agentsBlock.indexOf("Grok Build"));
   assert.match(html, /Grok Bot saved a draft brief for review/);
+  const dashboardHtml = html.slice(html.indexOf('id="dashboard"'), html.indexOf('id="morning-update"'));
+  assert.equal(dashboardHtml.includes("Run activity"), false);
+  assert.equal(dashboardHtml.includes("Tasks by status"), false);
+  assert.equal(dashboardHtml.includes("Success rate"), false);
+  assert.match(dashboardHtml, /Recent activity/);
+  assert.match(dashboardHtml, /Recent tasks/);
   assert.match(html, /id="morning-update"/);
   assert.match(html, /Each morning, a scheduled routine gives the owner or manager an update/);
   assert.match(html, /what the agents did, spend against budget, and what needs approval/);
