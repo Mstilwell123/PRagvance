@@ -13,7 +13,7 @@ export default function AiAgentsHero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(9,155,228,0.16),transparent_52%),radial-gradient(ellipse_at_bottom_right,rgba(208,162,86,0.12),transparent_48%)]"
         aria-hidden="true"
       />
-      <div className="section-pad relative mx-auto grid max-w-6xl gap-10 py-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.95fr)] md:items-start md:gap-12 md:py-14 lg:gap-14">
+      <div className="section-pad relative mx-auto grid max-w-6xl gap-8 py-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.95fr)] md:items-center md:gap-12 md:py-14 lg:gap-14">
         <div className="min-w-0">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--electric-bright)]">
             AI Agents
@@ -49,12 +49,12 @@ export default function AiAgentsHero() {
           </p>
 
           <figure className="mt-5">
-            <div className="relative mx-auto aspect-[3/4] w-[148px] overflow-hidden rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-elevated)] sm:w-[168px] md:mx-0 md:w-[180px]">
+            <div className="relative mx-auto aspect-[3/4] w-[132px] overflow-hidden rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-elevated)] sm:w-[156px] md:mx-0 md:w-[200px]">
               <Image
                 src={MUSK_PORTRAIT.src}
                 alt={MUSK_PORTRAIT.alt}
                 fill
-                sizes="180px"
+                sizes="(min-width: 768px) 200px, 156px"
                 preload
                 fetchPriority="high"
                 className="object-cover object-top"
