@@ -1,0 +1,66 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import AiAgentsHero from "../src/components/AiAgentsHero.tsx";
+import { INDUSTRY_QUOTES, MUSK_PORTRAIT } from "../src/lib/industry-quotes.ts";
+import { SITE } from "../src/lib/site.ts";
+
+function decode(html: string) {
+  return html
+    .replaceAll("&#x27;", "'")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&amp;", "&")
+    .replaceAll("&ldquo;", "“")
+    .replaceAll("&rdquo;", "”");
+}
+
+test("homepage hero presents the AI agents thesis with one h1", () => {
+  const html = renderToStaticMarkup(createElement(AiAgentsHero));
+  const visible = decode(html);
+  const home = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
+  const carousel = readFileSync(join(process.cwd(), "src/components/HeroCarousel.tsx"), "utf8");
+
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.match(visible, /Buying traditional software will soon be obsolete/);
+  assert.match(
+    visible,
+    /Developers, AI trainers, and everyday users will direct AI agents now and in the future/,
+  );
+  assert.match(visible, new RegExp(SITE.tagline.replaceAll(".", "\\.")));
+  assert.match(html, /Industry Perspective/);
+  assert.match(visible, /not an endorsement of Pragvance/);
+  assert.match(html, /<figure\b/);
+  assert.match(html, /<blockquote\b/);
+  assert.match(html, /<figcaption\b/);
+  assert.match(home, /<AiAgentsHero \/>/);
+  assert.equal(home.includes("<h1"), false);
+  assert.equal(carousel.includes("<h1"), false);
+  assert.match(home, /How a department works/);
+  assert.match(home, /Live offers/);
+  assert.match(home, /Take the AI Assessment/);
+});
+
+test("homepage Industry Perspective cites both Musk quotes from local portrait", () => {
+  const html = renderToStaticMarkup(createElement(AiAgentsHero));
+  const visible = decode(html);
+
+  for (const item of INDUSTRY_QUOTES) {
+    assert.match(visible, new RegExp(item.quote.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(visible, new RegExp(item.attribution.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(html, new RegExp(`href="${item.sourceHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+  }
+
+  assert.match(html, /rel="noopener noreferrer"/);
+  assert.match(html, /elon-musk-royal-society\.jpg/);
+  assert.match(html, /%2Fimages%2Felon-musk-royal-society\.jpg|\/images\/elon-musk-royal-society\.jpg/);
+  assert.equal(html.includes("upload.wikimedia.org"), false);
+  assert.match(visible, /Photo: The Royal Society \/ Duncan Hull,/);
+  assert.match(html, /Wikimedia Commons/);
+  assert.match(html, /CC BY-SA 4.0/);
+  assert.match(html, new RegExp(MUSK_PORTRAIT.commonsHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(html, new RegExp(MUSK_PORTRAIT.licenseHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.equal(existsSync(join(process.cwd(), "public/images/elon-musk-royal-society.jpg")), true);
+});

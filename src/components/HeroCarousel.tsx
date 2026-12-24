@@ -64,7 +64,7 @@ export default function HeroCarousel() {
     <div className="pragvance-workforce-hero">
       <div className="pwh-intro">
         <div className="pwh-brand">
-          <h1 className="pwh-sr">Your first agent. Your own AI workforce.</h1>
+          <h2 className="pwh-sr">Your first agent. Your own AI workforce.</h2>
         </div>
         <div className="pwh-lockup">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -125,8 +125,8 @@ export default function HeroCarousel() {
                   width={1747}
                   height={900}
                   decoding="async"
-                  loading={i === 0 ? "eager" : "lazy"}
-                  fetchPriority={i === 0 ? "high" : "auto"}
+                  loading="lazy"
+                  fetchPriority="auto"
                 />
               </div>
             ))}
