@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AiAgentsHero from "../src/components/AiAgentsHero.tsx";
+import OptimusShowcase from "../src/components/OptimusShowcase.tsx";
 import { INDUSTRY_QUOTES, MUSK_PORTRAIT } from "../src/lib/industry-quotes.ts";
 import { SITE } from "../src/lib/site.ts";
 
@@ -24,7 +25,9 @@ test("homepage hero presents the AI agents thesis with one h1", () => {
   const carousel = readFileSync(join(process.cwd(), "src/components/HeroCarousel.tsx"), "utf8");
 
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  assert.match(visible, /Buying traditional software will soon be obsolete/);
+  assert.match(html, /<span class="block">Buying traditional software<\/span>/);
+  assert.match(html, /<span class="block">will soon be obsolete\.<\/span>/);
+  assert.match(visible.replace(/<[^>]+>/g, " "), /Buying traditional software\s+will soon be obsolete/);
   assert.match(
     visible,
     /Developers, AI trainers, and everyday users will direct AI agents now and in the future/,
@@ -41,7 +44,33 @@ test("homepage hero presents the AI agents thesis with one h1", () => {
   assert.match(home, /How a department works/);
   assert.match(home, /Live offers/);
   assert.match(home, /Take the AI Assessment/);
-  assert.ok(home.indexOf("<AiAgentsHero />") < home.indexOf("<HeroCarousel />"));
+  assert.ok(home.indexOf("<AiAgentsHero />") < home.indexOf("<OptimusShowcase />"));
+  assert.ok(home.indexOf("<OptimusShowcase />") < home.indexOf("<HeroCarousel />"));
+});
+
+test("homepage Optimus showcase cites the Tesla video without adding an h1", () => {
+  const html = renderToStaticMarkup(createElement(OptimusShowcase));
+  const visible = decode(html).replace(/<[^>]+>/g, " ");
+  const home = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
+
+  assert.equal((html.match(/<h1\b/g) || []).length, 0);
+  assert.match(html, /src="https:\/\/www\.youtube\.com\/embed\/DrNcXgoFv20"/);
+  assert.match(html, /title="Optimus Navigating Around \| Tesla"/);
+  assert.match(html, /loading="lazy"/);
+  assert.match(
+    html,
+    /allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"/,
+  );
+  assert.match(html, /referrerPolicy="strict-origin-when-cross-origin"/);
+  assert.match(html, /allowFullScreen|allowfullscreen/);
+  assert.match(html, /data-pv-vid="vid_optimus-navigating"/);
+  assert.match(html, /aspect-video/);
+  assert.match(visible, /They're not coming, they're here\./);
+  assert.match(
+    visible,
+    /Video: Tesla \(@tesla, Oct 2024\) · Published footage cited for editorial context, not an endorsement of Pragvance\./,
+  );
+  assert.equal(home.includes("<h1"), false);
 });
 
 test("homepage hero pairs the Starship S-43 embed with Mark's statement", () => {
@@ -70,15 +99,17 @@ test("homepage hero pairs the Starship S-43 embed with Mark's statement", () => 
   );
 });
 
-test("homepage Industry Perspective cites both Musk quotes from local portrait", () => {
+test("homepage Industry Perspective cites four Musk quotes from local portrait", () => {
   const html = renderToStaticMarkup(createElement(AiAgentsHero));
   const visible = decode(html);
 
+  assert.equal(INDUSTRY_QUOTES.length, 4);
   for (const item of INDUSTRY_QUOTES) {
     assert.match(visible, new RegExp(item.quote.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     assert.match(visible, new RegExp(item.attribution.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     assert.match(html, new RegExp(`href="${item.sourceHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
   }
+  assert.equal(visible.includes("Grok is the master conductor/navigator"), false);
 
   assert.match(html, /rel="noopener noreferrer"/);
   assert.match(html, /elon-musk-royal-society\.jpg/);

@@ -19,27 +19,28 @@ export default function AiAgentsHero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(9,155,228,0.16),transparent_52%),radial-gradient(ellipse_at_bottom_right,rgba(208,162,86,0.12),transparent_48%)]"
         aria-hidden="true"
       />
-      <div className="section-pad relative mx-auto max-w-6xl py-8 md:py-12">
+      <div className="section-pad relative mx-auto max-w-6xl py-6 md:py-8">
         <div className="max-w-3xl">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--electric-bright)]">
             AI Agents
           </p>
-          <p className="mt-3 text-base font-semibold text-[color:var(--gold-bright)] md:text-lg">
+          <p className="mt-2 text-base font-semibold text-[color:var(--gold-bright)] md:text-lg">
             {SITE.tagline}
           </p>
           <h1
             id="ai-agents-hero-heading"
-            className="mt-4 text-[1.85rem] font-semibold leading-tight tracking-tight text-[color:var(--text)] sm:text-4xl md:text-[2.65rem] md:leading-[1.15]"
+            className="mt-3 text-[1.55rem] font-semibold leading-tight tracking-tight text-[color:var(--text)] sm:text-4xl md:text-[2.5rem] md:leading-[1.12]"
           >
-            Buying traditional software will soon be obsolete.
+            <span className="block">Buying traditional software</span>
+            <span className="block">will soon be obsolete.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
             Developers, AI trainers, and everyday users will direct AI agents now and in the future.
           </p>
-          <CtaButtons className="mt-8" />
+          <CtaButtons className="mt-6" />
         </div>
 
-        <div className="mt-10 grid gap-8 md:mt-12 md:grid-cols-2 md:items-start md:gap-10">
+        <div className="mt-6 grid gap-6 md:mt-8 md:grid-cols-2 md:items-start md:gap-8">
           <div className="min-w-0">
             <h2
               id="starship-heading"
@@ -47,8 +48,8 @@ export default function AiAgentsHero() {
             >
               Starship S-43
             </h2>
-            <div className="mt-4 flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-6">
-              <div className="relative aspect-[9/16] w-[min(100%,220px)] shrink-0 overflow-hidden rounded-xl border border-[color:var(--line)] bg-black shadow-[0_16px_50px_rgba(0,0,0,0.45)] sm:w-[200px] md:w-[220px]">
+            <div className="mt-3 flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:gap-5">
+              <div className="relative aspect-[9/16] w-[min(100%,220px)] shrink-0 overflow-hidden rounded-xl border border-[color:var(--line)] bg-black shadow-[0_16px_50px_rgba(0,0,0,0.45)] sm:w-[200px] md:w-[210px]">
                 <iframe
                   className="absolute inset-0 h-full w-full"
                   src={STARSHIP_EMBED}
@@ -68,65 +69,68 @@ export default function AiAgentsHero() {
           </div>
 
           <aside
-            className="panel min-w-0 p-5 md:p-6"
+            className="panel min-w-0 p-4 md:p-5"
             aria-labelledby="industry-perspective-heading"
           >
-            <p
-              id="industry-perspective-heading"
-              className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]"
-            >
-              Industry Perspective
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-[color:var(--text-muted)]">
-              Editorial citation for industry context. These remarks are not an endorsement of
-              Pragvance.
-            </p>
-
-            <figure className="mt-5">
-              <div className="relative mx-auto aspect-[3/4] w-[148px] overflow-hidden rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-elevated)] sm:w-[168px] md:w-[188px]">
+            <figure className="flex items-start gap-3">
+              <figcaption className="min-w-0 flex-1">
+                <p
+                  id="industry-perspective-heading"
+                  className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]"
+                >
+                  Industry Perspective
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[color:var(--text-muted)]">
+                  Editorial citation for industry context. These remarks are not an endorsement of
+                  Pragvance.
+                </p>
+                <p className="mt-2 text-[11px] leading-relaxed text-[color:var(--text-muted)]">
+                  Photo: The Royal Society / Duncan Hull,{" "}
+                  <a
+                    href={MUSK_PORTRAIT.commonsHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
+                  >
+                    Wikimedia Commons
+                  </a>{" "}
+                  <span className="whitespace-nowrap">
+                    (
+                    <a
+                      href={MUSK_PORTRAIT.licenseHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
+                    >
+                      CC BY-SA 4.0
+                    </a>
+                    )
+                  </span>
+                </p>
+              </figcaption>
+              <div className="relative h-[124px] w-[96px] shrink-0 overflow-hidden rounded-lg border border-[color:var(--line)] bg-[color:var(--bg-elevated)]">
                 <Image
                   src={MUSK_PORTRAIT.src}
                   alt={MUSK_PORTRAIT.alt}
                   fill
-                  sizes="(min-width: 768px) 188px, 168px"
+                  sizes="96px"
                   preload
                   fetchPriority="high"
                   className="object-cover object-top"
                 />
               </div>
-              <figcaption className="mt-3 text-center text-[11px] leading-relaxed text-[color:var(--text-muted)]">
-                Photo: The Royal Society / Duncan Hull,{" "}
-                <a
-                  href={MUSK_PORTRAIT.commonsHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
-                >
-                  Wikimedia Commons
-                </a>{" "}
-                (
-                <a
-                  href={MUSK_PORTRAIT.licenseHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
-                >
-                  CC BY-SA 4.0
-                </a>
-                )
-              </figcaption>
             </figure>
 
-            <div className="mt-5 space-y-5">
+            <div className="mt-3 space-y-2.5">
               {INDUSTRY_QUOTES.map((item) => (
                 <blockquote
                   key={item.sourceHref}
-                  className="border-l-2 border-[color:var(--gold)] pl-4"
+                  className="border-l-2 border-[color:var(--gold)] pl-3"
                 >
-                  <p className="text-sm leading-relaxed text-[color:var(--text)]">
+                  <p className="text-[13px] leading-snug text-[color:var(--text)]">
                     &ldquo;{item.quote}&rdquo;
                   </p>
-                  <footer className="mt-2 text-xs leading-relaxed text-[color:var(--text-muted)]">
+                  <footer className="mt-1 text-[11px] leading-relaxed text-[color:var(--text-muted)]">
                     — {item.attribution} · Source:{" "}
                     <a
                       href={item.sourceHref}

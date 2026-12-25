@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AiAgentsHero from "@/components/AiAgentsHero";
+import OptimusShowcase from "@/components/OptimusShowcase";
 import GrokBotNote from "@/components/GrokBotNote";
 import CtaButtons from "@/components/CtaButtons";
 import Faq from "@/components/Faq";
@@ -13,6 +14,8 @@ export default function HomePage() {
   return (
     <>
       <AiAgentsHero />
+
+      <OptimusShowcase />
 
       {/* AI Workforce carousel (components/HeroCarousel.tsx) */}
       <section className="relative overflow-hidden bg-[#030b15]" aria-label="AI Workforce">

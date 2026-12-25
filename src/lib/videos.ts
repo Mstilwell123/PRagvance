@@ -19,6 +19,13 @@ export const VIDEOS: readonly VideoRecord[] = [
     url: "https://www.youtube.com/watch?v=DpK7YjT7sKg",
     postedAt: "2026-12-23",
   },
+  {
+    id: "vid_optimus-navigating",
+    title: "Optimus Navigating Around | Tesla",
+    platform: "youtube",
+    url: "https://www.youtube.com/watch?v=DrNcXgoFv20",
+    postedAt: "2024-10-18",
+  },
 ];
 
 const PLATFORM_RE = /^[a-z0-9][a-z0-9-]{0,40}$/;
