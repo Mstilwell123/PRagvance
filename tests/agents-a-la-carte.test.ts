@@ -210,9 +210,9 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   assert.match(html, /Get your time back from managing your AI team/);
   assert.match(html, /Look and sound professional on every OBS Studio recording/);
   assert.match(html, /first-slice brief/);
-  assert.match(html, /Your all-in-one AI video studio/);
+  assert.match(html, /From raw screen recording to finished video in minutes/);
+  assert.match(html, /Detail page link/);
   assert.match(html, /publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos/);
-  assert.match(html, /Start with MediaBot solo on day one/);
   assert.equal(html.includes("Role to be decided"), false);
   assert.equal(html.includes("Monday brief"), false);
   assert.equal(html.includes("Coming Soon"), false);
@@ -234,7 +234,8 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   for (const name of REMOVED) {
     assert.equal(html.includes(name), false, name);
   }
-  assert.equal((html.match(/View this agent/g) || []).length, 20);
+  assert.equal((html.match(/View this agent/g) || []).length, 19);
+  assert.equal((html.match(/Detail page link/g) || []).length, 1);
 });
 
 function extractAgentCards(html: string): string[] {
@@ -294,7 +295,16 @@ test("each hub card stretches one link over the card and the checkbox does not n
     const linkClose = card.indexOf("</a>", linkAt);
     const buttonAt = card.indexOf("<button");
     assert.ok(buttonAt < linkOpen || buttonAt > linkClose, `${agent.slug} checkbox is outside the link`);
-    assert.match(card, new RegExp(`<a\\b[^>]*href="${href}"[^>]*>\\s*View this agent\\s*</a>`));
+    const detailLabel = agent.slug === "news-curator" ? "Detail page link" : "View this agent";
+    if (agent.slug === "news-curator") {
+      assert.match(card, new RegExp(`<a\\b[^>]*href="${href}"[^>]*>\\s*${detailLabel}`));
+      assert.match(card, /rounded-full/);
+      assert.match(card, /From raw screen recording to finished video in minutes/);
+      assert.equal(card.includes("publish-ready YouTube Shorts"), false);
+      assert.equal(card.includes("View this agent"), false);
+    } else {
+      assert.match(card, new RegExp(`<a\\b[^>]*href="${href}"[^>]*>\\s*${detailLabel}\\s*</a>`));
+    }
     assert.match(card, /\brelative z-20 mt-auto\b/);
   }
   const css = readFileSync("src/app/globals.css", "utf8");
@@ -564,6 +574,8 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(vidbot.includes("stripe.com"), false);
   assert.equal(vidbot.includes("Week-1"), false);
   assert.equal(vidbot.includes("An OBS Studio how-to helper."), false);
+  assert.match(vidbot, /Your path from one kit to a full AI department/);
+  assert.equal(vidbot.includes("full AI media department"), false);
   assert.match(vidbot, /Get the \$99 kit/);
   assert.match(vidbot, /Book the \$199 live setup call/);
   assert.equal(vidbot.includes("checkout not open"), false);
@@ -590,6 +602,8 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(news.includes("The MediaBot role is still being decided"), false);
   assert.equal(news.includes("the same $99 kit terms apply"), false);
   assert.match(news, /Put MediaBot to work on your marketing and sales/);
+  assert.match(news, /Your path from one kit to a full AI media department/);
+  assert.equal(news.includes("Your path from one kit to a full AI department"), false);
   assert.equal(draftLabelCount(news), 0);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);

@@ -144,7 +144,7 @@ export type Agent = {
   summary: string;
   /** Shorter card line when `summary` does not fit in two lines. Detail pages keep `summary`. */
   cardBlurb?: string;
-  /** Longer storefront description shown on the kit card under the name. */
+  /** Longer storefront description shown on the kit detail page. */
   cardDescription?: string;
   /** Outcome bullets for the detail page. Omitted when no public summary exists. */
   outcomes?: readonly string[];
@@ -164,6 +164,8 @@ export type Agent = {
   parent?: string;
   /** Short buyer note (a softening caveat or a setup requirement). */
   note?: string;
+  /** Offer-ladder eyebrow. Defaults to the shared "full AI department" line. */
+  offerPathLabel?: string;
   /**
    * Optional face photo: a 512×512 transparent PNG served from
    * /agents/faces/<slug>.png. Omit to keep the drawn illustration.
@@ -497,7 +499,7 @@ const AGENT_ROSTER: readonly Agent[] = [
     summary:
       "Your all-in-one AI video studio — from live OBS Studio recording to clipped, motion-polished vertical shorts, ready for your approval.",
     cardBlurb:
-      "Your all-in-one AI video studio — from live OBS Studio recording to clipped, motion-polished vertical shorts, ready for your approval.",
+      "From raw screen recording to finished video in minutes — live coaching, vertical clips, and motion graphics, all drafts-only.",
     cardDescription:
       "MediaBot turns raw screen recordings, talking-head takes, briefs, or product links into publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos. It coaches you live through OBS Studio setup and mic checks, keeps private info off screen, finds the best 30–45 second moments, formats 9:16 vertical cuts, and finishes every clip with animated hooks, motion titles, transitions, charts, and scene-by-scene captions — showing visual contact sheets so you can approve every cut in seconds. Start with MediaBot solo on day one, and let it direct your specialist video bots as you scale.",
     outcomesHeading: "What MediaBot Does",
@@ -536,6 +538,7 @@ const AGENT_ROSTER: readonly Agent[] = [
       "Built to start solo and scale: Handles the entire video pipeline on its own on day one, and directs specialist bots (scripting, footage watching, clipping, motion graphics, captions) when you grow into a full AI media department.",
     ],
     note: "Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes your recordings without your explicit yes.",
+    offerPathLabel: "Your path from one kit to a full AI media department",
   },
 ];
 
