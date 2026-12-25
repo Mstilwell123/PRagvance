@@ -1,5 +1,5 @@
 // Marketing videos. Inbound links use utm_source=<platform>&utm_medium=video&utm_content=<id>.
-// Audited with the site source: no video iframe, <video>, or hosted-video URL is embedded.
+// Audited with the site source: every video iframe, <video>, or hosted-video URL must be registered.
 // Add a row here when a video is embedded or linked, and set data-pv-vid on that element.
 import { VID_RE } from "./attribution";
 
@@ -11,7 +11,15 @@ export type VideoRecord = {
   postedAt: string;
 };
 
-export const VIDEOS: readonly VideoRecord[] = [];
+export const VIDEOS: readonly VideoRecord[] = [
+  {
+    id: "vid_starship-s43",
+    title: "Incredible footage of Starship S43 being caught by the Mechazilla chopsticks!",
+    platform: "youtube",
+    url: "https://www.youtube.com/watch?v=DpK7YjT7sKg",
+    postedAt: "2026-12-23",
+  },
+];
 
 const PLATFORM_RE = /^[a-z0-9][a-z0-9-]{0,40}$/;
 

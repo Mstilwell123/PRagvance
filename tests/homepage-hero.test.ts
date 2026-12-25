@@ -41,6 +41,33 @@ test("homepage hero presents the AI agents thesis with one h1", () => {
   assert.match(home, /How a department works/);
   assert.match(home, /Live offers/);
   assert.match(home, /Take the AI Assessment/);
+  assert.ok(home.indexOf("<AiAgentsHero />") < home.indexOf("<HeroCarousel />"));
+});
+
+test("homepage hero pairs the Starship S-43 embed with Mark's statement", () => {
+  const html = renderToStaticMarkup(createElement(AiAgentsHero));
+  const visible = decode(html);
+
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.match(html, /<h2\b[^>]*>\s*Starship S-43\s*<\/h2>/);
+  assert.match(html, /src="https:\/\/www\.youtube\.com\/embed\/DpK7YjT7sKg"/);
+  assert.match(
+    html,
+    /title="Incredible footage of Starship S43 being caught by the Mechazilla chopsticks!"/,
+  );
+  assert.match(html, /loading="lazy"/);
+  assert.match(
+    html,
+    /allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"/,
+  );
+  assert.match(html, /referrerPolicy="strict-origin-when-cross-origin"/);
+  assert.match(html, /allowFullScreen|allowfullscreen/);
+  assert.match(html, /data-pv-vid="vid_starship-s43"/);
+  assert.match(html, /aspect-\[9\/16\]/);
+  assert.match(
+    visible,
+    /SpaceX\. We do hard stuff\. This is Starship S-43 — Mechazilla caught it\. Same company building with GrokBot's AI development tools\./,
+  );
 });
 
 test("homepage Industry Perspective cites both Musk quotes from local portrait", () => {
