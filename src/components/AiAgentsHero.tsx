@@ -85,25 +85,48 @@ export default function AiAgentsHero() {
             className="panel order-1 min-w-0 p-5 md:p-6 lg:order-2"
             aria-labelledby="industry-perspective-heading"
           >
-            <figure className="text-center">
-              <p
-                id="industry-perspective-heading"
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]"
-              >
-                Industry Perspective
-              </p>
-              <div className="relative mx-auto mt-4 h-[156px] w-[120px] overflow-hidden rounded-xl border border-[color:var(--line)] bg-[color:var(--bg-elevated)]">
+            <p
+              id="industry-perspective-heading"
+              className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]"
+            >
+              Industry Perspective
+            </p>
+
+            <div className="mt-4 space-y-4">
+              {INDUSTRY_QUOTES.map((item) => (
+                <blockquote
+                  key={item.sourceHref}
+                  className="border-l-2 border-[color:var(--gold)] pl-3.5"
+                >
+                  <p className="text-sm leading-relaxed text-[color:var(--text)]">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                  <footer className="mt-1.5 text-xs leading-relaxed text-[color:var(--text-muted)]">
+                    — {item.attribution} · Source:{" "}
+                    <a
+                      href={item.sourceHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
+                    >
+                      {item.sourceLabel}
+                    </a>
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+
+            <figure className="mt-5 flex items-center gap-3 border-t border-[color:var(--line)] pt-4">
+              <div className="relative h-[88px] w-[72px] shrink-0 overflow-hidden rounded-lg border border-[color:var(--line)] bg-[color:var(--bg-elevated)]">
                 <Image
                   src={MUSK_PORTRAIT.src}
                   alt={MUSK_PORTRAIT.alt}
                   fill
-                  sizes="120px"
-                  preload
-                  fetchPriority="high"
+                  sizes="72px"
                   className="object-cover object-top"
                 />
               </div>
-              <figcaption className="mx-auto mt-3 max-w-md">
+              <figcaption className="min-w-0">
                 <p className="text-xs leading-relaxed text-[color:var(--text-muted)]">
                   Editorial citation for industry context. These remarks are not an endorsement of
                   Pragvance.
@@ -133,30 +156,6 @@ export default function AiAgentsHero() {
                 </p>
               </figcaption>
             </figure>
-
-            <div className="mt-5 space-y-4">
-              {INDUSTRY_QUOTES.map((item) => (
-                <blockquote
-                  key={item.sourceHref}
-                  className="border-l-2 border-[color:var(--gold)] pl-3.5"
-                >
-                  <p className="text-sm leading-relaxed text-[color:var(--text)]">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                  <footer className="mt-1.5 text-xs leading-relaxed text-[color:var(--text-muted)]">
-                    — {item.attribution} · Source:{" "}
-                    <a
-                      href={item.sourceHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
-                    >
-                      {item.sourceLabel}
-                    </a>
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
           </aside>
 
           <div className="order-3 min-w-0">

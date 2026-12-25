@@ -142,6 +142,10 @@ test("homepage Industry Perspective cites four Musk quotes from local portrait",
   assert.match(html, /rel="noopener noreferrer"/);
   assert.match(html, /elon-musk-royal-society\.jpg/);
   assert.match(html, /%2Fimages%2Felon-musk-royal-society\.jpg|\/images\/elon-musk-royal-society\.jpg/);
+  assert.ok(visible.indexOf("Industry Perspective") < visible.indexOf(INDUSTRY_QUOTES[0].quote));
+  assert.ok(visible.indexOf(INDUSTRY_QUOTES[3].quote) < visible.indexOf("Photo: The Royal Society / Duncan Hull,"));
+  assert.ok(html.indexOf(INDUSTRY_QUOTES[3].sourceHref) < html.indexOf("elon-musk-royal-society.jpg"));
+  assert.match(html, /h-\[88px\] w-\[72px\]/);
   assert.equal(html.includes("upload.wikimedia.org"), false);
   assert.match(visible, /Photo: The Royal Society \/ Duncan Hull,/);
   assert.match(html, /Wikimedia Commons/);
