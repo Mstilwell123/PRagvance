@@ -15,9 +15,6 @@ export type ShowcaseApp = {
   hideName?: boolean;
   /** The card stays one link. Do not paint the visible Start Here label. */
   hideCta?: boolean;
-  /** Optional Whop checkout beside the product site. */
-  checkoutUrl?: string;
-  checkoutLabel?: string;
 };
 
 /** Business-to-business cards, in display order. */
@@ -62,9 +59,7 @@ export const B2C_APPS: ShowcaseApp[] = [
     name: "My Briefing",
     url: "https://mybriefing.us/",
     logo: "/apps/mybriefing.png",
-    description: "My Briefing turns one spoken thought into an organized day. Subscribe for $30/mo.",
-    checkoutUrl: WHOP_CHECKOUT.myBriefing,
-    checkoutLabel: "Subscribe $30/mo",
+    description: "My Briefing turns one spoken thought into an organized day.",
   },
   {
     name: "VoiceTalk.app",

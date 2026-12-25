@@ -30,7 +30,7 @@ function accessibleName(app: ShowcaseApp): string | undefined {
 
 function AppCard({ app }: { app: ShowcaseApp }) {
   const lockup = Boolean(app.still);
-  const card = (
+  return (
     <a
       href={app.url}
       target="_blank"
@@ -82,20 +82,6 @@ function AppCard({ app }: { app: ShowcaseApp }) {
         </span>
       )}
     </a>
-  );
-  if (!app.checkoutUrl) return card;
-  return (
-    <div className="flex h-full flex-col gap-2">
-      {card}
-      <a
-        href={app.checkoutUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex min-h-11 items-center justify-center rounded-full bg-[color:var(--gold)] px-4 py-2 text-center text-sm font-semibold text-[#08111d] transition hover:bg-[color:var(--gold-bright)]"
-      >
-        {app.checkoutLabel ?? "Subscribe"}
-      </a>
-    </div>
   );
 }
 
