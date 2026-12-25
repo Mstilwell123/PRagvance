@@ -31,10 +31,19 @@ export default function AiAgentsHero() {
       />
       <div className="section-pad relative mx-auto max-w-7xl py-7 md:py-9">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--electric-bright)]">
-            AI Agents
+          <p className="flex items-center justify-center gap-2 text-lg font-semibold tracking-tight text-[color:var(--text)] md:text-xl">
+            <img
+              src="/brand/pragvance-mark.webp"
+              alt=""
+              width={209}
+              height={160}
+              decoding="async"
+              className="h-8 w-auto shrink-0"
+              style={{ height: 32, width: "auto" }}
+            />
+            {SITE.name}
           </p>
-          <p className="mt-2 text-base font-semibold text-[color:var(--gold-bright)] md:text-lg">
+          <p className="mt-3 text-base font-semibold text-[color:var(--gold-bright)] md:text-lg">
             {SITE.tagline}
           </p>
           <h1

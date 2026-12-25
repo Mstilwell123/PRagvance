@@ -32,6 +32,10 @@ test("homepage hero presents the AI agents thesis with one h1", () => {
     /Developers, AI trainers, and everyday users will direct AI agents now and in the future/,
   );
   assert.match(visible, new RegExp(SITE.tagline.replaceAll(".", "\\.")));
+  assert.equal(html.includes(">AI Agents<"), false);
+  assert.match(html, /src="\/brand\/pragvance-mark\.webp"/);
+  assert.match(visible, /Pragvance/);
+  assert.ok(html.indexOf("pragvance-mark.webp") < html.indexOf(SITE.tagline));
   assert.match(html, /Industry Perspective/);
   assert.match(visible, /not an endorsement of Pragvance/);
   assert.match(html, /<figure\b/);
