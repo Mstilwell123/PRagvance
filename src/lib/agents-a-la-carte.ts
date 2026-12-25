@@ -14,8 +14,9 @@
  *
  * Eighteen of the twenty kits have a public summary. App Builder has no
  * summary in that set, so it keeps its existing verified one-line blurb.
- * News Curator stays role-pending. Page titles stay on the roster names;
- * public-summary name differences are reported to Mark, not renamed here.
+ * MediaBot uses the Dec 25, 2026 storefront copy pack. Page titles stay on
+ * the roster names; public-summary name differences are reported to Mark,
+ * not renamed here.
  *
  * Removed (do not include): Hack Bot, AI Video Producer, Business Skills,
  * AppNanny. Old slugs redirect; see RETIRED_SLUG_REDIRECTS.
@@ -143,8 +144,14 @@ export type Agent = {
   summary: string;
   /** Shorter card line when `summary` does not fit in two lines. Detail pages keep `summary`. */
   cardBlurb?: string;
+  /** Longer storefront description shown on the kit card under the name. */
+  cardDescription?: string;
   /** Outcome bullets for the detail page. Omitted when no public summary exists. */
   outcomes?: readonly string[];
+  /** Detail-page heading for outcomes. Defaults to "What you get". */
+  outcomesHeading?: string;
+  /** Outcome bullets with a bold lead-in. When set, the detail page uses these. */
+  outcomeDetails?: readonly { readonly title: string; readonly body: string }[];
   /** "Who it's for" line for the detail page. */
   audience?: string;
   /** Ladder and hub grouping. */
@@ -483,13 +490,52 @@ const AGENT_ROSTER: readonly Agent[] = [
     audience: "Grok Bot users who want dependable helpers without learning to design them.",
   },
   {
-    // Role pending. Do not invent a job or reuse the old curator blurb. No public summary in the 18.
     slug: "news-curator",
     title: "MediaBot",
-    status: "role-pending",
-    tier: "pending",
-    summary: "Turn your business news into a short, branded video update.",
-    cardBlurb: "Turn your business news into a short, branded video update.",
+    status: "draft",
+    tier: "growth",
+    summary:
+      "Your all-in-one AI video studio — from live OBS Studio recording to clipped, motion-polished vertical shorts, ready for your approval.",
+    cardBlurb:
+      "Your all-in-one AI video studio — from live OBS Studio recording to clipped, motion-polished vertical shorts, ready for your approval.",
+    cardDescription:
+      "MediaBot turns raw screen recordings, talking-head takes, briefs, or product links into publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos. It coaches you live through OBS Studio setup and mic checks, keeps private info off screen, finds the best 30–45 second moments, formats 9:16 vertical cuts, and finishes every clip with animated hooks, motion titles, transitions, charts, and scene-by-scene captions — showing visual contact sheets so you can approve every cut in seconds. Start with MediaBot solo on day one, and let it direct your specialist video bots as you scale.",
+    outcomesHeading: "What MediaBot Does",
+    outcomeDetails: [
+      {
+        title: "Live OBS Studio coaching & crash-proof recording",
+        body: "Walks you one step at a time through scenes, sources, 1080p camera framing, and a 10-second mic check (RNNoise, Compressor, Limiter), saving crash-proof .mkv takes in one date-sorted folder and remuxing to MP4 on demand — never deleting raw footage.",
+      },
+      {
+        title: "Screen privacy guardrails",
+        body: "Checks before you hit record and before every handoff so API keys, passwords, emails, phone numbers, client names, or private dashboards never appear on screen or in captions.",
+      },
+      {
+        title: "Raw footage to best vertical clips",
+        body: "Reviews recordings with timestamped highlights, identifies the strongest 30–45 second hooks, and guides 9:16 vertical framing and transcript trimming (including Opus Clip Pro workflows) so screen demos stay crisp on a phone.",
+      },
+      {
+        title: "Motion graphics, animated titles & editable captions",
+        body: "Finishes clips with HyperFrames motion graphics — animated hooks, lower thirds, transitions, animated charts, and scene-by-scene captions — plus contact sheets and key-frame previews so you can iterate visually without touching a timeline.",
+      },
+      {
+        title: "Non-destructive versions & optional studio stack",
+        body: "Works on project copies and saves every revision as a new file. Supports your brand kit (logo, colors, fonts) and optional connectors for Google Drive, Figma, HyperFrames, and HeyGen presenter videos.",
+      },
+      {
+        title: "Built to start solo and scale",
+        body: "Handles the entire video pipeline on its own on day one, and directs specialist bots (scripting, footage watching, clipping, motion graphics, captions) when you grow into a full AI media department.",
+      },
+    ],
+    outcomes: [
+      "Live OBS Studio coaching & crash-proof recording: Walks you one step at a time through scenes, sources, 1080p camera framing, and a 10-second mic check (RNNoise, Compressor, Limiter), saving crash-proof .mkv takes in one date-sorted folder and remuxing to MP4 on demand — never deleting raw footage.",
+      "Screen privacy guardrails: Checks before you hit record and before every handoff so API keys, passwords, emails, phone numbers, client names, or private dashboards never appear on screen or in captions.",
+      "Raw footage to best vertical clips: Reviews recordings with timestamped highlights, identifies the strongest 30–45 second hooks, and guides 9:16 vertical framing and transcript trimming (including Opus Clip Pro workflows) so screen demos stay crisp on a phone.",
+      "Motion graphics, animated titles & editable captions: Finishes clips with HyperFrames motion graphics — animated hooks, lower thirds, transitions, animated charts, and scene-by-scene captions — plus contact sheets and key-frame previews so you can iterate visually without touching a timeline.",
+      "Non-destructive versions & optional studio stack: Works on project copies and saves every revision as a new file. Supports your brand kit (logo, colors, fonts) and optional connectors for Google Drive, Figma, HyperFrames, and HeyGen presenter videos.",
+      "Built to start solo and scale: Handles the entire video pipeline on its own on day one, and directs specialist bots (scripting, footage watching, clipping, motion graphics, captions) when you grow into a full AI media department.",
+    ],
+    note: "Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes your recordings without your explicit yes.",
   },
 ];
 
@@ -531,6 +577,10 @@ export function statusLabel(status: AgentStatus): string {
   if (status === "verified") return "Description verified";
   if (status === "role-pending") return "Role to be decided";
   return DRAFT_APPROVAL_LABEL;
+}
+
+export function agentSeoDescription(agent: Agent): string {
+  return agent.cardDescription ?? agent.summary;
 }
 
 export function agentInquiry(agent: Agent): { note: string; message: string } {

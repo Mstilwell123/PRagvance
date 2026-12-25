@@ -63,11 +63,16 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
               <h1 className="mt-2 text-3xl font-semibold text-[color:var(--text)] md:text-5xl">
                 {agent.title}
               </h1>
+              {agent.cardDescription ? (
+                <p className="mt-3 text-base font-medium leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+                  {agent.summary}
+                </p>
+              ) : null}
             </div>
           </header>
 
           <p className="mt-10 text-xl font-semibold leading-relaxed text-[color:var(--text)] md:text-2xl">
-            {agent.summary}
+            {agent.cardDescription ?? agent.summary}
           </p>
           {agent.audience ? (
             <p className="mt-4 leading-relaxed text-[color:var(--text-muted)]">
@@ -84,27 +89,46 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
             </a>
           </div>
 
-          {agent.outcomes && agent.outcomes.length > 0 ? (
+          {(agent.outcomeDetails && agent.outcomeDetails.length > 0) ||
+          (agent.outcomes && agent.outcomes.length > 0) ? (
             <section className="mt-14" aria-labelledby="outcomes-heading">
               <h2
                 id="outcomes-heading"
                 className="text-2xl font-semibold text-[color:var(--text)]"
               >
-                What you get
+                {agent.outcomesHeading ?? "What you get"}
               </h2>
               <ul className="mt-6 space-y-3">
-                {agent.outcomes.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-3 leading-relaxed text-[color:var(--text-muted)]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[color:var(--gold)]"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
+                {agent.outcomeDetails && agent.outcomeDetails.length > 0
+                  ? agent.outcomeDetails.map((item) => (
+                      <li
+                        key={item.title}
+                        className="flex gap-3 leading-relaxed text-[color:var(--text-muted)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[color:var(--gold)]"
+                        />
+                        <span>
+                          <span className="font-semibold text-[color:var(--text)]">
+                            {item.title}:
+                          </span>{" "}
+                          {item.body}
+                        </span>
+                      </li>
+                    ))
+                  : agent.outcomes?.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-3 leading-relaxed text-[color:var(--text-muted)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[color:var(--gold)]"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
               </ul>
             </section>
           ) : null}

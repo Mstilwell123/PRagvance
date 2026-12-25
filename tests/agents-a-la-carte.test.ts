@@ -45,7 +45,7 @@ const ROSTER = [
   ["subscript", "Subscript", "draft"],
   ["tiktokbot", "TikTokBot", "draft"],
   ["bot-builder", "Bot Builder", "draft"],
-  ["news-curator", "MediaBot", "role-pending"],
+  ["news-curator", "MediaBot", "draft"],
 ] as const;
 
 const REMOVED = ["Hack Bot", "AI Video Producer", "Business Skills", "AppNanny"];
@@ -210,7 +210,9 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   assert.match(html, /Get your time back from managing your AI team/);
   assert.match(html, /Look and sound professional on every OBS Studio recording/);
   assert.match(html, /first-slice brief/);
-  assert.match(html, /Turn your business news into a short, branded video update/);
+  assert.match(html, /Your all-in-one AI video studio/);
+  assert.match(html, /publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos/);
+  assert.match(html, /Start with MediaBot solo on day one/);
   assert.equal(html.includes("Role to be decided"), false);
   assert.equal(html.includes("Monday brief"), false);
   assert.equal(html.includes("Coming Soon"), false);
@@ -513,13 +515,12 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   const tierOf = (slug: string) => AGENTS.find((agent) => agent.slug === slug)?.tier;
   for (const slug of ["chief-of-staff", "coo", "board-admin", "work-tracker"]) assert.equal(tierOf(slug), "coordination", slug);
   for (const slug of ["app-builder", "website-builder", "bot-builder"]) assert.equal(tierOf(slug), "builder", slug);
-  for (const slug of ["sales-manager", "chief-revenue-officer", "social-bot", "content-marketer", "tiktokbot"]) assert.equal(tierOf(slug), "growth", slug);
+  for (const slug of ["sales-manager", "chief-revenue-officer", "social-bot", "content-marketer", "tiktokbot", "news-curator"]) assert.equal(tierOf(slug), "growth", slug);
   for (const slug of ["research-desk", "opportunity-analyst", "product-judge", "taskmaster", "filing-clerk", "subscript", "vidbot"]) assert.equal(tierOf(slug), "specialist", slug);
-  assert.equal(tierOf("news-curator"), "pending");
   assert.equal(AGENTS[0].summary.includes("first-slice brief"), true);
   assert.equal(Boolean(AGENTS[0].outcomes), false);
-  assert.equal(Boolean(AGENTS[19].outcomes), false);
-  assert.equal(AGENTS.filter((agent) => agent.outcomes && agent.outcomes.length > 0).length, 18);
+  assert.equal(Boolean(AGENTS[19].outcomes), true);
+  assert.equal(AGENTS.filter((agent) => agent.outcomes && agent.outcomes.length > 0).length, 19);
   assert.equal(AGENTS.find((agent) => agent.slug === "bot-builder")?.summary.includes("Agent Architect"), false);
   assert.equal(AGENTS.find((agent) => agent.slug === "social-bot")?.title, "Social Bot");
   assert.equal(AGENTS.find((agent) => agent.slug === "subscript")?.title, "Subscript");
@@ -530,13 +531,13 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS.find((agent) => agent.slug === "subscript")?.status, "draft");
   assert.equal(AGENTS.find((agent) => agent.slug === "tiktokbot")?.status, "draft");
   assert.equal(AGENTS[0].status, "draft");
-  assert.equal(AGENTS[19].status, "role-pending");
+  assert.equal(AGENTS[19].status, "draft");
   assert.equal(AGENTS.find((agent) => agent.slug === "chief-of-staff")?.parent, undefined);
   assert.equal(AGENTS.find((agent) => agent.slug === "coo")?.parent, "chief-of-staff");
   assert.equal(AGENTS.find((agent) => agent.slug === "bot-builder")?.parent, "chief-of-staff");
   assert.equal(AGENTS.find((agent) => agent.slug === "opportunity-analyst")?.parent, "chief-of-staff");
   assert.equal(AGENTS.filter((agent) => agent.parent).length, 3);
-  assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 19);
+  assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 20);
   assert.deepEqual(
     generateStaticParams().map((item) => item.slug),
     ROSTER.map((row) => row[0]),
@@ -572,15 +573,37 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   );
   assert.match(news, /MediaBot/);
   assert.equal(news.includes("News Curator"), false);
-  assert.match(news, /Turn your business news into a short, branded video update/);
+  assert.equal((news.match(/<h1\b/g) || []).length, 1);
+  assert.match(news, /<h1\b[^>]*>\s*MediaBot\s*<\/h1>/);
+  assert.match(news, /Your all-in-one AI video studio/);
+  assert.match(news, /publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos/);
+  assert.match(news, /<h2\b[^>]*>\s*What MediaBot Does\s*<\/h2>/);
+  assert.match(news, /Live OBS Studio coaching &amp; crash-proof recording/);
+  assert.match(news, /Screen privacy guardrails/);
+  assert.match(news, /Raw footage to best vertical clips/);
+  assert.match(news, /Motion graphics, animated titles &amp; editable captions/);
+  assert.match(news, /Non-destructive versions &amp; optional studio stack/);
+  assert.match(news, /Built to start solo and scale/);
+  assert.match(news, /Drafts and review-ready MP4s only/);
+  assert.match(news, /never publishes, spends credits, uploads files, or deletes your recordings without your explicit yes/);
+  assert.equal(news.includes("Turn your business news into a short, branded video update"), false);
   assert.equal(news.includes("The MediaBot role is still being decided"), false);
   assert.equal(news.includes("the same $99 kit terms apply"), false);
-  assert.match(news, /The membership is open now, whatever kit you start with/);
-  assert.match(news, /Done-for-You is open now, whatever kit you start with/);
+  assert.match(news, /Put MediaBot to work on your marketing and sales/);
   assert.equal(draftLabelCount(news), 0);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);
   assert.equal(news.includes("Week-1"), false);
+
+  const mediaMeta = await generateMetadata({ params: Promise.resolve({ slug: "news-curator" }) });
+  assert.equal(
+    mediaMeta.title && typeof mediaMeta.title === "object" && "absolute" in mediaMeta.title
+      ? mediaMeta.title.absolute
+      : mediaMeta.title,
+    "MediaBot | Agents a la Carte",
+  );
+  assert.match(String(mediaMeta.description), /publish-ready YouTube Shorts/);
+  assert.equal(mediaMeta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/news-curator");
 
   const app = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "app-builder" }) }),
@@ -740,7 +763,10 @@ test("retired slugs redirect, and public copy stays commercially safe", () => {
 
   const llms = readFileSync("public/llms.txt", "utf8");
   assert.match(llms, /www\.pragvance\.ai\/agents-a-la-carte/);
+  assert.match(llms, /MediaBot: Your all-in-one AI video studio/);
+  assert.match(llms, /agents-a-la-carte\/news-curator/);
   assert.equal(llms.includes("Coming Soon"), false);
+  assert.match(llms, /Practical AI\. Built to advance your business\./);
   assert.equal(statusLabel("draft"), DRAFT_APPROVAL_LABEL);
   assert.equal(statusLabel("role-pending"), "Role to be decided");
 });

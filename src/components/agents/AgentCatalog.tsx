@@ -26,16 +26,22 @@ function AgentKitCard({
   selected,
   onToggle,
   root = false,
+  stretch = false,
 }: {
   agent: Agent;
   selected: boolean;
   onToggle: (slug: string) => void;
   root?: boolean;
+  stretch?: boolean;
 }) {
   return (
     <div
       data-agent-card=""
-      className={`panel relative flex h-[219px] w-[233px] max-w-full cursor-pointer flex-col overflow-hidden p-3 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[color:var(--gold)] hover:shadow-[0_10px_28px_rgba(208,162,86,0.28)] focus-within:border-[color:var(--gold)] focus-within:shadow-[0_10px_28px_rgba(208,162,86,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none md:w-[226px] ${
+      className={`panel relative flex w-[233px] max-w-full cursor-pointer flex-col p-3 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[color:var(--gold)] hover:shadow-[0_10px_28px_rgba(208,162,86,0.28)] focus-within:border-[color:var(--gold)] focus-within:shadow-[0_10px_28px_rgba(208,162,86,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none md:w-[226px] ${
+        stretch || agent.cardDescription
+          ? "h-auto min-h-[219px] md:h-full"
+          : "h-[219px]"
+      } ${agent.cardDescription ? "overflow-visible" : "overflow-hidden"} ${
         root ? "gold-glow border-[color:var(--gold)]" : ""
       }`}
     >
@@ -64,9 +70,14 @@ function AgentKitCard({
           {agent.title}
         </Link>
       </h4>
-      <p data-card-blurb="" className="mt-1 text-xs leading-snug text-[color:var(--text-muted)]">
+      <p data-card-blurb="" className="mt-1 break-words text-xs leading-snug text-[color:var(--text-muted)]">
         {agent.cardBlurb ?? agent.summary}
       </p>
+      {agent.cardDescription ? (
+        <p data-card-description="" className="mt-2 break-words text-xs leading-snug text-[color:var(--text-muted)]">
+          {agent.cardDescription}
+        </p>
+      ) : null}
       <Link
         href={agentPath(agent.slug)}
         className="relative z-20 mt-auto inline-flex pt-3 text-xs font-semibold text-[color:var(--electric-bright)]"
@@ -234,10 +245,15 @@ export default function AgentCatalog() {
             <p className="mt-1 max-w-xl text-sm text-[color:var(--text-muted)] md:mx-auto md:text-center">
               Not assigned to a branch.
             </p>
-            <ul className="mt-4 flex flex-col items-stretch gap-4 md:flex-row md:flex-wrap md:justify-center md:gap-6">
+            <ul className="mt-4 flex flex-col items-stretch gap-4 md:flex-row md:flex-wrap md:items-stretch md:justify-center md:gap-6">
               {more.map((agent) => (
-                <li key={agent.slug} id={agent.slug}>
-                  <AgentKitCard agent={agent} selected={selectedSet.has(agent.slug)} onToggle={toggle} />
+                <li key={agent.slug} id={agent.slug} className="flex">
+                  <AgentKitCard
+                    agent={agent}
+                    selected={selectedSet.has(agent.slug)}
+                    onToggle={toggle}
+                    stretch
+                  />
                 </li>
               ))}
             </ul>
