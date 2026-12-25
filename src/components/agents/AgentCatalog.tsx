@@ -32,7 +32,6 @@ function AgentKitCard({
   onToggle: (slug: string) => void;
   root?: boolean;
 }) {
-  const detailLabel = agent.slug === "news-curator" ? "Detail page link" : "View this agent";
   return (
     <div
       data-agent-card=""
@@ -67,26 +66,18 @@ function AgentKitCard({
       </h4>
       <p
         data-card-blurb=""
-        className={`break-words ${
-          agent.slug === "news-curator"
-            ? "mt-1 text-[11px] font-medium leading-[1.3] text-[color:var(--text)]"
-            : "mt-1 text-xs leading-snug text-[color:var(--text-muted)]"
-        }`}
+        className="mt-1 break-words text-[11px] font-medium leading-[1.3] text-[color:var(--text)]"
       >
         {agent.cardBlurb ?? agent.summary}
       </p>
       <Link
         href={agentPath(agent.slug)}
-        data-detail-page-link={agent.slug === "news-curator" ? "" : undefined}
+        data-detail-page-link=""
         onClick={(event) => event.stopPropagation()}
-        className={
-          agent.slug === "news-curator"
-            ? "relative z-20 mt-auto inline-flex min-h-6 w-fit items-center gap-1 rounded-full border border-[color:var(--electric)] bg-[rgba(9,155,228,0.18)] px-2.5 py-0.5 text-[11px] font-semibold text-[color:var(--electric-bright)] transition hover:border-[color:var(--electric-bright)] hover:bg-[color:var(--electric)] hover:text-[#08111d] focus-visible:border-[color:var(--electric-bright)]"
-            : "relative z-20 mt-auto inline-flex pt-3 text-xs font-semibold text-[color:var(--electric-bright)]"
-        }
+        className="relative z-20 mt-auto inline-flex min-h-6 w-fit items-center gap-1 rounded-full border border-[color:var(--electric)] bg-[rgba(9,155,228,0.18)] px-2.5 py-0.5 text-[11px] font-semibold text-[color:var(--electric-bright)] transition hover:border-[color:var(--electric-bright)] hover:bg-[color:var(--electric)] hover:text-[#08111d] focus-visible:border-[color:var(--electric-bright)]"
       >
-        {detailLabel}
-        {agent.slug === "news-curator" ? <span aria-hidden="true">→</span> : null}
+        Detail page link
+        <span aria-hidden="true">→</span>
       </Link>
     </div>
   );
