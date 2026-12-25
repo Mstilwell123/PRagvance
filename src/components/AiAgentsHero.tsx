@@ -48,7 +48,7 @@ export default function AiAgentsHero() {
           </p>
           <h1
             id="ai-agents-hero-heading"
-            className="mt-4 text-[2.15rem] font-semibold leading-[1.08] tracking-tight text-[color:var(--home-ink)] sm:text-5xl md:text-[3.35rem] md:leading-[1.05]"
+            className="mt-4 text-[1.5rem] font-semibold leading-[1.12] tracking-tight text-[color:var(--home-ink)] min-[390px]:text-[1.7rem] sm:text-4xl md:text-[3.35rem] md:leading-[1.05]"
           >
             <span className="block">Buying traditional software</span>
             <span className="block">will soon be obsolete.</span>

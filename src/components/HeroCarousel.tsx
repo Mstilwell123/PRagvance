@@ -70,10 +70,10 @@ export default function HeroCarousel() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="pwh-emblem"
-            src="/brand/pragvance-emblem.webp"
+            src="/brand/pragvance-mark.webp"
             alt="Pragvance.ai"
-            width={720}
-            height={658}
+            width={209}
+            height={160}
             decoding="async"
           />
           <div className="pwh-copy">
