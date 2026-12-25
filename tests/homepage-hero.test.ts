@@ -60,12 +60,17 @@ test("homepage hero embeds the TechCrunch Optimus Short and the Tesla navigating
     /title="Elon Musk Shows Off Tesla(?:'|&#x27;)s Humanoid Robot Optimus at We, Robot Event \| TechCrunch"/,
   );
   assert.match(html, /data-pv-vid="vid_optimus-techcrunch"/);
+  assert.match(html, /grid-cols-1[\s\S]*md:grid-cols-2/);
   assert.match(html, /i\.ytimg\.com\/vi\/DrNcXgoFv20\//);
   assert.match(html, /Play Optimus Navigating Around \| Tesla/);
   assert.match(html, /data-pv-vid="vid_optimus-navigating"/);
+  assert.match(html, /i\.ytimg\.com\/vi\/0Rxb0mFq5io\//);
+  assert.match(html, /Play Tesla Cybercab First Ride: No Wheel, No Driver/);
+  assert.match(html, /data-pv-vid="vid_cybercab-first-ride"/);
   assert.match(html, /aspect-video/);
   assert.match(visible, /They're not coming, they're here\./);
-  assert.match(html, /text-3xl[\s\S]*font-extrabold[\s\S]*lg:text-5xl/);
+  assert.match(visible, /Which side is the driver's side\?/);
+  assert.match(html, /text-2xl[\s\S]*font-extrabold[\s\S]*lg:text-4xl/);
   assert.match(visible, /Whatever you can think of, it will do\./);
   assert.match(
     visible,
@@ -78,6 +83,10 @@ test("homepage hero embeds the TechCrunch Optimus Short and the Tesla navigating
   assert.match(
     visible,
     /Video: Tesla \(@tesla, Oct 2024\) · Published footage cited for editorial context, not an endorsement of Pragvance\./,
+  );
+  assert.match(
+    visible,
+    /Video: Tesla Camper · Embedded via YouTube for editorial context, not an endorsement of Pragvance\./,
   );
 });
 

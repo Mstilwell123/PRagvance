@@ -11,6 +11,13 @@ const STARSHIP_STATEMENT =
 const OPTIMUS_TITLE =
   "Elon Musk Shows Off Tesla's Humanoid Robot Optimus at We, Robot Event | TechCrunch";
 const OPTIMUS_NAV_TITLE = "Optimus Navigating Around | Tesla";
+const CYBERCAB_TITLE = "Tesla Cybercab First Ride: No Wheel, No Driver";
+const showcaseCaption =
+  "mt-5 text-center text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl";
+const showcaseNote =
+  "mx-auto mt-3 max-w-md text-center text-xs leading-relaxed text-[color:var(--text-muted)] md:text-sm";
+const showcaseEyebrow =
+  "mb-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]";
 
 export default function AiAgentsHero() {
   return (
@@ -173,24 +180,41 @@ export default function AiAgentsHero() {
           </div>
         </div>
 
-        <div className="mt-10 md:mt-12" aria-labelledby="optimus-caption">
-          <IsolatedYouTubeEmbed
-            videoId="DrNcXgoFv20"
-            title={OPTIMUS_NAV_TITLE}
-            vid="vid_optimus-navigating"
-            aspect="wide"
-            className="mx-auto w-full max-w-3xl"
-          />
-          <h2
-            id="optimus-caption"
-            className="mx-auto mt-6 max-w-4xl text-center text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"
-          >
-            They&apos;re not coming, they&apos;re here.
-          </h2>
-          <p className="mx-auto mt-3 max-w-3xl text-center text-xs leading-relaxed text-[color:var(--text-muted)] md:text-sm">
-            Video: Tesla (@tesla, Oct 2024) · Published footage cited for editorial context, not an
-            endorsement of Pragvance.
-          </p>
+        <div className="mt-10 grid grid-cols-1 gap-10 md:mt-12 md:grid-cols-2 md:items-start md:gap-8">
+          <div className="min-w-0" aria-labelledby="optimus-caption">
+            <p className={showcaseEyebrow}>Tesla Optimus</p>
+            <IsolatedYouTubeEmbed
+              videoId="DrNcXgoFv20"
+              title={OPTIMUS_NAV_TITLE}
+              vid="vid_optimus-navigating"
+              aspect="wide"
+              className="w-full"
+            />
+            <h2 id="optimus-caption" className={showcaseCaption}>
+              They&apos;re not coming, they&apos;re here.
+            </h2>
+            <p className={showcaseNote}>
+              Video: Tesla (@tesla, Oct 2024) · Published footage cited for editorial context, not an
+              endorsement of Pragvance.
+            </p>
+          </div>
+          <div className="min-w-0" aria-labelledby="cybercab-caption">
+            <p className={showcaseEyebrow}>Tesla Cybercab</p>
+            <IsolatedYouTubeEmbed
+              videoId="0Rxb0mFq5io"
+              title={CYBERCAB_TITLE}
+              vid="vid_cybercab-first-ride"
+              aspect="wide"
+              className="w-full"
+            />
+            <h2 id="cybercab-caption" className={showcaseCaption}>
+              Which side is the driver&apos;s side?
+            </h2>
+            <p className={showcaseNote}>
+              Video: Tesla Camper · Embedded via YouTube for editorial context, not an endorsement of
+              Pragvance.
+            </p>
+          </div>
         </div>
       </div>
     </section>

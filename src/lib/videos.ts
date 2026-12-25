@@ -33,6 +33,13 @@ export const VIDEOS: readonly VideoRecord[] = [
     url: "https://www.youtube.com/watch?v=DrNcXgoFv20",
     postedAt: "2024-10-18",
   },
+  {
+    id: "vid_cybercab-first-ride",
+    title: "Tesla Cybercab First Ride: No Wheel, No Driver",
+    platform: "youtube",
+    url: "https://www.youtube.com/watch?v=0Rxb0mFq5io",
+    postedAt: "2026-10-15",
+  },
 ];
 
 const PLATFORM_RE = /^[a-z0-9][a-z0-9-]{0,40}$/;
