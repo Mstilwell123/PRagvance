@@ -13,11 +13,9 @@ import {
 import {
   CHIEF_OF_STAFF_AUDIENCE,
   CHIEF_OF_STAFF_CANONICAL,
-  CHIEF_OF_STAFF_CAPABILITIES,
   CHIEF_OF_STAFF_COORDINATION,
   CHIEF_OF_STAFF_DESCRIPTION,
   CHIEF_OF_STAFF_EXAMPLES,
-  CHIEF_OF_STAFF_PROMISE,
 } from "@/lib/chief-of-staff-page";
 import { SITE } from "@/lib/site";
 
@@ -109,7 +107,7 @@ export default function ChiefOfStaffDetail() {
             </div>
 
             <p className="mt-5 max-w-2xl text-xl font-semibold leading-snug text-[color:var(--text)] md:text-2xl">
-              {CHIEF_OF_STAFF_PROMISE}
+              {agent?.summary}
             </p>
 
             <ChiefOfStaffSelect />
@@ -117,18 +115,44 @@ export default function ChiefOfStaffDetail() {
         </header>
 
         <div className="section-pad mx-auto max-w-6xl py-12 md:py-16">
-          <section id="what-you-get" className="max-w-3xl scroll-mt-24" aria-labelledby="what-you-get-heading">
-            <h2 id="what-you-get-heading" className="text-2xl font-semibold text-[color:var(--text)] md:text-3xl">
-              What you get
-            </h2>
-            <ul className="mt-6 space-y-3">
-              {CHIEF_OF_STAFF_CAPABILITIES.map((item) => (
-                <li key={item} className="flex gap-3 text-lg leading-relaxed text-[color:var(--text)]">
-                  <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[color:var(--gold)]" />
-                  <span>{item}</span>
-                </li>
+          <section id="what-you-get" className="scroll-mt-24" aria-label="Chief of Staff features">
+            <div className="grid gap-4 md:grid-cols-2">
+              {agent?.featureCategories?.map((category, index) => (
+                <article
+                  key={category.title}
+                  className="panel flex flex-col border-[color:var(--line)] p-5 md:p-6"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--electric-bright)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h2 className="mt-2 text-lg font-semibold text-[color:var(--gold-bright)] md:text-xl">
+                    {category.title}
+                  </h2>
+                  <ul className="mt-4 space-y-3">
+                    {category.items.map((item) => (
+                      <li
+                        key={item.title}
+                        className="flex gap-3 text-sm leading-relaxed text-[color:var(--text-muted)] md:text-[15px]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--gold)]"
+                        />
+                        <span>
+                          <span className="font-semibold text-[color:var(--text)]">{item.title}:</span>{" "}
+                          {item.body}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
               ))}
-            </ul>
+            </div>
+            {agent?.note ? (
+              <p className="mt-6 rounded-xl border border-[color:var(--line)] px-4 py-3 text-sm leading-relaxed text-[color:var(--text-muted)]">
+                {agent.note}
+              </p>
+            ) : null}
           </section>
 
           <hr className="my-14 h-px max-w-3xl border-0 bg-[color:var(--gold)]" />

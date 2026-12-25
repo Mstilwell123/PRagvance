@@ -8,6 +8,7 @@ import {
   ALACARTE_OG_IMAGE,
   agentBySlug,
   agentCanonical,
+  agentSeoDescription,
 } from "@/lib/agents-a-la-carte";
 import { chiefOfStaffMetadata } from "@/lib/chief-of-staff-page";
 
@@ -28,7 +29,7 @@ export async function generateMetadata({
     return { title: "Agent | Pragvance", robots: { index: false, follow: false } };
   }
   if (agent.slug === "chief-of-staff") return chiefOfStaffMetadata();
-  const description = agent.summary;
+  const description = agentSeoDescription(agent);
   const canonical = agentCanonical(agent.slug);
   return {
     title: `${agent.title} | Agents a la Carte`,

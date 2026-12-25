@@ -139,8 +139,8 @@ export const KIT_DELIVERY_MANIFEST: readonly KitDeliveryEntry[] = [
   ),
   kit(
     "news-curator",
-    "Share a recent business update and the brand name that should appear on the video. MediaBot turns that news into a short branded update.",
-    "Turn this business news into a short branded video update for [brand]: [paste the news]. Keep it brief, use only the facts I gave you, and show me the script before anything is produced.",
+    "Share a raw recording, talking-head take, brief, or product link. MediaBot drafts review-ready clips and waits for your yes before publishing, spending credits, uploading files, or deleting recordings.",
+    "I have a raw recording ready: [describe or attach]. Find the strongest 30–45 second moments, draft 9:16 vertical cuts with captions, and show me contact sheets before anything is published. Do not upload, spend credits, or delete the original footage.",
   ),
 ];
 

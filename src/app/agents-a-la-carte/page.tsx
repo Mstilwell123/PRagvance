@@ -10,6 +10,7 @@ import {
   ALACARTE_NAV_LABEL,
   ALACARTE_OG_IMAGE,
   agentCanonical,
+  agentSeoDescription,
 } from "@/lib/agents-a-la-carte";
 import { SITE } from "@/lib/site";
 
@@ -47,7 +48,7 @@ export default function AgentsALaCartePage() {
       "@type": "ListItem",
       position: index + 1,
       name: agent.title,
-      description: agent.summary,
+      description: agentSeoDescription(agent),
       url: agentCanonical(agent.slug),
     })),
   };

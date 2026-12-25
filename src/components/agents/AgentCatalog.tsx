@@ -64,14 +64,20 @@ function AgentKitCard({
           {agent.title}
         </Link>
       </h4>
-      <p data-card-blurb="" className="mt-1 text-xs leading-snug text-[color:var(--text-muted)]">
+      <p
+        data-card-blurb=""
+        className="mt-1 break-words text-[11px] font-medium leading-[1.3] text-[color:var(--text)]"
+      >
         {agent.cardBlurb ?? agent.summary}
       </p>
       <Link
         href={agentPath(agent.slug)}
-        className="relative z-20 mt-auto inline-flex pt-3 text-xs font-semibold text-[color:var(--electric-bright)]"
+        data-detail-page-link=""
+        onClick={(event) => event.stopPropagation()}
+        className="relative z-20 mt-auto inline-flex min-h-6 w-fit items-center gap-1 rounded-full border border-[color:var(--electric)] bg-[rgba(9,155,228,0.18)] px-2.5 py-0.5 text-[11px] font-semibold text-[color:var(--electric-bright)] transition hover:border-[color:var(--electric-bright)] hover:bg-[color:var(--electric)] hover:text-[#08111d] focus-visible:border-[color:var(--electric-bright)]"
       >
-        View this agent
+        Detail page link
+        <span aria-hidden="true">→</span>
       </Link>
     </div>
   );

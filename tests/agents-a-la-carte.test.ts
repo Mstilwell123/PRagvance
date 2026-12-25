@@ -45,7 +45,7 @@ const ROSTER = [
   ["subscript", "Subscript", "draft"],
   ["tiktokbot", "TikTokBot", "draft"],
   ["bot-builder", "Bot Builder", "draft"],
-  ["news-curator", "MediaBot", "role-pending"],
+  ["news-curator", "MediaBot", "draft"],
 ] as const;
 
 const REMOVED = ["Hack Bot", "AI Video Producer", "Business Skills", "AppNanny"];
@@ -77,6 +77,14 @@ const DRAFT_LABEL_RE = /Draft copy, pending Mark(?:'|&#x27;|&apos;)s approval/g;
 
 function draftLabelCount(html: string): number {
   return (html.match(DRAFT_LABEL_RE) || []).length;
+}
+
+function htmlHas(html: string, text: string): boolean {
+  const escaped = text
+    .replace(/&/g, "&amp;")
+    .replace(/'/g, "&#x27;")
+    .replace(/"/g, "&quot;");
+  return html.includes(text) || html.includes(escaped) || html.includes(text.replace(/'/g, "&apos;"));
 }
 
 test("the nav keeps existing links and includes Agents a la Carte", () => {
@@ -207,10 +215,12 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   assert.equal(html.includes("not for sale yet"), false);
   assert.equal(html.includes("Draft preview — not published."), false);
   assert.equal(draftLabelCount(html), 0);
-  assert.match(html, /Get your time back from managing your AI team/);
-  assert.match(html, /Look and sound professional on every OBS Studio recording/);
-  assert.match(html, /first-slice brief/);
-  assert.match(html, /Turn your business news into a short, branded video update/);
+  assert.match(html, /Stop managing your AI team. Get one ranked list of what needs your yes/);
+  assert.match(html, /Step-by-step OBS Studio help, so every recording and stream looks and sounds right/);
+  assert.match(html, /Turn your app idea into a working first version you can open, try, and approve/);
+  assert.match(html, /Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
+  assert.match(html, /Detail page link/);
+  assert.match(html, /publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos/);
   assert.equal(html.includes("Role to be decided"), false);
   assert.equal(html.includes("Monday brief"), false);
   assert.equal(html.includes("Coming Soon"), false);
@@ -232,7 +242,8 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   for (const name of REMOVED) {
     assert.equal(html.includes(name), false, name);
   }
-  assert.equal((html.match(/View this agent/g) || []).length, 20);
+  assert.equal((html.match(/View this agent/g) || []).length, 0);
+  assert.equal((html.match(/Detail page link/g) || []).length, 20);
 });
 
 function extractAgentCards(html: string): string[] {
@@ -292,7 +303,17 @@ test("each hub card stretches one link over the card and the checkbox does not n
     const linkClose = card.indexOf("</a>", linkAt);
     const buttonAt = card.indexOf("<button");
     assert.ok(buttonAt < linkOpen || buttonAt > linkClose, `${agent.slug} checkbox is outside the link`);
-    assert.match(card, new RegExp(`<a\\b[^>]*href="${href}"[^>]*>\\s*View this agent\\s*</a>`));
+    assert.match(card, new RegExp(`<a\\b[^>]*href="${href}"[^>]*>\\s*Detail page link`));
+    assert.match(card, /rounded-full/);
+    assert.match(card, /data-detail-page-link=""/);
+    assert.equal(card.includes("View this agent"), false);
+    assert.ok(agent.cardBlurb, agent.slug);
+    assert.equal(htmlHas(card, agent.cardBlurb), true, agent.slug);
+    if (agent.slug === "news-curator") {
+      assert.match(card, /Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
+      assert.equal(card.includes("publish-ready YouTube Shorts"), false);
+      assert.equal(card.includes("Studio &amp; Recording"), false);
+    }
     assert.match(card, /\brelative z-20 mt-auto\b/);
   }
   const css = readFileSync("src/app/globals.css", "utf8");
@@ -510,16 +531,37 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.match(AGENTS[13].summary, /OBS Studio/);
   assert.equal(AGENTS[13].summary.includes("minutes, not hours"), false);
   assert.equal(AGENTS.every((agent) => Boolean(TIERS[agent.tier])), true);
+  assert.equal(AGENTS.every((agent) => agent.featureCategories?.length === 4), true);
+  assert.equal(
+    AGENTS.every((agent) => agent.featureCategories?.every((category) => category.items.length === 3)),
+    true,
+  );
+  assert.equal(AGENTS.every((agent) => Boolean(agent.cardBlurb && agent.note)), true);
   const tierOf = (slug: string) => AGENTS.find((agent) => agent.slug === slug)?.tier;
   for (const slug of ["chief-of-staff", "coo", "board-admin", "work-tracker"]) assert.equal(tierOf(slug), "coordination", slug);
   for (const slug of ["app-builder", "website-builder", "bot-builder"]) assert.equal(tierOf(slug), "builder", slug);
-  for (const slug of ["sales-manager", "chief-revenue-officer", "social-bot", "content-marketer", "tiktokbot"]) assert.equal(tierOf(slug), "growth", slug);
+  for (const slug of ["sales-manager", "chief-revenue-officer", "social-bot", "content-marketer", "tiktokbot", "news-curator"]) assert.equal(tierOf(slug), "growth", slug);
   for (const slug of ["research-desk", "opportunity-analyst", "product-judge", "taskmaster", "filing-clerk", "subscript", "vidbot"]) assert.equal(tierOf(slug), "specialist", slug);
-  assert.equal(tierOf("news-curator"), "pending");
-  assert.equal(AGENTS[0].summary.includes("first-slice brief"), true);
+  assert.equal(AGENTS[0].summary.includes("working first version"), true);
   assert.equal(Boolean(AGENTS[0].outcomes), false);
-  assert.equal(Boolean(AGENTS[19].outcomes), false);
-  assert.equal(AGENTS.filter((agent) => agent.outcomes && agent.outcomes.length > 0).length, 18);
+  assert.equal(Boolean(AGENTS[19].outcomes), true);
+  assert.equal(AGENTS.filter((agent) => agent.outcomes && agent.outcomes.length > 0).length, 19);
+  assert.equal(
+    AGENTS.find((agent) => agent.slug === "news-curator")?.featureCategories?.[3]?.items[2]?.title,
+    "Bring your own stack & scale",
+  );
+  assert.match(
+    AGENTS.find((agent) => agent.slug === "news-curator")?.featureCategories?.[3]?.items[2]?.body ?? "",
+    /HeyGen, Higgsfield, Opus Clip, HyperFrames, Figma, or Google Drive/,
+  );
+  assert.equal(
+    AGENTS.find((agent) => agent.slug === "news-curator")?.offerPathLabel,
+    "Your path from one kit to a full AI media department",
+  );
+  assert.equal(
+    AGENTS.filter((agent) => agent.slug !== "news-curator").every((agent) => !agent.offerPathLabel),
+    true,
+  );
   assert.equal(AGENTS.find((agent) => agent.slug === "bot-builder")?.summary.includes("Agent Architect"), false);
   assert.equal(AGENTS.find((agent) => agent.slug === "social-bot")?.title, "Social Bot");
   assert.equal(AGENTS.find((agent) => agent.slug === "subscript")?.title, "Subscript");
@@ -530,13 +572,13 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS.find((agent) => agent.slug === "subscript")?.status, "draft");
   assert.equal(AGENTS.find((agent) => agent.slug === "tiktokbot")?.status, "draft");
   assert.equal(AGENTS[0].status, "draft");
-  assert.equal(AGENTS[19].status, "role-pending");
+  assert.equal(AGENTS[19].status, "draft");
   assert.equal(AGENTS.find((agent) => agent.slug === "chief-of-staff")?.parent, undefined);
   assert.equal(AGENTS.find((agent) => agent.slug === "coo")?.parent, "chief-of-staff");
   assert.equal(AGENTS.find((agent) => agent.slug === "bot-builder")?.parent, "chief-of-staff");
   assert.equal(AGENTS.find((agent) => agent.slug === "opportunity-analyst")?.parent, "chief-of-staff");
   assert.equal(AGENTS.filter((agent) => agent.parent).length, 3);
-  assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 19);
+  assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 20);
   assert.deepEqual(
     generateStaticParams().map((item) => item.slug),
     ROSTER.map((row) => row[0]),
@@ -552,7 +594,14 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(draftLabelCount(vidbot), 0);
   assert.equal(vidbot.includes("minutes, not hours"), false);
   assert.equal(vidbot.includes("the fix gets made for you"), false);
-  assert.match(vidbot, /Who it(?:'|&#x27;|&apos;)s for:/);
+  assert.match(vidbot, /Step-by-step OBS Studio help, so every recording and stream looks and sounds right/);
+  assert.match(vidbot, /OBS Setup Help/);
+  assert.match(vidbot, /Picture &amp; Sound Checks/);
+  assert.match(vidbot, /Safe Recordings/);
+  assert.match(vidbot, /Shorts &amp; Screen Privacy/);
+  assert.match(vidbot, />01</);
+  assert.match(vidbot, />04</);
+  assert.equal(/Who it(?:'|&#x27;|&apos;)s for/.test(vidbot), false);
   assert.match(vidbot, /Start with the VidBot kit/);
   assert.match(vidbot, /Hand VidBot one job/);
   assert.match(vidbot, /AI Workforce by Pragvance/);
@@ -563,6 +612,9 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(vidbot.includes("stripe.com"), false);
   assert.equal(vidbot.includes("Week-1"), false);
   assert.equal(vidbot.includes("An OBS Studio how-to helper."), false);
+  assert.match(vidbot, /Your path from one kit to a full AI department/);
+  assert.match(vidbot, /See your path from one kit to a full AI department/);
+  assert.equal(vidbot.includes("full AI media department"), false);
   assert.match(vidbot, /Get the \$99 kit/);
   assert.match(vidbot, /Book the \$199 live setup call/);
   assert.equal(vidbot.includes("checkout not open"), false);
@@ -572,15 +624,53 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   );
   assert.match(news, /MediaBot/);
   assert.equal(news.includes("News Curator"), false);
-  assert.match(news, /Turn your business news into a short, branded video update/);
+  assert.equal((news.match(/<h1\b/g) || []).length, 1);
+  assert.match(news, /<h1\b[^>]*>\s*MediaBot\s*<\/h1>/);
+  assert.match(news, /Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
+  assert.equal(news.includes("MediaBot turns raw screen recordings, talking-head takes"), false);
+  assert.equal(news.includes("What MediaBot Does"), false);
+  assert.match(news, /Studio &amp; Recording/);
+  assert.match(news, /Clipping &amp; Vertical Formatting/);
+  assert.match(news, /Motion Graphics &amp; Captions/);
+  assert.match(news, /Privacy, Safety &amp; Scaling/);
+  assert.match(news, /Live OBS Studio coaching/);
+  assert.match(news, /Fast mic &amp; camera pre-flight/);
+  assert.match(news, /Crash-proof recordings/);
+  assert.match(news, /Timestamped highlights/);
+  assert.match(news, /Phone-ready 9:16 cuts/);
+  assert.match(news, /Multi-platform output/);
+  assert.match(news, /Animated hooks &amp; titles/);
+  assert.match(news, /Scene-by-scene captions/);
+  assert.match(news, /Visual contact sheets/);
+  assert.match(news, /Screen-privacy guardrails/);
+  assert.match(news, /Non-destructive versions/);
+  assert.match(news, /Bring your own stack &amp; scale/);
+  assert.match(news, /HeyGen, Higgsfield, Opus Clip, HyperFrames, Figma, or Google Drive/);
+  assert.equal(news.includes("Solo today, team tomorrow"), false);
+  assert.match(news, /Drafts and review-ready MP4s only/);
+  assert.match(news, /never publishes, spends credits, uploads files, or deletes recordings without your explicit yes/);
+  assert.equal(news.includes("Turn your business news into a short, branded video update"), false);
   assert.equal(news.includes("The MediaBot role is still being decided"), false);
   assert.equal(news.includes("the same $99 kit terms apply"), false);
-  assert.match(news, /The membership is open now, whatever kit you start with/);
-  assert.match(news, /Done-for-You is open now, whatever kit you start with/);
+  assert.match(news, /Put MediaBot to work on your marketing and sales/);
+  assert.match(news, /Your path from one kit to a full AI media department/);
+  assert.match(news, /See your path from one kit to a full AI media department/);
+  assert.equal(news.includes("Your path from one kit to a full AI department"), false);
+  assert.equal(news.includes("See your path from one kit to a full AI department"), false);
   assert.equal(draftLabelCount(news), 0);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);
   assert.equal(news.includes("Week-1"), false);
+
+  const mediaMeta = await generateMetadata({ params: Promise.resolve({ slug: "news-curator" }) });
+  assert.equal(
+    mediaMeta.title && typeof mediaMeta.title === "object" && "absolute" in mediaMeta.title
+      ? mediaMeta.title.absolute
+      : mediaMeta.title,
+    "MediaBot | Agents a la Carte",
+  );
+  assert.match(String(mediaMeta.description), /publish-ready YouTube Shorts/);
+  assert.equal(mediaMeta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/news-curator");
 
   const app = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "app-builder" }) }),
@@ -588,11 +678,19 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(app, /App Builder/);
   assert.equal(draftLabelCount(app), 0);
   assert.match(app, /Start building with App Builder/);
-  assert.match(app, /first-slice brief/);
+  assert.match(app, /Turn your app idea into a working first version you can open, try, and approve/);
+  assert.match(app, /Plan the First Slice/);
+  assert.match(app, /You Approve Every Launch/);
+  assert.match(app, /First-slice brief/);
   assert.equal(app.includes("Week-1"), false);
   assert.equal(app.includes("click path"), false);
   assert.equal(app.includes("Description verified"), false);
   assert.equal(/Who it(?:'|&#x27;|&apos;)s for/.test(app), false);
+  assert.match(app, /Your path from one kit to a full AI department/);
+  assert.equal(app.includes("full AI media department"), false);
+
+  const appMeta = await generateMetadata({ params: Promise.resolve({ slug: "app-builder" }) });
+  assert.match(String(appMeta.description), /Turns a product idea into a first-slice brief/);
 
   const staff = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "chief-of-staff" }) }),
@@ -600,12 +698,16 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal((staff.match(/<h1\b/g) || []).length, 1);
   assert.match(staff, /<h1\b[^>]*>\s*Chief of Staff\s*<\/h1>/);
   assert.equal(draftLabelCount(staff), 0);
-  assert.match(staff, /Get your time back from managing your AI team/);
-  assert.match(staff, /Keeps your AI team pointed at the same goals/);
-  assert.match(staff, /Brings you what needs your decision/);
-  assert.match(staff, /Keeps work moving between agents/);
-  assert.match(staff, /You stay in control/);
-  assert.match(staff, /<h2\b[^>]*>\s*What you get\s*<\/h2>/);
+  assert.match(staff, /Stop managing your AI team. Get one ranked list of what needs your yes/);
+  assert.match(staff, /Route &amp; Assign/);
+  assert.match(staff, /Your Decisions List/);
+  assert.match(staff, /Morning &amp; Evening Digests/);
+  assert.match(staff, /Control &amp; Standalone Mode/);
+  assert.match(staff, />01</);
+  assert.match(staff, />04</);
+  assert.match(staff, /Drafts and decision lists only/);
+  assert.equal(staff.includes("Keeps your AI team pointed at the same goals"), false);
+  assert.equal(staff.includes("<h2"), true);
   assert.match(staff, /Real-life scenarios/);
   assert.match(staff, /<h2\b[^>]*>\s*Sound familiar\?\s*<\/h2>/);
   assert.match(staff, /Have you ever forgotten which AI agent you assigned to a job\?/);
@@ -651,7 +753,9 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
     await AgentPage({ params: Promise.resolve({ slug: "social-bot" }) }),
   );
   assert.equal(draftLabelCount(social), 0);
-  assert.match(social, /Your finished content shows up on LinkedIn/);
+  assert.match(social, /Your approved content prepared and scheduled for LinkedIn, YouTube, and TikTok, on time/);
+  assert.match(social, /Platform Fit/);
+  assert.match(social, /Your Green Light/);
   assert.equal(social.includes("Coming Soon"), false);
   assert.equal(social.includes("Join the waitlist"), false);
   assert.equal(social.includes("not for sale yet"), false);
@@ -663,29 +767,35 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
     await AgentPage({ params: Promise.resolve({ slug: "subscript" }) }),
   );
   assert.match(sub, /<h1\b[^>]*>\s*Subscript\s*<\/h1>/);
-  assert.match(sub, /Know every subscription you pay for/);
+  assert.match(sub, /Every recurring charge in one list, with warnings before renewals charge you/);
   assert.equal(sub.includes("Subscription & Bill Auditor"), false);
-  assert.match(sub, /connect the email inbox where your receipts and renewal notices arrive/);
+  assert.match(sub, /Find Every Charge/);
+  assert.match(sub, /Lists, warnings, and cancel drafts only/);
 
   const tiktok = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "tiktokbot" }) }),
   );
   assert.match(tiktok, /<h1\b[^>]*>\s*TikTokBot\s*<\/h1>/);
-  assert.match(tiktok, /Grow on TikTok with content that holds attention/);
+  assert.match(tiktok, /TikTok hooks, a clear next post for each offer, and a monthly read on results/);
+  assert.match(tiktok, /Hooks &amp; Scripts/);
   assert.equal(tiktok.includes("Short-Form Video Marketer"), false);
 
   const coo = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "coo" }) }),
   );
   assert.match(coo, /<h1\b[^>]*>\s*COO\s*<\/h1>/);
-  assert.match(coo, /Know whether what you ask for gets finished/);
+  assert.match(coo, /Know what actually got finished, checked against what you asked for, and hear when it stalls/);
+  assert.match(coo, /Clear Orders/);
   assert.equal(coo.includes("actually gets finished"), false);
 
   const cro = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "chief-revenue-officer" }) }),
   );
-  assert.match(cro, /if you use a booking tool/);
+  assert.match(cro, /See the gap to your monthly revenue target and the one fix that closes it fastest/);
+  assert.match(cro, /like booking a call if you use one/);
   assert.match(cro, /Put Chief Revenue Officer to work on your marketing and sales/);
+  assert.match(cro, /Your path from one kit to a full AI department/);
+  assert.equal(cro.includes("full AI media department"), false);
 
   const meta = await generateMetadata({ params: Promise.resolve({ slug: "vidbot" }) });
   assert.equal(
@@ -695,6 +805,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
     "VidBot | Agents a la Carte",
   );
   assert.equal(meta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/vidbot");
+  assert.match(String(meta.description), /Look and sound professional on every OBS Studio recording/);
   const robots = meta.robots;
   assert.equal(robots && typeof robots === "object" && !Array.isArray(robots) && robots.index, true);
 
@@ -740,7 +851,38 @@ test("retired slugs redirect, and public copy stays commercially safe", () => {
 
   const llms = readFileSync("public/llms.txt", "utf8");
   assert.match(llms, /www\.pragvance\.ai\/agents-a-la-carte/);
+  assert.match(llms, /MediaBot: Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
+  assert.match(llms, /agents-a-la-carte\/news-curator/);
   assert.equal(llms.includes("Coming Soon"), false);
+  assert.match(llms, /Practical AI\. Built to advance your business\./);
   assert.equal(statusLabel("draft"), DRAFT_APPROVAL_LABEL);
   assert.equal(statusLabel("role-pending"), "Role to be decided");
+});
+
+test("every kit detail page renders four categorized feature cards", async () => {
+  for (const agent of AGENTS) {
+    const html = renderToStaticMarkup(
+      await AgentPage({ params: Promise.resolve({ slug: agent.slug }) }),
+    );
+    assert.equal(agent.featureCategories?.length, 4, agent.slug);
+    assert.match(html, new RegExp(`<h1\\b[^>]*>\\s*${agent.title}\\s*</h1>`));
+    for (const [index, category] of (agent.featureCategories ?? []).entries()) {
+      assert.equal(htmlHas(html, category.title), true, `${agent.slug} ${category.title}`);
+      assert.match(html, new RegExp(`>${String(index + 1).padStart(2, "0")}<`));
+      for (const item of category.items) {
+        assert.equal(htmlHas(html, item.title), true, `${agent.slug} ${item.title}`);
+      }
+    }
+    if (agent.note) assert.equal(htmlHas(html, agent.note), true, agent.slug);
+    if (agent.slug === "news-curator") {
+      assert.match(html, /full AI media department/);
+      assert.equal(html.includes("Your path from one kit to a full AI department"), false);
+    } else {
+      assert.match(html, /full AI department/);
+      assert.equal(html.includes("full AI media department"), false);
+    }
+    const meta = await generateMetadata({ params: Promise.resolve({ slug: agent.slug }) });
+    assert.ok(meta.alternates?.canonical, agent.slug);
+    assert.ok(meta.description, agent.slug);
+  }
 });
