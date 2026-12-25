@@ -25,7 +25,7 @@ Pragvance helps you staff a Grok Bot department — roles, skills, tools, routin
 - AI Assessment: free readiness assessment at /assessment
 - Agents a la Carte (draft, not public yet): $99 one-time Grok Bot kit per agent — https://www.pragvance.ai/agents-a-la-carte
   That $99 is a 30-day credit toward AI Workforce by Pragvance on Whop or Done-for-You. Optional live setup call is $199 one-time. A single agent is not a monthly hosted plan. Kit checkout is on Whop. Twenty kits are listed as one set; most descriptions are still draft.
-- MediaBot: Your all-in-one AI video studio — from live OBS Studio recording to clipped, motion-polished vertical shorts, ready for your approval. MediaBot turns raw screen recordings, talking-head takes, briefs, or product links into publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos. Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes your recordings without your explicit yes. https://www.pragvance.ai/agents-a-la-carte/news-curator
+- MediaBot: Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts. Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes recordings without your explicit yes. https://www.pragvance.ai/agents-a-la-carte/news-curator
 - Apps: portfolio including MinutesIntel.ai (https://minutesintel.ai); custom builds via contact
 
 ## Contact

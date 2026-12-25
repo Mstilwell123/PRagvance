@@ -210,7 +210,7 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   assert.match(html, /Get your time back from managing your AI team/);
   assert.match(html, /Look and sound professional on every OBS Studio recording/);
   assert.match(html, /first-slice brief/);
-  assert.match(html, /From raw screen recording to finished video in minutes/);
+  assert.match(html, /Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
   assert.match(html, /Detail page link/);
   assert.match(html, /publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos/);
   assert.equal(html.includes("Role to be decided"), false);
@@ -299,8 +299,9 @@ test("each hub card stretches one link over the card and the checkbox does not n
     if (agent.slug === "news-curator") {
       assert.match(card, new RegExp(`<a\\b[^>]*href="${href}"[^>]*>\\s*${detailLabel}`));
       assert.match(card, /rounded-full/);
-      assert.match(card, /From raw screen recording to finished video in minutes/);
+      assert.match(card, /Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
       assert.equal(card.includes("publish-ready YouTube Shorts"), false);
+      assert.equal(card.includes("Studio &amp; Recording"), false);
       assert.equal(card.includes("View this agent"), false);
     } else {
       assert.match(card, new RegExp(`<a\\b[^>]*href="${href}"[^>]*>\\s*${detailLabel}\\s*</a>`));
@@ -588,17 +589,27 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(news.includes("News Curator"), false);
   assert.equal((news.match(/<h1\b/g) || []).length, 1);
   assert.match(news, /<h1\b[^>]*>\s*MediaBot\s*<\/h1>/);
-  assert.match(news, /Your all-in-one AI video studio/);
-  assert.match(news, /publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos/);
-  assert.match(news, /<h2\b[^>]*>\s*What MediaBot Does\s*<\/h2>/);
-  assert.match(news, /Live OBS Studio coaching &amp; crash-proof recording/);
-  assert.match(news, /Screen privacy guardrails/);
-  assert.match(news, /Raw footage to best vertical clips/);
-  assert.match(news, /Motion graphics, animated titles &amp; editable captions/);
-  assert.match(news, /Non-destructive versions &amp; optional studio stack/);
-  assert.match(news, /Built to start solo and scale/);
+  assert.match(news, /Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
+  assert.equal(news.includes("MediaBot turns raw screen recordings, talking-head takes"), false);
+  assert.equal(news.includes("What MediaBot Does"), false);
+  assert.match(news, /Studio &amp; Recording/);
+  assert.match(news, /Clipping &amp; Vertical Formatting/);
+  assert.match(news, /Motion Graphics &amp; Captions/);
+  assert.match(news, /Privacy, Safety &amp; Scaling/);
+  assert.match(news, /Live OBS Studio coaching/);
+  assert.match(news, /Fast mic &amp; camera pre-flight/);
+  assert.match(news, /Crash-proof recordings/);
+  assert.match(news, /Timestamped highlights/);
+  assert.match(news, /Phone-ready 9:16 cuts/);
+  assert.match(news, /Multi-platform output/);
+  assert.match(news, /Animated hooks &amp; titles/);
+  assert.match(news, /Scene-by-scene captions/);
+  assert.match(news, /Visual contact sheets/);
+  assert.match(news, /Screen-privacy guardrails/);
+  assert.match(news, /Non-destructive versions/);
+  assert.match(news, /Solo today, team tomorrow/);
   assert.match(news, /Drafts and review-ready MP4s only/);
-  assert.match(news, /never publishes, spends credits, uploads files, or deletes your recordings without your explicit yes/);
+  assert.match(news, /never publishes, spends credits, uploads files, or deletes recordings without your explicit yes/);
   assert.equal(news.includes("Turn your business news into a short, branded video update"), false);
   assert.equal(news.includes("The MediaBot role is still being decided"), false);
   assert.equal(news.includes("the same $99 kit terms apply"), false);
@@ -780,7 +791,7 @@ test("retired slugs redirect, and public copy stays commercially safe", () => {
 
   const llms = readFileSync("public/llms.txt", "utf8");
   assert.match(llms, /www\.pragvance\.ai\/agents-a-la-carte/);
-  assert.match(llms, /MediaBot: Your all-in-one AI video studio/);
+  assert.match(llms, /MediaBot: Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
   assert.match(llms, /agents-a-la-carte\/news-curator/);
   assert.equal(llms.includes("Coming Soon"), false);
   assert.match(llms, /Practical AI\. Built to advance your business\./);

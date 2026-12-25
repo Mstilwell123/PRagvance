@@ -152,6 +152,14 @@ export type Agent = {
   outcomesHeading?: string;
   /** Outcome bullets with a bold lead-in. When set, the detail page uses these. */
   outcomeDetails?: readonly { readonly title: string; readonly body: string }[];
+  /**
+   * Optional categorized feature cards for the detail page.
+   * When set, the page renders a 2×2 grid instead of the flat outcome list.
+   */
+  featureCategories?: readonly {
+    readonly title: string;
+    readonly items: readonly { readonly title: string; readonly body: string }[];
+  }[];
   /** "Who it's for" line for the detail page. */
   audience?: string;
   /** Ladder and hub grouping. */
@@ -499,12 +507,82 @@ const AGENT_ROSTER: readonly Agent[] = [
     status: "draft",
     tier: "growth",
     summary:
-      "Your all-in-one AI video studio — from live OBS Studio recording to clipped, motion-polished vertical shorts, ready for your approval.",
+      "Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts.",
     cardBlurb:
-      "From raw screen recording to finished video in minutes — live coaching, vertical clips, and motion graphics, all drafts-only.",
+      "Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts.",
     cardDescription:
       "MediaBot turns raw screen recordings, talking-head takes, briefs, or product links into publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos. It coaches you live through OBS Studio setup and mic checks, keeps private info off screen, finds the best 30–45 second moments, formats 9:16 vertical cuts, and finishes every clip with animated hooks, motion titles, transitions, charts, and scene-by-scene captions — showing visual contact sheets so you can approve every cut in seconds. Start with MediaBot solo on day one, and let it direct your specialist video bots as you scale.",
     outcomesHeading: "What MediaBot Does",
+    featureCategories: [
+      {
+        title: "Studio & Recording",
+        items: [
+          {
+            title: "Live OBS Studio coaching",
+            body: "Step-by-step setup for scenes, sources, and 1080p framing.",
+          },
+          {
+            title: "Fast mic & camera pre-flight",
+            body: "10-second audio check (RNNoise, Compressor, Limiter) before every take.",
+          },
+          {
+            title: "Crash-proof recordings",
+            body: "Saves .mkv files in one date-sorted folder and remuxes to MP4 without touching originals.",
+          },
+        ],
+      },
+      {
+        title: "Clipping & Vertical Formatting",
+        items: [
+          {
+            title: "Timestamped highlights",
+            body: "Watches raw footage and flags the strongest 30–45 second moments.",
+          },
+          {
+            title: "Phone-ready 9:16 cuts",
+            body: "Guides vertical framing, crop, and transcript trimming (including Opus Clip Pro).",
+          },
+          {
+            title: "Multi-platform output",
+            body: "Formats clips for YouTube Shorts, Instagram Reels, TikTok, and landing-page embeds.",
+          },
+        ],
+      },
+      {
+        title: "Motion Graphics & Captions",
+        items: [
+          {
+            title: "Animated hooks & titles",
+            body: "Adds motion titles, lower thirds, transitions, and animated charts via HyperFrames.",
+          },
+          {
+            title: "Scene-by-scene captions",
+            body: "Clean, readable captions you can tweak line by line.",
+          },
+          {
+            title: "Visual contact sheets",
+            body: "Shows frame previews so you can review and approve cuts in seconds.",
+          },
+        ],
+      },
+      {
+        title: "Privacy, Safety & Scaling",
+        items: [
+          {
+            title: "Screen-privacy guardrails",
+            body: "Catches API keys, emails, passwords, and client info before recording or captioning.",
+          },
+          {
+            title: "Non-destructive versions",
+            body: "Works on project copies and saves every revision as a new file.",
+          },
+          {
+            title: "Solo today, team tomorrow",
+            body: "Runs the full pipeline solo on day one, or directs specialist video bots as you scale (optional Drive, Figma, HyperFrames, and HeyGen connectors).",
+          },
+        ],
+      },
+    ],
     outcomeDetails: [
       {
         title: "Live OBS Studio coaching & crash-proof recording",
@@ -539,7 +617,7 @@ const AGENT_ROSTER: readonly Agent[] = [
       "Non-destructive versions & optional studio stack: Works on project copies and saves every revision as a new file. Supports your brand kit (logo, colors, fonts) and optional connectors for Google Drive, Figma, HyperFrames, and HeyGen presenter videos.",
       "Built to start solo and scale: Handles the entire video pipeline on its own on day one, and directs specialist bots (scripting, footage watching, clipping, motion graphics, captions) when you grow into a full AI media department.",
     ],
-    note: "Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes your recordings without your explicit yes.",
+    note: "Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes recordings without your explicit yes.",
     offerPathLabel: "Your path from one kit to a full AI media department",
     offerPathCta: "See your path from one kit to a full AI media department",
   },
