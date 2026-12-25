@@ -577,8 +577,8 @@ const AGENT_ROSTER: readonly Agent[] = [
             body: "Works on project copies and saves every revision as a new file.",
           },
           {
-            title: "Solo today, team tomorrow",
-            body: "Runs the full pipeline solo on day one, or directs specialist video bots as you scale (optional Drive, Figma, HyperFrames, and HeyGen connectors).",
+            title: "Bring your own stack & scale",
+            body: "Runs the full pipeline solo on day one, plugs into your own HeyGen, Opus Clip, HyperFrames, Figma, or Google Drive accounts, and directs specialist video bots as you grow.",
           },
         ],
       },
