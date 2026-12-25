@@ -52,15 +52,16 @@ test("homepage hero embeds the TechCrunch Optimus Short and the Tesla navigating
   const visible = decode(html).replace(/<[^>]+>/g, " ");
 
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  assert.match(html, /<h2\b[^>]*>\s*We, Robot — Optimus\s*<\/h2>/);
-  assert.match(html, /src="https:\/\/www\.youtube\.com\/embed\/rpWQbBYpaUw"/);
+  assert.match(html, /<h2\b[^>]*>\s*Tesla Optimus\s*<\/h2>/);
+  assert.match(html, /i\.ytimg\.com\/vi\/rpWQbBYpaUw\//);
+  assert.match(html, /Play Elon Musk Shows Off Tesla/);
   assert.match(
     html,
     /title="Elon Musk Shows Off Tesla(?:'|&#x27;)s Humanoid Robot Optimus at We, Robot Event \| TechCrunch"/,
   );
   assert.match(html, /data-pv-vid="vid_optimus-techcrunch"/);
-  assert.match(html, /src="https:\/\/www\.youtube\.com\/embed\/DrNcXgoFv20"/);
-  assert.match(html, /title="Optimus Navigating Around \| Tesla"/);
+  assert.match(html, /i\.ytimg\.com\/vi\/DrNcXgoFv20\//);
+  assert.match(html, /Play Optimus Navigating Around \| Tesla/);
   assert.match(html, /data-pv-vid="vid_optimus-navigating"/);
   assert.match(html, /aspect-video/);
   assert.match(visible, /They're not coming, they're here\./);
@@ -86,23 +87,28 @@ test("homepage hero pairs the Starship S-43 embed with Mark's statement", () => 
 
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.match(html, /<h2\b[^>]*>\s*Starship S-43\s*<\/h2>/);
-  assert.match(html, /src="https:\/\/www\.youtube\.com\/embed\/DpK7YjT7sKg"/);
+  assert.match(html, /i\.ytimg\.com\/vi\/DpK7YjT7sKg\//);
+  assert.match(html, /Play Incredible footage of Starship S43/);
+  assert.match(html, />Enlarge</);
+  assert.match(html, /data-pv-vid="vid_starship-s43"/);
+  const embed = readFileSync(join(process.cwd(), "src/components/IsolatedYouTubeEmbed.tsx"), "utf8");
+  assert.match(embed, /youtube-nocookie\.com\/embed/);
+  assert.match(embed, /rel: "0"/);
+  assert.match(embed, /playsinline: "1"/);
+  assert.match(embed, /modestbranding: "1"/);
+  assert.match(embed, /loop: "1"/);
+  assert.match(embed, /autoplay: "1"/);
   assert.match(
-    html,
-    /title="Incredible footage of Starship S43 being caught by the Mechazilla chopsticks!"/,
-  );
-  assert.match(html, /loading="lazy"/);
-  assert.match(
-    html,
+    embed,
     /allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"/,
   );
-  assert.match(html, /referrerPolicy="strict-origin-when-cross-origin"/);
-  assert.match(html, /allowFullScreen|allowfullscreen/);
-  assert.match(html, /data-pv-vid="vid_starship-s43"/);
+  assert.match(embed, /referrerPolicy="strict-origin-when-cross-origin"/);
+  assert.match(embed, /allowFullScreen/);
+  assert.match(html, /vid="vid_starship-s43"/);
   assert.match(html, /aspect-\[9\/16\]/);
   assert.match(
     visible,
-    /SpaceX\. We do hard stuff\. This is Starship S-43 — Mechazilla caught it\. Same company building with GrokBot's AI development tools\./,
+    /SpaceX\. They do hard stuff\. This is Starship S-43 — Mechazilla caught it\. We build with Grok Bot, the same company catching rockets from space\./,
   );
 });
 

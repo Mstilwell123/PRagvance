@@ -1,21 +1,16 @@
 import Image from "next/image";
 import CtaButtons from "@/components/CtaButtons";
+import IsolatedYouTubeEmbed from "@/components/IsolatedYouTubeEmbed";
 import { INDUSTRY_QUOTES, MUSK_PORTRAIT } from "@/lib/industry-quotes";
 import { SITE } from "@/lib/site";
 
-const STARSHIP_EMBED = "https://www.youtube.com/embed/DpK7YjT7sKg";
 const STARSHIP_TITLE =
   "Incredible footage of Starship S43 being caught by the Mechazilla chopsticks!";
 const STARSHIP_STATEMENT =
-  "SpaceX. We do hard stuff. This is Starship S-43 — Mechazilla caught it. Same company building with GrokBot's AI development tools.";
-const OPTIMUS_EMBED = "https://www.youtube.com/embed/rpWQbBYpaUw";
+  "SpaceX. They do hard stuff. This is Starship S-43 — Mechazilla caught it. We build with Grok Bot, the same company catching rockets from space.";
 const OPTIMUS_TITLE =
   "Elon Musk Shows Off Tesla's Humanoid Robot Optimus at We, Robot Event | TechCrunch";
-const OPTIMUS_NAV_EMBED = "https://www.youtube.com/embed/DrNcXgoFv20";
 const OPTIMUS_NAV_TITLE = "Optimus Navigating Around | Tesla";
-
-const shortFrame =
-  "relative mx-auto aspect-[9/16] w-full max-w-[240px] overflow-hidden rounded-xl border border-[color:var(--line)] bg-black shadow-[0_18px_50px_rgba(0,0,0,0.45)]";
 
 export default function AiAgentsHero() {
   return (
@@ -42,7 +37,7 @@ export default function AiAgentsHero() {
             <span className="block">Buying traditional software</span>
             <span className="block">will soon be obsolete.</span>
           </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
+          <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-[color:var(--text-muted)] md:text-lg">
             Developers, AI trainers, and everyday users will direct AI agents now and in the future.
           </p>
           <CtaButtons className="mt-6 justify-center" />
@@ -57,19 +52,13 @@ export default function AiAgentsHero() {
               Starship S-43
             </h2>
             <div className="mt-3">
-              <div className={shortFrame}>
-                <iframe
-                  className="absolute inset-0 h-full w-full"
-                  src={STARSHIP_EMBED}
-                  title={STARSHIP_TITLE}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  data-pv-vid="vid_starship-s43"
-                  data-pv-platform="youtube"
-                />
-              </div>
+              <IsolatedYouTubeEmbed
+                videoId="DpK7YjT7sKg"
+                title={STARSHIP_TITLE}
+                vid="vid_starship-s43"
+                aspect="short"
+                className="mx-auto w-full max-w-[240px]"
+              />
               <p className="mx-auto mt-4 max-w-[260px] text-center text-sm leading-relaxed text-[color:var(--text)] md:text-[15px]">
                 {STARSHIP_STATEMENT}
               </p>
@@ -159,22 +148,16 @@ export default function AiAgentsHero() {
               id="optimus-heading"
               className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]"
             >
-              We, Robot — Optimus
+              Tesla Optimus
             </h2>
             <div className="mt-3">
-              <div className={shortFrame}>
-                <iframe
-                  className="absolute inset-0 h-full w-full"
-                  src={OPTIMUS_EMBED}
-                  title={OPTIMUS_TITLE}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  data-pv-vid="vid_optimus-techcrunch"
-                  data-pv-platform="youtube"
-                />
-              </div>
+              <IsolatedYouTubeEmbed
+                videoId="rpWQbBYpaUw"
+                title={OPTIMUS_TITLE}
+                vid="vid_optimus-techcrunch"
+                aspect="short"
+                className="mx-auto w-full max-w-[240px]"
+              />
               <blockquote className="mx-auto mt-4 max-w-[260px] text-center">
                 <p className="text-base font-bold leading-snug tracking-tight text-[color:var(--text)] md:text-lg">
                   &ldquo;Whatever you can think of, it will do.&rdquo;
@@ -191,19 +174,13 @@ export default function AiAgentsHero() {
         </div>
 
         <div className="mt-10 md:mt-12" aria-labelledby="optimus-caption">
-          <div className="relative mx-auto aspect-video w-full max-w-3xl overflow-hidden rounded-xl border border-[color:var(--line)] bg-black shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
-            <iframe
-              className="absolute inset-0 h-full w-full"
-              src={OPTIMUS_NAV_EMBED}
-              title={OPTIMUS_NAV_TITLE}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              data-pv-vid="vid_optimus-navigating"
-              data-pv-platform="youtube"
-            />
-          </div>
+          <IsolatedYouTubeEmbed
+            videoId="DrNcXgoFv20"
+            title={OPTIMUS_NAV_TITLE}
+            vid="vid_optimus-navigating"
+            aspect="wide"
+            className="mx-auto w-full max-w-3xl"
+          />
           <h2
             id="optimus-caption"
             className="mx-auto mt-6 max-w-4xl text-center text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"

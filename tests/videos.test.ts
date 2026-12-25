@@ -28,8 +28,10 @@ test("tagged inbound link uses platform, video medium, and the vid", () => {
 test("every on-site video embed is in the registry", () => {
   const embed = /<iframe\b|<video\b|youtube\.com|youtu\.be|player\.vimeo\.com|loom\.com\/share|wistia\.net|fast\.wistia\.com|instagram\.com\/reel/i;
   const vidAttr = /data-pv-vid="(vid_[a-z0-9-]{1,64})"/g;
+  const vidProp = /\bvid="(vid_[a-z0-9-]{1,64})"/g;
   const ids = new Set(VIDEOS.map((video) => video.id));
-  const hits: { file: string; vids: string[] }[] = [];
+  const hits: { file: string; vids: string[]; text: string }[] = [];
+  const callSiteVids: string[] = [];
 
   function walk(dir: string) {
     for (const name of readdirSync(dir)) {
@@ -41,14 +43,27 @@ test("every on-site video embed is in the registry", () => {
       }
       if (!/\.(tsx|jsx)$/.test(name)) continue;
       const text = readFileSync(path, "utf8");
+      if (text.includes("IsolatedYouTubeEmbed")) {
+        callSiteVids.push(...[...text.matchAll(vidProp)].map((match) => match[1] ?? ""));
+      }
       if (!embed.test(text)) continue;
-      hits.push({ file: path, vids: [...text.matchAll(vidAttr)].map((match) => match[1] ?? "") });
+      hits.push({
+        file: path,
+        vids: [...text.matchAll(vidAttr)].map((match) => match[1] ?? ""),
+        text,
+      });
     }
   }
 
   walk(join(process.cwd(), "src"));
   for (const hit of hits) {
-    assert.ok(hit.vids.length > 0, `${hit.file} has a video embed without data-pv-vid`);
-    for (const vid of hit.vids) assert.ok(ids.has(vid), `${vid} in ${hit.file} is missing from the registry`);
+    const vids =
+      hit.vids.length > 0
+        ? hit.vids
+        : hit.file.endsWith("IsolatedYouTubeEmbed.tsx") && /data-pv-vid=\{vid\}/.test(hit.text)
+          ? callSiteVids
+          : [];
+    assert.ok(vids.length > 0, `${hit.file} has a video embed without data-pv-vid`);
+    for (const vid of vids) assert.ok(ids.has(vid), `${vid} in ${hit.file} is missing from the registry`);
   }
 });
