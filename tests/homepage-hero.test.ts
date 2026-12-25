@@ -5,7 +5,6 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AiAgentsHero from "../src/components/AiAgentsHero.tsx";
-import OptimusShowcase from "../src/components/OptimusShowcase.tsx";
 import { INDUSTRY_QUOTES, MUSK_PORTRAIT } from "../src/lib/industry-quotes.ts";
 import { SITE } from "../src/lib/site.ts";
 
@@ -44,33 +43,41 @@ test("homepage hero presents the AI agents thesis with one h1", () => {
   assert.match(home, /How a department works/);
   assert.match(home, /Live offers/);
   assert.match(home, /Take the AI Assessment/);
-  assert.ok(home.indexOf("<AiAgentsHero />") < home.indexOf("<OptimusShowcase />"));
-  assert.ok(home.indexOf("<OptimusShowcase />") < home.indexOf("<HeroCarousel />"));
+  assert.ok(home.indexOf("<AiAgentsHero />") < home.indexOf("<HeroCarousel />"));
+  assert.equal(home.includes("OptimusShowcase"), false);
 });
 
-test("homepage Optimus showcase cites the Tesla video without adding an h1", () => {
-  const html = renderToStaticMarkup(createElement(OptimusShowcase));
+test("homepage hero embeds the TechCrunch Optimus Short and the Tesla navigating video", () => {
+  const html = renderToStaticMarkup(createElement(AiAgentsHero));
   const visible = decode(html).replace(/<[^>]+>/g, " ");
-  const home = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
 
-  assert.equal((html.match(/<h1\b/g) || []).length, 0);
-  assert.match(html, /src="https:\/\/www\.youtube\.com\/embed\/DrNcXgoFv20"/);
-  assert.match(html, /title="Optimus Navigating Around \| Tesla"/);
-  assert.match(html, /loading="lazy"/);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.match(html, /<h2\b[^>]*>\s*We, Robot — Optimus\s*<\/h2>/);
+  assert.match(html, /src="https:\/\/www\.youtube\.com\/embed\/rpWQbBYpaUw"/);
   assert.match(
     html,
-    /allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"/,
+    /title="Elon Musk Shows Off Tesla(?:'|&#x27;)s Humanoid Robot Optimus at We, Robot Event \| TechCrunch"/,
   );
-  assert.match(html, /referrerPolicy="strict-origin-when-cross-origin"/);
-  assert.match(html, /allowFullScreen|allowfullscreen/);
+  assert.match(html, /data-pv-vid="vid_optimus-techcrunch"/);
+  assert.match(html, /src="https:\/\/www\.youtube\.com\/embed\/DrNcXgoFv20"/);
+  assert.match(html, /title="Optimus Navigating Around \| Tesla"/);
   assert.match(html, /data-pv-vid="vid_optimus-navigating"/);
   assert.match(html, /aspect-video/);
   assert.match(visible, /They're not coming, they're here\./);
+  assert.match(html, /text-3xl[\s\S]*font-extrabold[\s\S]*lg:text-5xl/);
+  assert.match(visible, /Whatever you can think of, it will do\./);
+  assert.match(
+    visible,
+    /Elon Musk, We, Robot Event \(Oct 10, 2024\) · Video: TechCrunch \(@TechCrunch\)/,
+  );
+  assert.match(
+    visible,
+    /Embedded via YouTube for editorial context, not an endorsement of Pragvance\./,
+  );
   assert.match(
     visible,
     /Video: Tesla \(@tesla, Oct 2024\) · Published footage cited for editorial context, not an endorsement of Pragvance\./,
   );
-  assert.equal(home.includes("<h1"), false);
 });
 
 test("homepage hero pairs the Starship S-43 embed with Mark's statement", () => {

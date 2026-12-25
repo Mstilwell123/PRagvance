@@ -20,6 +20,13 @@ export const VIDEOS: readonly VideoRecord[] = [
     postedAt: "2026-12-23",
   },
   {
+    id: "vid_optimus-techcrunch",
+    title: "Elon Musk Shows Off Tesla's Humanoid Robot Optimus at We, Robot Event | TechCrunch",
+    platform: "youtube",
+    url: "https://www.youtube.com/watch?v=rpWQbBYpaUw",
+    postedAt: "2024-10-11",
+  },
+  {
     id: "vid_optimus-navigating",
     title: "Optimus Navigating Around | Tesla",
     platform: "youtube",
