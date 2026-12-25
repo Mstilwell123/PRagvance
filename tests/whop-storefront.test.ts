@@ -135,10 +135,12 @@ test("apps cards with a Whop plan open that Whop destination", () => {
   for (const app of APPS) {
     if (app.name === "My Briefing") {
       assert.equal(app.url.startsWith("https://mybriefing.us"), true);
-      assert.equal(app.checkoutUrl, WHOP_CHECKOUT.myBriefing);
       assert.match(html, /https:\/\/mybriefing\.us\//);
-      assert.match(html, /https:\/\/whop\.com\/checkout\/plan_JyVsDuRN6tMMs/);
-      assert.match(html, /Subscribe \$30\/mo/);
+      assert.match(html, /My Briefing turns one spoken thought into an organized day\./);
+      assert.equal(html.includes("Subscribe $30/mo"), false);
+      assert.equal(html.includes("Subscribe for $30/mo"), false);
+      assert.equal(html.includes("$30/mo"), false);
+      assert.equal(html.includes("plan_JyVsDuRN6tMMs"), false);
       continue;
     }
     assert.equal(app.url, expected[app.name], app.name);
