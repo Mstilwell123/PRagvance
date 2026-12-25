@@ -166,6 +166,8 @@ export type Agent = {
   note?: string;
   /** Offer-ladder eyebrow. Defaults to the shared "full AI department" line. */
   offerPathLabel?: string;
+  /** Detail-page hero link to the offer ladder. Defaults to the shared "full AI department" line. */
+  offerPathCta?: string;
   /**
    * Optional face photo: a 512×512 transparent PNG served from
    * /agents/faces/<slug>.png. Omit to keep the drawn illustration.
@@ -539,6 +541,7 @@ const AGENT_ROSTER: readonly Agent[] = [
     ],
     note: "Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes your recordings without your explicit yes.",
     offerPathLabel: "Your path from one kit to a full AI media department",
+    offerPathCta: "See your path from one kit to a full AI media department",
   },
 ];
 

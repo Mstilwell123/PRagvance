@@ -575,6 +575,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(vidbot.includes("Week-1"), false);
   assert.equal(vidbot.includes("An OBS Studio how-to helper."), false);
   assert.match(vidbot, /Your path from one kit to a full AI department/);
+  assert.match(vidbot, /See your path from one kit to a full AI department/);
   assert.equal(vidbot.includes("full AI media department"), false);
   assert.match(vidbot, /Get the \$99 kit/);
   assert.match(vidbot, /Book the \$199 live setup call/);
@@ -603,7 +604,9 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(news.includes("the same $99 kit terms apply"), false);
   assert.match(news, /Put MediaBot to work on your marketing and sales/);
   assert.match(news, /Your path from one kit to a full AI media department/);
+  assert.match(news, /See your path from one kit to a full AI media department/);
   assert.equal(news.includes("Your path from one kit to a full AI department"), false);
+  assert.equal(news.includes("See your path from one kit to a full AI department"), false);
   assert.equal(draftLabelCount(news), 0);
   assert.equal(news.toLowerCase().includes("newscast"), false);
   assert.equal(news.includes("Sorts articles"), false);

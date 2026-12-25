@@ -85,7 +85,7 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
             <KitCheckoutCta agentSlug={agent.slug} agentName={agent.title} />
             <a href="#offer-ladder" className={btnGhost}>
-              See your path from one kit to a full AI department
+              {agent.offerPathCta ?? "See your path from one kit to a full AI department"}
             </a>
           </div>
 
