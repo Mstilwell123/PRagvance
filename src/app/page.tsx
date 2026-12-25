@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AiAgentsHero from "@/components/AiAgentsHero";
 import GrokBotNote from "@/components/GrokBotNote";
 import CtaButtons from "@/components/CtaButtons";
 import Faq from "@/components/Faq";
@@ -11,8 +12,10 @@ import { AI_INTELLECTUAL_CAPITAL_URL, DESKS, SITE } from "@/lib/site";
 export default function HomePage() {
   return (
     <>
-      {/* HERO — six-month AI Workforce carousel (components/HeroCarousel.tsx) */}
-      <section className="relative overflow-hidden bg-[#030b15]" aria-label="Hero">
+      <AiAgentsHero />
+
+      {/* AI Workforce carousel (components/HeroCarousel.tsx) */}
+      <section className="relative overflow-hidden bg-[#030b15]" aria-label="AI Workforce">
         <HeroCarousel />
         <div className="relative z-10 border-t border-[color:var(--line)] bg-black">
           <div className="section-pad mx-auto flex max-w-6xl flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between md:py-10">

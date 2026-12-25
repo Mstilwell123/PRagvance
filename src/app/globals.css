@@ -82,6 +82,12 @@ img {
   height: auto;
 }
 
+/* next/image fill portraits need a covered frame; global height:auto would collapse them. */
+img.object-cover {
+  height: 100%;
+  max-width: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
