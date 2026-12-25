@@ -64,10 +64,12 @@ test("homepage hero embeds the TechCrunch Optimus Short and the Tesla navigating
   assert.match(html, /i\.ytimg\.com\/vi\/DrNcXgoFv20\//);
   assert.match(html, /Play Optimus Navigating Around \| Tesla/);
   assert.match(html, /data-pv-vid="vid_optimus-navigating"/);
-  assert.match(html, /i\.ytimg\.com\/vi\/0Rxb0mFq5io\//);
-  assert.match(html, /Play Tesla Cybercab First Ride: No Wheel, No Driver/);
-  assert.match(html, /data-pv-vid="vid_cybercab-first-ride"/);
+  assert.match(html, /i\.ytimg\.com\/vi\/lTxcMigtYYk\/oardefault\.jpg/);
+  assert.match(html, /Play Tesla Cybercab Picks Me Up/);
+  assert.match(html, /data-pv-vid="vid_cybercab-picks-me-up"/);
   assert.match(html, /aspect-video/);
+  assert.match(html, /bg-black\/90/);
+  assert.equal(html.includes("0Rxb0mFq5io"), false);
   assert.match(visible, /They're not coming, they're here\./);
   assert.match(visible, /Which side is the driver's side\?/);
   assert.match(html, /text-2xl[\s\S]*font-extrabold[\s\S]*lg:text-4xl/);
@@ -86,7 +88,7 @@ test("homepage hero embeds the TechCrunch Optimus Short and the Tesla navigating
   );
   assert.match(
     visible,
-    /Video: Tesla Camper · Embedded via YouTube for editorial context, not an endorsement of Pragvance\./,
+    /Video: Tesla Flex · Embedded via YouTube for editorial context, not an endorsement of Pragvance\./,
   );
 });
 

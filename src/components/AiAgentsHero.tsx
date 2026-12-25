@@ -11,7 +11,7 @@ const STARSHIP_STATEMENT =
 const OPTIMUS_TITLE =
   "Elon Musk Shows Off Tesla's Humanoid Robot Optimus at We, Robot Event | TechCrunch";
 const OPTIMUS_NAV_TITLE = "Optimus Navigating Around | Tesla";
-const CYBERCAB_TITLE = "Tesla Cybercab First Ride: No Wheel, No Driver";
+const CYBERCAB_TITLE = "Tesla Cybercab Picks Me Up 👀😳";
 const showcaseCaption =
   "mt-5 text-center text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl";
 const showcaseNote =
@@ -201,17 +201,18 @@ export default function AiAgentsHero() {
           <div className="min-w-0" aria-labelledby="cybercab-caption">
             <p className={showcaseEyebrow}>Tesla Cybercab</p>
             <IsolatedYouTubeEmbed
-              videoId="0Rxb0mFq5io"
+              videoId="lTxcMigtYYk"
               title={CYBERCAB_TITLE}
-              vid="vid_cybercab-first-ride"
-              aspect="wide"
+              vid="vid_cybercab-picks-me-up"
+              aspect="short"
+              letterbox
               className="w-full"
             />
             <h2 id="cybercab-caption" className={showcaseCaption}>
               Which side is the driver&apos;s side?
             </h2>
             <p className={showcaseNote}>
-              Video: Tesla Camper · Embedded via YouTube for editorial context, not an endorsement of
+              Video: Tesla Flex · Embedded via YouTube for editorial context, not an endorsement of
               Pragvance.
             </p>
           </div>

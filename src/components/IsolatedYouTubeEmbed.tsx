@@ -9,6 +9,7 @@ type Props = {
   title: string;
   vid: string;
   aspect?: Aspect;
+  letterbox?: boolean;
   className?: string;
 };
 
@@ -28,12 +29,18 @@ function Poster({
   videoId,
   title,
   onPlay,
+  vertical = false,
 }: {
   videoId: string;
   title: string;
   onPlay: () => void;
+  vertical?: boolean;
 }) {
-  const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
+  const [poster, setPoster] = useState(
+    vertical
+      ? `https://i.ytimg.com/vi/${videoId}/oardefault.jpg`
+      : `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+  );
 
   return (
     <button
@@ -48,8 +55,10 @@ function Poster({
         alt=""
         className="h-full w-full object-cover object-center"
         onError={() => {
+          const maxres = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
           const fallback = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-          if (poster !== fallback) setPoster(fallback);
+          if (vertical && poster !== maxres && poster !== fallback) setPoster(maxres);
+          else if (poster !== fallback) setPoster(fallback);
         }}
       />
       <span className="absolute inset-0 bg-black/25" aria-hidden="true" />
@@ -82,6 +91,7 @@ export default function IsolatedYouTubeEmbed({
   title,
   vid,
   aspect = "short",
+  letterbox = false,
   className = "",
 }: Props) {
   const [playing, setPlaying] = useState(false);
@@ -111,16 +121,27 @@ export default function IsolatedYouTubeEmbed({
     aspect === "wide"
       ? "relative aspect-video w-full overflow-hidden rounded-xl border border-[color:var(--line)] bg-black"
       : "relative aspect-[9/16] w-full overflow-hidden rounded-xl border border-[color:var(--line)] bg-black";
+  const media =
+    playing && !enlarged ? (
+      <Player videoId={videoId} title={title} vid={vid} />
+    ) : (
+      <Poster
+        videoId={videoId}
+        title={title}
+        onPlay={() => setPlaying(true)}
+        vertical={letterbox}
+      />
+    );
 
   return (
     <div className={className} title={title} data-pv-vid={vid} data-pv-platform="youtube">
-      <div className={frame}>
-        {playing && !enlarged ? (
-          <Player videoId={videoId} title={title} vid={vid} />
-        ) : (
-          <Poster videoId={videoId} title={title} onPlay={() => setPlaying(true)} />
-        )}
-      </div>
+      {letterbox ? (
+        <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-[color:var(--line)] bg-black/90">
+          <div className="relative h-full aspect-[9/16] overflow-hidden bg-black">{media}</div>
+        </div>
+      ) : (
+        <div className={frame}>{media}</div>
+      )}
       <div className="mt-2 flex justify-end">
         <button
           type="button"
@@ -150,7 +171,7 @@ export default function IsolatedYouTubeEmbed({
         >
           <div
             className={
-              aspect === "wide"
+              aspect === "wide" && !letterbox
                 ? "relative aspect-video w-full max-w-5xl overflow-hidden rounded-xl border border-[color:var(--line)] bg-black"
                 : "relative aspect-[9/16] h-[min(85vh,720px)] max-h-[85vh] w-auto overflow-hidden rounded-xl border border-[color:var(--line)] bg-black"
             }

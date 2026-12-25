@@ -34,11 +34,11 @@ export const VIDEOS: readonly VideoRecord[] = [
     postedAt: "2024-10-18",
   },
   {
-    id: "vid_cybercab-first-ride",
-    title: "Tesla Cybercab First Ride: No Wheel, No Driver",
+    id: "vid_cybercab-picks-me-up",
+    title: "Tesla Cybercab Picks Me Up 👀😳",
     platform: "youtube",
-    url: "https://www.youtube.com/watch?v=0Rxb0mFq5io",
-    postedAt: "2026-10-15",
+    url: "https://www.youtube.com/shorts/lTxcMigtYYk",
+    postedAt: "2026-09-06",
   },
 ];
 
