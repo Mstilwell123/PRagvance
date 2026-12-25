@@ -608,7 +608,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(news, /Screen-privacy guardrails/);
   assert.match(news, /Non-destructive versions/);
   assert.match(news, /Bring your own stack &amp; scale/);
-  assert.match(news, /HeyGen, Opus Clip, HyperFrames, Figma, or Google Drive/);
+  assert.match(news, /HeyGen, Higgsfield, Opus Clip, HyperFrames, Figma, or Google Drive/);
   assert.equal(news.includes("Solo today, team tomorrow"), false);
   assert.match(news, /Drafts and review-ready MP4s only/);
   assert.match(news, /never publishes, spends credits, uploads files, or deletes recordings without your explicit yes/);

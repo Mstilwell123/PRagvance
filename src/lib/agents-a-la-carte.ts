@@ -578,7 +578,7 @@ const AGENT_ROSTER: readonly Agent[] = [
           },
           {
             title: "Bring your own stack & scale",
-            body: "Runs the full pipeline solo on day one, plugs into your own HeyGen, Opus Clip, HyperFrames, Figma, or Google Drive accounts, and directs specialist video bots as you grow.",
+            body: "Runs the full pipeline solo on day one, plugs into the stack you bring — like HeyGen, Higgsfield, Opus Clip, HyperFrames, Figma, or Google Drive — and directs specialist video bots as you grow.",
           },
         ],
       },
