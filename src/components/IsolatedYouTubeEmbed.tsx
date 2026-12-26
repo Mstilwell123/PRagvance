@@ -146,7 +146,7 @@ export default function IsolatedYouTubeEmbed({
         <button
           type="button"
           onClick={openEnlarge}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--line)] bg-[color:var(--bg-panel)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--text)] transition hover:border-[color:var(--gold)] hover:text-[color:var(--gold-bright)]"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[color:var(--line)] bg-[color:var(--bg-panel)] px-3 py-2 text-sm font-semibold text-[color:var(--text)] transition hover:border-[color:var(--gold)] hover:text-[color:var(--gold-bright)]"
         >
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden="true">
             <path
@@ -185,7 +185,7 @@ export default function IsolatedYouTubeEmbed({
           <button
             type="button"
             onClick={() => setEnlarged(false)}
-            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/70 text-2xl leading-none text-white"
+            className="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/70 text-2xl leading-none text-white"
             aria-label="Close enlarged video"
           >
             ×

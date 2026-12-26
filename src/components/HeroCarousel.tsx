@@ -70,14 +70,14 @@ export default function HeroCarousel() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="pwh-emblem"
-            src="/brand/pragvance-emblem.webp"
+            src="/brand/pragvance-mark.webp"
             alt="Pragvance.ai"
-            width={720}
-            height={658}
+            width={209}
+            height={160}
             decoding="async"
           />
           <div className="pwh-copy">
-            <p className="pwh-tagline">Pragvance - Practical Advancement with AI</p>
+            <p className="pwh-tagline">Practical AI. Built to advance your business.</p>
             <p className="pwh-sub">We Build AI Agents that Transform Your Business</p>
           </div>
         </div>
@@ -153,7 +153,7 @@ export default function HeroCarousel() {
                   aria-label={`Show Month ${i + 1}: ${c.title}`}
                   onClick={() => show(i)}
                 >
-                  MONTH {i + 1}
+                  {i + 1}
                 </button>
               ))}
             </div>

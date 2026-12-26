@@ -15,6 +15,13 @@
   --text-muted: #c0c8d4;
   --line: rgba(208, 162, 86, 0.35);
   --focus: #01affc;
+  --home-void: #05080d;
+  --home-navy: #07111c;
+  --home-card: #0c1826;
+  --home-ink: #f4f1ea;
+  --home-muted: #b7c0cc;
+  --home-gold: #d4a85a;
+  --home-line: rgba(212, 168, 90, 0.28);
 }
 
 @theme inline {
@@ -42,6 +49,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -59,12 +67,14 @@ html {
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-void);
   color: var(--text);
   font-family: var(--font-sans);
+  font-size: 1rem;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 a {
@@ -119,7 +129,48 @@ img.object-cover {
 }
 
 .section-pad {
-  padding-inline: 1.25rem;
+  padding-inline: 1.125rem;
+}
+
+.home-page {
+  background: var(--home-void);
+  color: var(--home-ink);
+  font-family: var(--font-home-sans), var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-page h1,
+.home-page h2,
+.home-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.home-card {
+  background: var(--home-card);
+  border: 1px solid var(--home-line);
+  border-radius: 1rem;
+  min-height: 100%;
+}
+
+.home-kicker {
+  font-family: var(--font-home-sans), var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--home-gold);
+}
+
+.home-section {
+  border-top: 1px solid var(--home-line);
+}
+
+.home-lead {
+  color: var(--home-ink);
+  font-weight: 650;
 }
 
 @media (min-width: 768px) {

@@ -35,10 +35,10 @@ export default function Footer() {
           <p className="text-sm font-semibold uppercase tracking-wide text-[color:var(--gold)]">
             Explore
           </p>
-          <ul className="mt-3 space-y-2 text-sm text-[color:var(--text-muted)]">
+          <ul className="mt-3 space-y-1 text-sm text-[color:var(--text-muted)]">
             {NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-[color:var(--electric-bright)]">
+                <Link href={item.href} className="inline-flex min-h-11 items-center hover:text-[color:var(--electric-bright)]">
                   {item.label}
                 </Link>
               </li>
