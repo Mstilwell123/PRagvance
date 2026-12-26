@@ -116,35 +116,34 @@ test("gift page presents Whop split-pay under the $2,500 checkout limit", () => 
   assert.match(html, /\$497/);
 });
 
-test("apps cards with a Whop plan open that Whop destination", () => {
+test("apps cards open each app's live landing page", () => {
   const html = renderToStaticMarkup(createElement(AppsPage));
   assert.equal(html.includes("stripe.com"), false);
   assert.equal(html.includes("skool.com"), false);
   const expected: Record<string, string> = {
-    "MinutesIntel.ai": WHOP_CHECKOUT.minutesintel,
-    "ShowPiece.Pro": WHOP_CHECKOUT.showpiece,
-    "AI Intellectual Capital": WHOP_CHECKOUT.intellectualCapital,
-    "App N Saas Builder": WHOP_CHECKOUT.appNSaasBuilder,
-    "AI Spin Up": WHOP_CHECKOUT.spinUpLaunch,
-    "VoiceTalk.app": WHOP_CHECKOUT.voicetalk,
-    "ID-Clare": WHOP_CHECKOUT.idClare,
+    "MinutesIntel.ai": "https://www.minutesintel.ai/",
+    "ShowPiece.Pro": "https://showpiece.pro/",
+    "AI Intellectual Capital": "https://aiintellectualcapital.com/",
+    "App N Saas Builder": "https://www.appnsaasbuilder.com/",
+    "AI Spin Up": "https://www.aispinup.io/",
+    "My Briefing": "https://mybriefing.us/",
+    "VoiceTalk.app": "https://voicetalk.app/",
+    "ID-Clare": "https://id-clare.com/",
   };
   assert.equal(WHOP_CHECKOUT.agentKit, "https://whop.com/checkout/plan_OewEh9bK2kolh");
   assert.equal(WHOP_CHECKOUT.agentSetupCall, "https://whop.com/checkout/plan_GulNVKf5Z9evq");
   assert.equal(WHOP_CHECKOUT.myBriefing, "https://whop.com/checkout/plan_JyVsDuRN6tMMs");
   for (const app of APPS) {
+    assert.equal(app.url, expected[app.name], app.name);
+    assert.equal(app.url.includes("whop.com"), false, app.name);
+    assert.match(html, new RegExp(app.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     if (app.name === "My Briefing") {
-      assert.equal(app.url.startsWith("https://mybriefing.us"), true);
-      assert.match(html, /https:\/\/mybriefing\.us\//);
       assert.match(html, /My Briefing turns one spoken thought into an organized day\./);
       assert.equal(html.includes("Subscribe $30/mo"), false);
       assert.equal(html.includes("Subscribe for $30/mo"), false);
       assert.equal(html.includes("$30/mo"), false);
       assert.equal(html.includes("plan_JyVsDuRN6tMMs"), false);
-      continue;
     }
-    assert.equal(app.url, expected[app.name], app.name);
-    assert.match(html, new RegExp(app.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
 });
 

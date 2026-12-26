@@ -1,5 +1,3 @@
-import { WHOP_CHECKOUT } from "./billing/whop/storefront";
-
 export type ShowcaseApp = {
   name: string;
   url: string;
@@ -21,26 +19,26 @@ export type ShowcaseApp = {
 export const B2B_APPS: ShowcaseApp[] = [
   {
     name: "MinutesIntel.ai",
-    url: WHOP_CHECKOUT.minutesintel,
+    url: "https://www.minutesintel.ai/",
     logo: "/brand/minutesintel/minutesintel-mark.png",
     description:
       "Privacy-first, on-device meeting recording and AI-generated board-quality minutes for CEOs and business consultants.",
   },
   {
     name: "ShowPiece.Pro",
-    url: WHOP_CHECKOUT.showpiece,
+    url: "https://showpiece.pro/",
     logo: "/apps/showpiece.png",
     description: "Turn contractor project photos and clips into branded, narrated videos.",
   },
   {
     name: "AI Intellectual Capital",
-    url: WHOP_CHECKOUT.intellectualCapital,
+    url: "https://aiintellectualcapital.com/",
     logo: "/apps/ai-intellectual-capital.png",
     description: "Training and certification for working with Grok Bot.",
   },
   {
     name: "App N Saas Builder",
-    url: WHOP_CHECKOUT.appNSaasBuilder,
+    url: "https://www.appnsaasbuilder.com/",
     logo: "/apps/appnsaasbuilder.png",
     description: "Know how close your app is to shipping.",
   },
@@ -50,7 +48,7 @@ export const B2B_APPS: ShowcaseApp[] = [
 export const B2C_APPS: ShowcaseApp[] = [
   {
     name: "AI Spin Up",
-    url: WHOP_CHECKOUT.spinUpLaunch,
+    url: "https://www.aispinup.io/",
     logo: "/logos/aispinup-logo.webp",
     still: "/logos/aispinup-logo.png",
     description: "AI agents that support your team, not replace it.",
@@ -63,13 +61,13 @@ export const B2C_APPS: ShowcaseApp[] = [
   },
   {
     name: "VoiceTalk.app",
-    url: WHOP_CHECKOUT.voicetalk,
+    url: "https://voicetalk.app/",
     logo: "/apps/voicetalk.png",
     description: "Speak your language. Hear theirs.",
   },
   {
     name: "ID-Clare",
-    url: WHOP_CHECKOUT.idClare,
+    url: "https://id-clare.com/",
     logo: "/apps/id-clare.png",
     description: "Know who you are in Christ.",
     hideName: true,

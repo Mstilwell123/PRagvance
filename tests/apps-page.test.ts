@@ -11,17 +11,17 @@ import { APPS, B2B_APPS, B2C_APPS } from "../src/lib/apps.ts";
 import { CUSTOM_APP_INTRO_CALL_URL, NAV } from "../src/lib/site.ts";
 
 const B2B = [
-  ["MinutesIntel.ai", "https://whop.com/pragvance-ai/minutesintel/"],
-  ["ShowPiece.Pro", "https://whop.com/checkout/plan_xAdhI5BLVn9ur"],
-  ["AI Intellectual Capital", "https://whop.com/pragvance-ai/ai-intellectual-capital/"],
-  ["App N Saas Builder", "https://whop.com/pragvance-ai/app-n-saas-builder/"],
+  ["MinutesIntel.ai", "https://www.minutesintel.ai/"],
+  ["ShowPiece.Pro", "https://showpiece.pro/"],
+  ["AI Intellectual Capital", "https://aiintellectualcapital.com/"],
+  ["App N Saas Builder", "https://www.appnsaasbuilder.com/"],
 ] as const;
 
 const B2C = [
-  ["AI Spin Up", "https://whop.com/checkout/plan_hCopM8aDBf6Ae"],
+  ["AI Spin Up", "https://www.aispinup.io/"],
   ["My Briefing", "https://mybriefing.us/"],
-  ["VoiceTalk.app", "https://whop.com/pragvance-ai/voicetalk/"],
-  ["ID-Clare", "https://whop.com/pragvance-ai/id-clare/"],
+  ["VoiceTalk.app", "https://voicetalk.app/"],
+  ["ID-Clare", "https://id-clare.com/"],
 ] as const;
 
 test("/apps lists B2B then B2C in Mark's order", () => {
@@ -91,6 +91,7 @@ test("each /apps card is one external link covering the whole card", () => {
     const close = html.indexOf("</a>", heading);
     const card = html.slice(open, close);
     assert.match(card, new RegExp(`href="${url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+    assert.equal(card.includes("whop.com"), false);
     assert.match(card, /target="_blank"/);
     assert.match(card, /rel="noopener noreferrer"/);
     assert.match(card, /cursor-pointer/);
@@ -157,7 +158,7 @@ test("each /apps card is one external link covering the whole card", () => {
       assert.equal(card.includes("Speak the Word"), false);
       assert.equal(card.includes("Live from truth"), false);
       assert.equal(card.includes('text-[color:var(--gold-bright)]">ID-Clare'), false);
-      assert.match(card, /href="https:\/\/whop\.com\/pragvance-ai\/id-clare\/"/);
+      assert.match(card, /href="https:\/\/id-clare\.com\/"/);
     } else if (name !== "AI Spin Up") {
       assert.match(card, new RegExp(`text-\\[color:var\\(--gold-bright\\)\\]">${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
     }
@@ -166,7 +167,7 @@ test("each /apps card is one external link covering the whole card", () => {
   assert.match(html, /"@type":"SoftwareApplication"/);
   assert.match(html, /"name":"ID-Clare"/);
   assert.match(html, /"description":"Know who you are in Christ\."/);
-  assert.match(html, /"url":"https:\/\/whop\.com\/pragvance-ai\/id-clare\/"/);
+  assert.match(html, /"url":"https:\/\/id-clare\.com\/"/);
   assert.match(html, /"image":"https:\/\/pragvance\.ai\/apps\/id-clare\.png"/);
   assert.equal(html.includes("Speak the Word"), false);
   assert.equal(html.includes("Live from truth"), false);
