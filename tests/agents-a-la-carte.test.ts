@@ -46,6 +46,7 @@ const ROSTER = [
   ["tiktokbot", "TikTokBot", "draft"],
   ["bot-builder", "Bot Builder", "draft"],
   ["news-curator", "MediaBot", "draft"],
+  ["dashboard-builder", "Dashboard Builder", "draft"],
 ] as const;
 
 const REMOVED = ["Hack Bot", "AI Video Producer", "Business Skills", "AppNanny"];
@@ -174,7 +175,7 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.equal(source.includes("Join AI Workforce —"), false);
 });
 
-test("the hub is an indexable catalog of 20 agents in one set, with the locked headline", () => {
+test("the hub is an indexable catalog of 21 agents in one set, with the locked headline", () => {
   assert.equal(hubMetadata.title, ALACARTE_NAV_LABEL);
   assert.equal(hubMetadata.alternates?.canonical, ALACARTE_CANONICAL);
   const robots = hubMetadata.robots;
@@ -190,7 +191,7 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   assert.match(html, /Agents à la Carte/);
   assert.match(html, /Each kit is a one-time \$99 Grok Bot agent you install on your own account\./);
   assert.equal(html.includes("Placeholder button"), false);
-  assert.equal(html.includes("The 20 agent kits"), true);
+  assert.equal(html.includes("The 21 agent kits"), true);
   assert.equal(html.includes("Draft preview"), false);
   assert.match(html, /\$99 one-time kit/);
   assert.match(html, /AI Workforce by Pragvance/);
@@ -219,6 +220,7 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   assert.match(html, /Step-by-step OBS Studio help, so every recording and stream looks and sounds right/);
   assert.match(html, /Turn your app idea into a working first version you can open, try, and approve/);
   assert.match(html, /Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
+  assert.match(html, /One clear dashboard for where the business stands, who is doing what, and what to do next/);
   assert.match(html, /Detail page link/);
   assert.match(html, /publish-ready YouTube Shorts, Reels, TikToks, and landing-page videos/);
   assert.equal(html.includes("Role to be decided"), false);
@@ -230,7 +232,7 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
   assert.equal(html.includes("Donna"), false);
   assert.equal(html.toLowerCase().includes("replace your team"), false);
   assert.match(html, /"@type":"ItemList"/);
-  assert.match(html, /"numberOfItems":20/);
+  assert.match(html, /"numberOfItems":21/);
   assert.match(html, /"@type":"Product"/);
   assert.match(html, /"price":"99"/);
   assert.equal(html.includes('"price":"199"'), false);
@@ -243,7 +245,7 @@ test("the hub is an indexable catalog of 20 agents in one set, with the locked h
     assert.equal(html.includes(name), false, name);
   }
   assert.equal((html.match(/View this agent/g) || []).length, 0);
-  assert.equal((html.match(/Detail page link/g) || []).length, 20);
+  assert.equal((html.match(/Detail page link/g) || []).length, 21);
 });
 
 function extractAgentCards(html: string): string[] {
@@ -280,7 +282,7 @@ function extractAgentCards(html: string): string[] {
 test("each hub card stretches one link over the card and the checkbox does not navigate", async () => {
   const html = renderToStaticMarkup(createElement(HubPage));
   const cards = extractAgentCards(html);
-  assert.equal(cards.length, 20);
+  assert.equal(cards.length, 21);
   for (const agent of AGENTS) {
     const href = `/agents-a-la-carte/${agent.slug}`;
     const card = cards.find((item) => item.includes(`href="${href}"`));
@@ -481,7 +483,7 @@ function assertStickyBarLists(container: HTMLElement, agents: readonly { slug: s
   }
 }
 
-test("the sticky selection bar lists every selected agent name for 1, 5, and 20 kits", async () => {
+test("the sticky selection bar lists every selected agent name for 1, 5, and 21 kits", async () => {
   await withAgentCatalog(async ({ React, container, select }) => {
     const one = AGENTS[13];
     await select(one.slug);
@@ -496,7 +498,7 @@ test("the sticky selection bar lists every selected agent name for 1, 5, and 20 
 
     for (const agent of five) await select(agent.slug);
     for (const agent of AGENTS) await select(agent.slug);
-    assert.match(container.textContent ?? "", /20 selected/);
+    assert.match(container.textContent ?? "", /21 selected/);
     assertStickyBarLists(container, AGENTS);
 
     const firstChip = stickyBar(container).querySelector(`[data-selected-kit="${AGENTS[0].slug}"] button`);
@@ -504,7 +506,7 @@ test("the sticky selection bar lists every selected agent name for 1, 5, and 20 
     await React.act(async () => {
       firstChip.click();
     });
-    assert.match(container.textContent ?? "", /19 selected/);
+    assert.match(container.textContent ?? "", /20 selected/);
     assertStickyBarLists(
       container,
       AGENTS.filter((agent) => agent.slug !== AGENTS[0].slug),
@@ -521,8 +523,8 @@ test("the sticky selection bar lists every selected agent name for 1, 5, and 20 
   });
 });
 
-test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
-  assert.equal(AGENTS.length, 20);
+test("the roster is the current 21, with VidBot in Hack Bot's old slot", () => {
+  assert.equal(AGENTS.length, 21);
   assert.deepEqual(
     AGENTS.map((agent) => [agent.slug, agent.title, agent.status]),
     ROSTER.map((row) => [...row]),
@@ -539,13 +541,18 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS.every((agent) => Boolean(agent.cardBlurb && agent.note)), true);
   const tierOf = (slug: string) => AGENTS.find((agent) => agent.slug === slug)?.tier;
   for (const slug of ["chief-of-staff", "coo", "board-admin", "work-tracker"]) assert.equal(tierOf(slug), "coordination", slug);
-  for (const slug of ["app-builder", "website-builder", "bot-builder"]) assert.equal(tierOf(slug), "builder", slug);
+  for (const slug of ["app-builder", "website-builder", "bot-builder", "dashboard-builder"]) assert.equal(tierOf(slug), "builder", slug);
   for (const slug of ["sales-manager", "chief-revenue-officer", "social-bot", "content-marketer", "tiktokbot", "news-curator"]) assert.equal(tierOf(slug), "growth", slug);
   for (const slug of ["research-desk", "opportunity-analyst", "product-judge", "taskmaster", "filing-clerk", "subscript", "vidbot"]) assert.equal(tierOf(slug), "specialist", slug);
   assert.equal(AGENTS[0].summary.includes("working first version"), true);
   assert.equal(Boolean(AGENTS[0].outcomes), false);
   assert.equal(Boolean(AGENTS[19].outcomes), true);
-  assert.equal(AGENTS.filter((agent) => agent.outcomes && agent.outcomes.length > 0).length, 19);
+  assert.equal(AGENTS.filter((agent) => agent.outcomes && agent.outcomes.length > 0).length, 20);
+  assert.equal(AGENTS[20].slug, "dashboard-builder");
+  assert.equal(AGENTS[20].outcomes?.length, 9);
+  assert.match(AGENTS[20].summary, /drowning in tabs/);
+  assert.match(AGENTS[20].cardDescription ?? "", /plain-English dashboard/);
+  assert.match(AGENTS[20].featureCategories?.[1]?.items[2]?.body ?? "", /weekly P&L and sales margin rollup/);
   assert.equal(
     AGENTS.find((agent) => agent.slug === "news-curator")?.featureCategories?.[3]?.items[2]?.title,
     "Bring your own stack & scale",
@@ -573,12 +580,13 @@ test("the roster is the current 20, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS.find((agent) => agent.slug === "tiktokbot")?.status, "draft");
   assert.equal(AGENTS[0].status, "draft");
   assert.equal(AGENTS[19].status, "draft");
+  assert.equal(AGENTS[20].status, "draft");
   assert.equal(AGENTS.find((agent) => agent.slug === "chief-of-staff")?.parent, undefined);
   assert.equal(AGENTS.find((agent) => agent.slug === "coo")?.parent, "chief-of-staff");
   assert.equal(AGENTS.find((agent) => agent.slug === "bot-builder")?.parent, "chief-of-staff");
   assert.equal(AGENTS.find((agent) => agent.slug === "opportunity-analyst")?.parent, "chief-of-staff");
   assert.equal(AGENTS.filter((agent) => agent.parent).length, 3);
-  assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 20);
+  assert.equal(AGENTS.filter((agent) => agent.status === "draft").length, 21);
   assert.deepEqual(
     generateStaticParams().map((item) => item.slug),
     ROSTER.map((row) => row[0]),
@@ -737,7 +745,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(staff, /"price":"99"/);
   assert.equal(staff.includes("aggregateRating"), false);
   assert.equal(staff.includes("FAQPage"), false);
-  assert.match(staff, /Back to all 20 kits/);
+  assert.match(staff, /Back to all 21 kits/);
   assert.equal(staff.includes("Monday brief"), false);
   assert.equal(staff.includes("CSV"), false);
 
@@ -771,6 +779,36 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(sub.includes("Subscription & Bill Auditor"), false);
   assert.match(sub, /Find Every Charge/);
   assert.match(sub, /Lists, warnings, and cancel drafts only/);
+
+  const dashboard = renderToStaticMarkup(
+    await AgentPage({ params: Promise.resolve({ slug: "dashboard-builder" }) }),
+  );
+  assert.match(dashboard, /<h1\b[^>]*>\s*Dashboard Builder\s*<\/h1>/);
+  assert.match(dashboard, /Most owners aren(?:'|&#x27;|&apos;)t short on data/);
+  assert.match(dashboard, /drowning in tabs/);
+  assert.match(dashboard, /Guided Setup &amp; Safe Preview/);
+  assert.match(dashboard, /Four-Tab Executive Layout/);
+  assert.match(dashboard, /Workflow &amp; Team Visibility/);
+  assert.match(dashboard, /Privacy &amp; Trust Guardrails/);
+  assert.match(dashboard, /Needs you, In progress, and Done/);
+  assert.match(dashboard, /weekly P&amp;L and sales margin rollup/);
+  assert.match(dashboard, /spreadsheet or CSV fallback/);
+  assert.match(dashboard, /Never invents numbers or replaces a failed source with zero/);
+  assert.match(dashboard, /Read-only dashboards and drafts only/);
+  assert.match(dashboard, /Start building with Dashboard Builder/);
+  assert.match(dashboard, /Back to all 21 kits/);
+  assert.equal(dashboard.includes("Claude"), false);
+  assert.equal(dashboard.includes("Donna"), false);
+
+  const dashboardMeta = await generateMetadata({ params: Promise.resolve({ slug: "dashboard-builder" }) });
+  assert.equal(
+    dashboardMeta.title && typeof dashboardMeta.title === "object" && "absolute" in dashboardMeta.title
+      ? dashboardMeta.title.absolute
+      : dashboardMeta.title,
+    "Dashboard Builder | Agents a la Carte",
+  );
+  assert.match(String(dashboardMeta.description), /drowning in tabs/);
+  assert.equal(dashboardMeta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/dashboard-builder");
 
   const tiktok = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "tiktokbot" }) }),
@@ -853,6 +891,9 @@ test("retired slugs redirect, and public copy stays commercially safe", () => {
   assert.match(llms, /www\.pragvance\.ai\/agents-a-la-carte/);
   assert.match(llms, /MediaBot: Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
   assert.match(llms, /agents-a-la-carte\/news-curator/);
+  assert.match(llms, /Dashboard Builder:/);
+  assert.match(llms, /agents-a-la-carte\/dashboard-builder/);
+  assert.match(llms, /Twenty-one kits are listed as one set/);
   assert.equal(llms.includes("Coming Soon"), false);
   assert.match(llms, /Practical AI\. Built to advance your business\./);
   assert.equal(statusLabel("draft"), DRAFT_APPROVAL_LABEL);

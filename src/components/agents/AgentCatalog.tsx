@@ -35,7 +35,7 @@ function AgentKitCard({
   return (
     <div
       data-agent-card=""
-      className={`panel relative flex h-[219px] w-[233px] max-w-full cursor-pointer flex-col overflow-hidden p-3 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[color:var(--gold)] hover:shadow-[0_10px_28px_rgba(208,162,86,0.28)] focus-within:border-[color:var(--gold)] focus-within:shadow-[0_10px_28px_rgba(208,162,86,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none md:w-[226px] ${
+      className={`panel relative flex min-h-[248px] w-[233px] max-w-full cursor-pointer flex-col overflow-hidden p-3 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[color:var(--gold)] hover:shadow-[0_10px_28px_rgba(208,162,86,0.28)] focus-within:border-[color:var(--gold)] focus-within:shadow-[0_10px_28px_rgba(208,162,86,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none md:w-[226px] ${
         root ? "gold-glow border-[color:var(--gold)]" : ""
       }`}
     >
@@ -46,7 +46,7 @@ function AgentKitCard({
           aria-pressed={selected}
           aria-label={selected ? `Remove ${agent.title} from selection` : `Select ${agent.title}`}
           onClick={() => onToggle(agent.slug)}
-          className={`relative z-20 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border text-lg font-semibold leading-none ${
+          className={`relative z-20 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border text-lg font-semibold leading-none ${
             selected
               ? "border-[color:var(--gold)] bg-[color:var(--gold)] text-[#08111d]"
               : "border-[color:var(--line)] bg-transparent text-transparent"
@@ -74,7 +74,7 @@ function AgentKitCard({
         href={agentPath(agent.slug)}
         data-detail-page-link=""
         onClick={(event) => event.stopPropagation()}
-        className="relative z-20 mt-auto inline-flex min-h-6 w-fit items-center gap-1 rounded-full border border-[color:var(--electric)] bg-[rgba(9,155,228,0.18)] px-2.5 py-0.5 text-[11px] font-semibold text-[color:var(--electric-bright)] transition hover:border-[color:var(--electric-bright)] hover:bg-[color:var(--electric)] hover:text-[#08111d] focus-visible:border-[color:var(--electric-bright)]"
+        className="relative z-20 mt-auto inline-flex min-h-11 w-fit items-center gap-1 rounded-full border border-[color:var(--electric)] bg-[rgba(9,155,228,0.18)] px-3 py-2 text-[11px] font-semibold text-[color:var(--electric-bright)] transition hover:border-[color:var(--electric-bright)] hover:bg-[color:var(--electric)] hover:text-[#08111d] focus-visible:border-[color:var(--electric-bright)]"
       >
         Detail page link
         <span aria-hidden="true">→</span>
@@ -140,7 +140,7 @@ export default function AgentCatalog() {
 
   return (
     <div>
-      <h2 className="sr-only">The 20 agent kits</h2>
+      <h2 className="sr-only">The 21 agent kits</h2>
       <div
         data-kit-selection-bar=""
         className="panel sticky top-20 z-30 flex flex-col gap-3 border-[color:var(--gold)] px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md sm:flex-row sm:items-start sm:justify-between"
@@ -173,7 +173,7 @@ export default function AgentCatalog() {
                     type="button"
                     aria-label={`Remove ${agent.title} from selection`}
                     onClick={() => toggle(agent.slug)}
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-[color:var(--text-muted)] transition hover:bg-[color:var(--gold)] hover:text-[#08111d]"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-[color:var(--text-muted)] transition hover:bg-[color:var(--gold)] hover:text-[#08111d]"
                   >
                     <span aria-hidden="true">×</span>
                   </button>
@@ -250,7 +250,7 @@ export default function AgentCatalog() {
           </section>
           <p className="mx-auto mt-10 max-w-[760px] text-balance text-center text-[18px] font-medium leading-snug text-[#e8ecf1] md:text-[24px]">
             {ALACARTE_MAP_NOTE.split("Bot Builder")[0]}
-            <Link href={agentPath("bot-builder")} className="font-semibold text-[color:var(--electric-bright)] hover:underline">
+            <Link href={agentPath("bot-builder")} className="inline-flex min-h-11 items-center font-semibold text-[color:var(--electric-bright)] hover:underline">
               Bot Builder
             </Link>
             {ALACARTE_MAP_NOTE.split("Bot Builder")[1]}

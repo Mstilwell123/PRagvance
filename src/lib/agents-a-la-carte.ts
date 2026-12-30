@@ -1,7 +1,8 @@
 /**
  * Buyer-facing roster for Agents a la Carte (draft).
  *
- * Roster (20, one set) from Mark via Captain, Nov 30, 2026:
+ * Roster (21, one set): the original 20 from Mark via Captain, Nov 30, 2026,
+ * plus Dashboard Builder as Agent #21.
  * - 6:23 PM PT: drop the 15/5 split; Hack Bot deferred; one catalog.
  * - 6:24 PM PT: add VidBot in Hack Bot's old slot.
  *
@@ -12,10 +13,11 @@
  * copy. Mark approved publishing on Dec 5, 2026: the hub and detail
  * pages are indexable, and the draft banner is not shown.
  *
- * All twenty kits use the Dec 25, 2026 storefront copy pack for summary,
+ * The original twenty kits use the Dec 25, 2026 storefront copy pack for summary,
  * cardBlurb, featureCategories, and note. Previous summaries stay on
  * cardDescription so SEO metadata is unchanged. MediaBot stays on the
- * verified v7 copy. Page titles stay on the roster names; public-summary
+ * verified v7 copy. Dashboard Builder uses the approved pitch-deck copy.
+ * Page titles stay on the roster names; public-summary
  * name differences are reported to Mark, not renamed here.
  *
  * Removed (do not include): Hack Bot, AI Video Producer, Business Skills,
@@ -1983,6 +1985,141 @@ const AGENT_ROSTER: readonly Agent[] = [
     note: "Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes recordings without your explicit yes.",
     offerPathLabel: "Your path from one kit to a full AI media department",
     offerPathCta: "See your path from one kit to a full AI media department",
+  },
+  {
+    slug: "dashboard-builder",
+    title: "Dashboard Builder",
+    status: "draft",
+    tier: "builder",
+    summary:
+      "Most owners aren't short on data — they're drowning in tabs. One clear dashboard for where the business stands, who is doing what, and what to do next.",
+    cardBlurb:
+      "One clear dashboard for where the business stands, who is doing what, and what to do next.",
+    cardDescription:
+      "Most business owners aren't short on data — they're drowning in tabs. Dashboard Builder turns scattered company numbers, outcomes, team ownership, and real employee workflows into one clear, plain-English dashboard that answers where the business stands, who is doing what, and what to do next. It runs privately in your own account, with least-privilege read-only intake and a spreadsheet or CSV fallback. It never invents numbers or replaces a failed source with zero; missing, unverified, or stale figures are labeled with a timestamp. Every action waits for your yes.",
+    outcomesHeading: "What Dashboard Builder Shows",
+    outcomes: [
+      "Company overview and morning board: Needs you, In progress, and Done, so you see where the business stands in one read.",
+      "Team and workflow ownership: which real employees built and run each workflow, with no employee surveillance.",
+      "Sales and revenue outcomes: targets versus actuals, with the data source and last-updated timestamp.",
+      "Department workload and deadlines: what each department is carrying and what is due.",
+      "Marketing and launch results: how campaigns and launches actually landed.",
+      "Content operations: what is in progress, what is done, and what still needs you.",
+      "Customer onboarding and delivery: where each customer stands from welcome through delivery.",
+      "Weekly P&L and sales margin rollup: live sales figures beside the weekly accounting P&L, so margin leaks show up before the month closes.",
+      "Upgrade path: when a private dashboard is no longer enough, scope a shared multi-user team portal.",
+    ],
+    outcomeDetails: [
+      {
+        title: "Company overview and morning board",
+        body: "Opens on Needs you, In progress, and Done, so you see where the business stands without hunting through tabs.",
+      },
+      {
+        title: "Team and workflow ownership",
+        body: "Shows which real employees built and run each workflow, distinct from AI agents, and never watches private messages, keystrokes, or rankings.",
+      },
+      {
+        title: "Sales and revenue outcomes",
+        body: "Puts targets versus actuals on the page, with the data source and last-updated timestamp beside every figure.",
+      },
+      {
+        title: "Department workload and deadlines",
+        body: "Shows what each department is carrying and which deadlines are coming due.",
+      },
+      {
+        title: "Marketing and launch results",
+        body: "Reports how campaigns and launches landed, using figures you can check.",
+      },
+      {
+        title: "Content operations",
+        body: "Tracks content work in progress, finished pieces, and items still waiting on you.",
+      },
+      {
+        title: "Customer onboarding and delivery",
+        body: "Shows where each customer stands from welcome through delivery, and what is stuck.",
+      },
+      {
+        title: "Weekly P&L and sales margin rollup",
+        body: "Connects live sales figures with the weekly accounting P&L so owners spot margin leaks before the month closes.",
+      },
+      {
+        title: "Upgrade path to a team portal",
+        body: "When a private dashboard is no longer enough, helps scope a shared multi-user team portal.",
+      },
+    ],
+    featureCategories: [
+      {
+        title: "Guided Setup & Safe Preview",
+        items: [
+          {
+            title: "Short setup interview",
+            body: "Asks what to track first, why it matters, and where the data lives, around one clear problem.",
+          },
+          {
+            title: "Sample-data preview",
+            body: "Shows a sample four-tab layout with synthetic sample data before connecting anything.",
+          },
+          {
+            title: "Private read-only intake",
+            body: "Runs in your own account with least-privilege read-only intake, plus a spreadsheet or CSV fallback.",
+          },
+        ],
+      },
+      {
+        title: "Four-Tab Executive Layout",
+        items: [
+          {
+            title: "Morning board",
+            body: "Overview shows Needs you, In progress, and Done, so the morning read stays short.",
+          },
+          {
+            title: "Outcomes you can check",
+            body: "Sales, revenue, marketing, launches, content, and onboarding sit beside targets versus actuals, the data source, and last-updated timestamps.",
+          },
+          {
+            title: "Fits the screen",
+            body: "Uses a standard fit width with zero horizontal scrolling, collapsible details, and a weekly P&L and sales margin rollup.",
+          },
+        ],
+      },
+      {
+        title: "Workflow & Team Visibility",
+        items: [
+          {
+            title: "Real employee ownership",
+            body: "Shows which real employees built or run each workflow, distinct from AI agents, with status and measurable output.",
+          },
+          {
+            title: "Workload and deadlines",
+            body: "Shows department workload, deadlines, and who owns each active workstream.",
+          },
+          {
+            title: "One next step",
+            body: "Names one concrete next step per blocker, including customer onboarding and delivery work that is stuck.",
+          },
+        ],
+      },
+      {
+        title: "Privacy & Trust Guardrails",
+        items: [
+          {
+            title: "Work records only",
+            body: "Reads work records only — never secret employee surveillance, private DMs, keystrokes, or automated employee rankings.",
+          },
+          {
+            title: "Honest missing numbers",
+            body: "Never invents numbers or replaces a failed source with zero; labels Missing, Unverified, or Stale with a timestamp.",
+          },
+          {
+            title: "You approve every action",
+            body: "Never modifies source records, sends messages, or publishes without your explicit yes. When a private dashboard is no longer enough, it can scope a shared team portal.",
+          },
+        ],
+      },
+    ],
+    audience:
+      "Founders, operators, and team leads who want scattered company stats, outcomes, and team workflows in one clear, live dashboard without engineering overhead.",
+    note: "Read-only dashboards and drafts only — Dashboard Builder never modifies source records, monitors private messages, sends messages, or publishes without your explicit yes.",
   },
 ];
 

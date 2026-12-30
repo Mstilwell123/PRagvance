@@ -19,7 +19,7 @@ type Json = { status: number; body: Record<string, unknown> };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_HOURS = 100;
 const KIT_DOLLARS = 99;
-const MAX_KIT_BUNDLE = 20;
+const MAX_KIT_BUNDLE = 21;
 const AGENT_KIT_PRODUCT_ID = "prod_KYagnW8WeBs0W";
 
 export type WhopCheckoutDeps = {

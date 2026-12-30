@@ -230,6 +230,15 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#8a7040",
     prop: "blueprint",
   },
+  "dashboard-builder": {
+    from: "#0c1a2e",
+    to: "#1a3d66",
+    skin: "#c68642",
+    hair: "crop",
+    hairColor: "#1a1410",
+    shirt: "#1d4e89",
+    prop: "chart",
+  },
 };
 
 const stroke = {

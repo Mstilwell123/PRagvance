@@ -447,7 +447,7 @@ test("agent_slugs are deduplicated, unknown slugs are dropped, and empty selecti
   assert.equal((calls[2].body.metadata as Record<string, string>).agent_slug, undefined);
 });
 
-test("1, 5, and 20 selected kits enumerate every agent name within Whop title and description limits", async () => {
+test("1, 5, and 21 selected kits enumerate every agent name within Whop title and description limits", async () => {
   const { fetchImpl, calls } = capture({ id: "ch_named", purchase_url: "https://whop.com/checkout/ch_named/" });
   const live = env({ WHOP_ENVIRONMENT: "production" });
   const five = AGENTS.slice(0, 5);
@@ -465,8 +465,8 @@ test("1, 5, and 20 selected kits enumerate every agent name within Whop title an
     const body = calls[calls.length - 1].body;
     assertKitCheckoutListsNames(body, agents);
     const variant = kitVariant(body);
-    if (agents.length === 20) {
-      assert.equal(String(variant.title), "Pragvance Agent Kits (20)");
+    if (agents.length === 21) {
+      assert.equal(String(variant.title), "Pragvance Agent Kits (21)");
       assert.equal(String(variant.description).includes(agents.map((agent) => agent.title).join(", ")), true);
     }
     if (agents.length === 1) {
@@ -476,7 +476,7 @@ test("1, 5, and 20 selected kits enumerate every agent name within Whop title an
   assert.equal(calls.length, 3);
   assert.equal(kitVariant(calls[0].body).initial_price, 99);
   assert.equal(kitVariant(calls[1].body).initial_price, 495);
-  assert.equal(kitVariant(calls[2].body).initial_price, 1980);
+  assert.equal(kitVariant(calls[2].body).initial_price, 2079);
 });
 
 test("checkout stays off until CHECKOUT_ENABLED and Whop env are set", async () => {
