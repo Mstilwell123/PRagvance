@@ -105,7 +105,7 @@ export default function AgentsALaCartePage() {
           <KitCheckoutCta />
           <a
             href="#offer-ladder"
-            className="inline-flex min-h-10 w-fit items-center justify-center rounded-full border border-[color:var(--line)] px-4 text-sm font-semibold text-[color:var(--text)] no-underline"
+            className="inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-[color:var(--line)] px-4 text-sm font-semibold text-[color:var(--text)] no-underline"
           >
             <span className="sm:hidden">See your path to a full AI department</span>
             <span className="hidden sm:inline">See your path from one kit to a full AI department</span>

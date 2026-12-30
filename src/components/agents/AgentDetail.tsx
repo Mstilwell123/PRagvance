@@ -48,7 +48,7 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
       <article className="section-pad mx-auto max-w-5xl py-12 md:py-20">
         <Link
           href="/agents-a-la-carte"
-          className="text-sm font-semibold text-[color:var(--electric-bright)] hover:underline"
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-[color:var(--electric-bright)] hover:underline"
         >
           Back to Agents a la Carte
         </Link>
@@ -178,7 +178,7 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
 
         <div className="mt-12">
           <Link href="/agents-a-la-carte" className={btnGhost}>
-            Back to all 20 kits
+            Back to all 21 kits
           </Link>
         </div>
 

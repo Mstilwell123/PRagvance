@@ -233,7 +233,7 @@ export default function ChiefOfStaffDetail() {
             href={ALACARTE_PATH}
             className="inline-flex min-h-11 items-center justify-center rounded-full border border-[color:var(--line)] px-6 py-3 text-sm font-semibold text-[color:var(--text)] transition hover:bg-[color:var(--bg-panel)]"
           >
-            Back to all 20 kits
+            Back to all 21 kits
           </Link>
         </div>
       </article>
