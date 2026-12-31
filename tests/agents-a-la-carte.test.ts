@@ -927,3 +927,53 @@ test("every kit detail page renders four categorized feature cards", async () =>
     assert.ok(meta.description, agent.slug);
   }
 });
+
+test("website builder detail uses the signal layout without changing other kits", async () => {
+  const html = renderToStaticMarkup(
+    await AgentPage({ params: Promise.resolve({ slug: "website-builder" }) }),
+  );
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.match(html, /<h1\b[^>]*>\s*Website Builder\s*<\/h1>/);
+  assert.match(html, /A premium website built to be found by buyers on Google and in AI answers/);
+  assert.match(html, /Get the \$99 kit/);
+  assert.match(html, /href="#features"/);
+  assert.match(html, /Explore the kit/);
+  assert.match(html, /One-time purchase · Requires your own Grok Bot account/);
+  assert.match(html, /id="features"/);
+  assert.match(html, /aria-hidden="true"/);
+  assert.equal((html.match(/<path fill="none" stroke="url\(#wb-flow\)"/g) || []).length, 46);
+  assert.match(html, /Premium Design/);
+  assert.match(html, /Built to Be Found/);
+  assert.match(html, /Clean, Correct Builds/);
+  assert.match(html, /You Approve Every Change/);
+  assert.match(html, />01</);
+  assert.match(html, />04</);
+  assert.match(html, /Draft previews only/);
+  assert.match(html, /href="#offer-ladder"/);
+  assert.match(html, /Back to all 21 kits/);
+  assert.match(html, /\$99 one-time kit/);
+  assert.match(html, /from \$50\/mo/);
+  assert.match(html, /\$4,998|2 × \$2,499/);
+  assert.match(html, /\$199 one-time/);
+  assert.match(html, /"@type":"BreadcrumbList"/);
+  assert.equal(html.includes("rounded-[28px]"), false);
+  assert.match(html, /wb-portrait/);
+
+  const meta = await generateMetadata({ params: Promise.resolve({ slug: "website-builder" }) });
+  assert.equal(
+    meta.title && typeof meta.title === "object" && "absolute" in meta.title
+      ? meta.title.absolute
+      : meta.title,
+    "Website Builder | Agents a la Carte",
+  );
+  assert.equal(meta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/website-builder");
+  assert.ok(meta.description);
+  assert.ok(meta.openGraph);
+
+  const vidbot = renderToStaticMarkup(
+    await AgentPage({ params: Promise.resolve({ slug: "vidbot" }) }),
+  );
+  assert.equal(vidbot.includes("Explore the kit"), false);
+  assert.equal(vidbot.includes("wb-portrait"), false);
+  assert.match(vidbot, /See your path from one kit to a full AI department/);
+});
