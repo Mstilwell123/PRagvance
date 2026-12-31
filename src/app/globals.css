@@ -185,7 +185,7 @@ img.object-cover {
   }
 }
 
-/* Website Builder kit detail. Other kits keep the shared AgentDetail template. */
+/* Shared kit detail template. Website Builder is the visual source. */
 .wb-page {
   background: #000000;
   color: #f5f4f1;
@@ -246,29 +246,37 @@ img.object-cover {
 }
 
 .wb-label {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 100%;
   color: #e5b862;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .wb-title {
   margin: 1.25rem auto;
+  max-width: 100%;
   color: #f5f4f1;
-  font-size: clamp(3rem, 7.4vw, 5.625rem);
+  /* 14vw keeps Website Builder at the live 3rem/desktop sizes, and lets long
+     kit names stay intact when text is zoomed to 150%. */
+  font-size: min(clamp(3rem, 7.4vw, 5.625rem), 14vw);
   font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 1.06;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .wb-summary {
-  max-width: 528px;
+  max-width: min(528px, 100%);
   margin: 0 auto;
   color: #c0c8d4;
   font-size: 19px;
   line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
 .wb-actions {

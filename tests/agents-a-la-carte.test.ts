@@ -716,30 +716,17 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(staff, /Drafts and decision lists only/);
   assert.equal(staff.includes("Keeps your AI team pointed at the same goals"), false);
   assert.equal(staff.includes("<h2"), true);
-  assert.match(staff, /Real-life scenarios/);
-  assert.match(staff, /<h2\b[^>]*>\s*Sound familiar\?\s*<\/h2>/);
-  assert.match(staff, /Have you ever forgotten which AI agent you assigned to a job\?/);
-  assert.match(staff, /Your chief of staff never forgets\. He(?:'|&#x27;|&apos;)ll redirect you to the right agent\./);
-  assert.match(staff, /I really like when my chief of staff gives me an update at the end of the day, and in the morning I get a briefing of what is on my to-do list\./);
-  assert.match(staff, /Your chief of staff remembers and sees it all\./);
-  assert.match(staff, /What(?:'|&#x27;|&apos;)s done today\? What(?:'|&#x27;|&apos;)s still waiting on you\?/);
-  assert.match(staff, /Tired of keeping every AI on the same page\?/);
   assert.equal(staff.includes("Do you ever forget"), false);
   assert.equal((staff.match(/<h1\b/g) || []).length, 1);
   assert.equal(staff.includes("You chase agents less"), false);
   assert.equal(staff.includes("nothing goes out"), false);
   assert.equal(staff.includes("no work done twice"), false);
-  assert.match(staff, /Who it(?:'|&#x27;|&apos;)s for:/);
   assert.equal(staff.includes("depends on the agents and tools you already run"), false);
   assert.match(staff, /Add Chief of Staff to the agents you already run/);
-  assert.match(staff, /three or more AI agents/);
-  assert.match(staff, /He keeps your other agents working together/);
   assert.equal(staff.includes("Checkout isn't open yet"), false);
   assert.match(staff, /Get the \$99 kit/);
   assert.match(staff, /Book the \$199 live setup call/);
   assert.equal(staff.includes("replace your team"), false);
-  assert.match(staff, /href="\/agents-a-la-carte\/coo"/);
-  assert.match(staff, /href="\/agents-a-la-carte\/website-builder"/);
   assert.equal(staff.includes("News Curator"), false);
   assert.match(staff, /"@type":"Service"/);
   assert.match(staff, /"price":"99"/);
@@ -928,7 +915,7 @@ test("every kit detail page renders four categorized feature cards", async () =>
   }
 });
 
-test("website builder detail uses the signal layout without changing other kits", async () => {
+test("website builder detail uses the signal layout", async () => {
   const html = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "website-builder" }) }),
   );
@@ -973,7 +960,7 @@ test("website builder detail uses the signal layout without changing other kits"
   const vidbot = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "vidbot" }) }),
   );
-  assert.equal(vidbot.includes("Explore the kit"), false);
-  assert.equal(vidbot.includes("wb-portrait"), false);
+  assert.match(vidbot, /Explore the kit/);
+  assert.match(vidbot, /wb-portrait/);
   assert.match(vidbot, /See your path from one kit to a full AI department/);
 });

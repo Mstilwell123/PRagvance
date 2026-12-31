@@ -502,7 +502,7 @@ export default function AgentPortrait({
   size?: "card" | "detail" | "mark";
   /** Public path such as /agents/faces/<slug>.png. Falls back to the illustration. */
   photo?: string;
-  /** Transparent bust with no rounded frame. Used on the Website Builder detail page. */
+  /** Transparent bust with no rounded frame. Used on kit detail pages. */
   cutout?: boolean;
 }) {
   const spec = PORTRAITS[slug] ?? PORTRAITS["chief-of-staff"];
