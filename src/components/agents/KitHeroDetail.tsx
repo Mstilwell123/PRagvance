@@ -29,17 +29,6 @@ const FEATURE_ICONS: Record<string, readonly string[]> = {
 const buyClass =
   "inline-flex min-h-11 items-center justify-center rounded-full bg-[#d0a256] px-6 py-3 text-center text-sm font-bold text-[#08111d] transition hover:bg-[#e5b862]";
 
-function HeroTitle({ title }: { title: string }) {
-  if (title !== "MarketMind") return title;
-  return (
-    <>
-      Market
-      <wbr />
-      Mind
-    </>
-  );
-}
-
 function FeatureIcon({ d }: { d: string }) {
   return (
     <svg
@@ -112,9 +101,7 @@ export default function KitHeroDetail({ agent }: { agent: Agent }) {
               <p className="wb-label">
                 {agent.heroCategory ?? `${ALACARTE_NAV_LABEL} · ${tier.label}`}
               </p>
-              <h1 className="wb-title">
-                <HeroTitle title={agent.title} />
-              </h1>
+              <h1 className="wb-title">{agent.title}</h1>
               <p className="wb-summary">{agent.summary}</p>
               <div className="wb-actions">
                 <KitCheckoutCta

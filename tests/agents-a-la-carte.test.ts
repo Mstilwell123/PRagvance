@@ -915,7 +915,8 @@ test("every kit detail page renders four categorized feature cards", async () =>
     );
     assert.equal(agent.featureCategories?.length, 4, agent.slug);
     if (agent.slug === "marketmind") {
-      assert.match(html, /<h1\b[^>]*>[\s\S]*Market(?:<wbr\s*\/?>)?Mind[\s\S]*<\/h1>/);
+      assert.match(html, /<h1\b[^>]*>\s*MarketMind\s*<\/h1>/);
+      assert.equal(html.includes("<wbr"), false);
     } else {
       assert.match(html, new RegExp(`<h1\\b[^>]*>\\s*${agent.title}\\s*</h1>`));
     }
@@ -995,7 +996,8 @@ test("marketmind detail uses the same kit hero layout as website builder", async
     await AgentPage({ params: Promise.resolve({ slug: "marketmind" }) }),
   );
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  assert.match(html, /<h1\b[^>]*>[\s\S]*Market(?:<wbr\s*\/?>)?Mind[\s\S]*<\/h1>/);
+  assert.match(html, /<h1\b[^>]*>\s*MarketMind\s*<\/h1>/);
+  assert.equal(html.includes("<wbr"), false);
   assert.match(html, /AI SEARCH VISIBILITY/);
   assert.match(html, /free AI search visibility audit/);
   assert.match(html, /Get the \$99 kit/);
