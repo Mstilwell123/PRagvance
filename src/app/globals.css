@@ -222,7 +222,7 @@ img.object-cover {
 .wb-hero {
   position: relative;
   isolation: isolate;
-  padding: 1.5rem 0 clamp(10rem, 19vw, 14rem);
+  padding: 1.5rem 0 clamp(11rem, 22vw, 17rem);
   text-align: center;
   background: radial-gradient(ellipse at bottom, #071a33, transparent 70%);
 }
@@ -256,11 +256,13 @@ img.object-cover {
 
 .wb-title {
   margin: 1.25rem auto;
+  max-width: 100%;
   color: #f5f4f1;
   font-size: clamp(3rem, 7.4vw, 5.625rem);
   font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 1.06;
+  overflow-wrap: break-word;
 }
 
 .wb-summary {
@@ -324,7 +326,7 @@ img.object-cover {
   align-items: center;
   justify-content: space-between;
   color: #57b2ff;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.16em;

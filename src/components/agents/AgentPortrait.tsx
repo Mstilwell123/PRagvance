@@ -239,6 +239,15 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#1d4e89",
     prop: "chart",
   },
+  marketmind: {
+    from: "#071428",
+    to: "#123056",
+    skin: "#e0b089",
+    hair: "crop",
+    hairColor: "#1b140f",
+    shirt: "#1a4f8a",
+    prop: "search",
+  },
 };
 
 const stroke = {
@@ -502,7 +511,7 @@ export default function AgentPortrait({
   size?: "card" | "detail" | "mark";
   /** Public path such as /agents/faces/<slug>.png. Falls back to the illustration. */
   photo?: string;
-  /** Transparent bust with no rounded frame. Used on the Website Builder detail page. */
+  /** Transparent bust with no rounded frame. Used on the centered kit hero pages. */
   cutout?: boolean;
 }) {
   const spec = PORTRAITS[slug] ?? PORTRAITS["chief-of-staff"];
@@ -536,7 +545,7 @@ export default function AgentPortrait({
       viewBox="0 0 160 160"
       width={160}
       height={160}
-      className={`${dim} shrink-0`}
+      className={`${cutout ? "wb-portrait" : dim} shrink-0`}
       role="img"
       aria-label={`${title} illustration`}
     >

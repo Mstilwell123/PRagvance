@@ -1,8 +1,8 @@
 /**
  * Buyer-facing roster for Agents a la Carte (draft).
  *
- * Roster (21, one set): the original 20 from Mark via Captain, Nov 30, 2026,
- * plus Dashboard Builder as Agent #21.
+ * Roster (22, one set): the original 20 from Mark via Captain, Nov 30, 2026,
+ * plus Dashboard Builder as Agent #21 and MarketMind as Agent #22.
  * - 6:23 PM PT: drop the 15/5 split; Hack Bot deferred; one catalog.
  * - 6:24 PM PT: add VidBot in Hack Bot's old slot.
  *
@@ -178,6 +178,8 @@ export type Agent = {
   offerPathLabel?: string;
   /** Detail-page hero link to the offer ladder. Defaults to the shared "full AI department" line. */
   offerPathCta?: string;
+  /** Optional gold category line on the centered kit hero. Defaults to the catalog and tier labels. */
+  heroCategory?: string;
   /**
    * Optional face photo: a 512×512 transparent PNG served from
    * /agents/faces/<slug>.png. Omit to keep the drawn illustration.
@@ -2121,12 +2123,103 @@ const AGENT_ROSTER: readonly Agent[] = [
       "Founders, operators, and team leads who want scattered company stats, outcomes, and team workflows in one clear, live dashboard without engineering overhead.",
     note: "Read-only dashboards and drafts only — Dashboard Builder never modifies source records, monitors private messages, sends messages, or publishes without your explicit yes.",
   },
+  {
+    slug: "marketmind",
+    title: "MarketMind",
+    status: "draft",
+    tier: "growth",
+    heroCategory: "AI SEARCH VISIBILITY",
+    summary:
+      "A free AI search visibility audit, then the three highest-impact fixes for how your business shows up in AI answers and search.",
+    cardBlurb: "A free AI search visibility audit, then the three highest-impact fixes.",
+    cardDescription:
+      "MarketMind starts with a free AI search visibility audit. It checks how a business shows up in AI answer engines and search, gives the three highest-impact fixes, drafts the fix copy and briefs for the owner to approve, and later re-runs the audit to compare progress. Website code changes are handed off as draft briefs. The owner approves every change.",
+    outcomes: [
+      "See how the business shows up in AI answer engines and search.",
+      "Get the three highest-impact fixes from the audit.",
+      "Review draft fix copy and briefs before anything changes.",
+      "Re-run the audit later to compare progress.",
+    ],
+    audience: "Owners who want to know how their business shows up in AI answers and search.",
+    featureCategories: [
+      {
+        title: "Free AI Visibility Audit",
+        items: [
+          {
+            title: "AI answer engines",
+            body: "Checks how the business shows up in AI answer engines.",
+          },
+          {
+            title: "Search",
+            body: "Checks how the business shows up in search.",
+          },
+          {
+            title: "Free front door",
+            body: "Starts with a free AI search visibility audit.",
+          },
+        ],
+      },
+      {
+        title: "Three Fixes That Matter",
+        items: [
+          {
+            title: "Three fixes",
+            body: "Gives the three highest-impact fixes from the audit.",
+          },
+          {
+            title: "AI answers",
+            body: "Bases those fixes on how the business shows up in AI answer engines.",
+          },
+          {
+            title: "Search results",
+            body: "Bases those fixes on how the business shows up in search.",
+          },
+        ],
+      },
+      {
+        title: "Drafts Ready to Ship",
+        items: [
+          {
+            title: "Fix copy",
+            body: "Drafts the fix copy for the owner to approve.",
+          },
+          {
+            title: "Fix briefs",
+            body: "Drafts the fix briefs for the owner to approve.",
+          },
+          {
+            title: "Website handoff",
+            body: "Hands website code changes off as draft briefs.",
+          },
+        ],
+      },
+      {
+        title: "You Approve Every Change",
+        items: [
+          {
+            title: "Owner approval",
+            body: "The owner approves every change.",
+          },
+          {
+            title: "Progress check",
+            body: "Later re-runs the audit to compare progress.",
+          },
+          {
+            title: "Drafts until yes",
+            body: "Website code changes stay draft briefs until the owner approves.",
+          },
+        ],
+      },
+    ],
+    note: "Draft briefs only — MarketMind never changes website code or publishes without your explicit yes.",
+  },
 ];
 
-/** Face photo for every kit. Files are 512×512 transparent PNGs. */
+/** Face photo for every kit that has a file. Files are 512×512 transparent PNGs. */
 export const AGENTS: readonly Agent[] = AGENT_ROSTER.map((agent) => ({
   ...agent,
-  photo: `/agents/faces/${agent.slug}.png`,
+  // MarketMind uses the drawn fallback until public/agents/faces/marketmind.png is supplied.
+  photo: agent.slug === "marketmind" ? undefined : `/agents/faces/${agent.slug}.png`,
 }));
 
 /** Old Nov 27 slugs and retired names. Permanent redirects to the current roster. */

@@ -54,10 +54,10 @@ function paidKitEvent(input: {
 }
 
 test("every AGENTS slug has a delivery manifest entry with setup steps and a first-run prompt", () => {
-  assert.equal(AGENTS.length, 21);
-  assert.equal(KIT_DELIVERY_MANIFEST.length, 21);
+  assert.equal(AGENTS.length, 22);
+  assert.equal(KIT_DELIVERY_MANIFEST.length, 22);
   const slugs = new Set(KIT_DELIVERY_MANIFEST.map((entry) => entry.slug));
-  assert.equal(slugs.size, 21);
+  assert.equal(slugs.size, 22);
   for (const agent of AGENTS) {
     const entry = KIT_DELIVERY_MANIFEST.find((item) => item.slug === agent.slug);
     assert.ok(entry, `missing manifest for ${agent.slug}`);

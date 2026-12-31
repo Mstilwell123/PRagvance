@@ -3,6 +3,7 @@ import AgentPortrait from "@/components/agents/AgentPortrait";
 import KitCheckoutCta from "@/components/agents/KitCheckoutCta";
 import OfferLadder from "@/components/agents/OfferLadder";
 import {
+  AGENTS,
   ALACARTE_NAV_LABEL,
   TIERS,
   agentCanonical,
@@ -178,7 +179,7 @@ export default function AgentDetail({ agent }: { agent: Agent }) {
 
         <div className="mt-12">
           <Link href="/agents-a-la-carte" className={btnGhost}>
-            Back to all 21 kits
+            Back to all {AGENTS.length} kits
           </Link>
         </div>
 

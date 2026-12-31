@@ -3,7 +3,7 @@ const CURVES = Array.from({ length: 46 }, (_, i) => ({
   d: `M-10 ${20 + i * 5} C350 ${-45 + i * 14} 470 ${565 - i * 6} 815 ${255 + i * 2} S1110 ${-175 + i * 13} 1460 ${142 + i * 6}`,
 }));
 
-export default function WebsiteBuilderWave() {
+export default function KitDetailWave() {
   return (
     <svg
       className="wb-wave"

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AgentDetail from "@/components/agents/AgentDetail";
 import ChiefOfStaffDetail from "@/components/agents/ChiefOfStaffDetail";
-import WebsiteBuilderDetail from "@/components/agents/WebsiteBuilderDetail";
+import KitHeroDetail from "@/components/agents/KitHeroDetail";
 import {
   AGENTS,
   ALACARTE_INDEXABLE,
@@ -61,6 +61,8 @@ export default async function AgentDetailPage({
   const agent = agentBySlug(slug);
   if (!agent) notFound();
   if (agent.slug === "chief-of-staff") return <ChiefOfStaffDetail />;
-  if (agent.slug === "website-builder") return <WebsiteBuilderDetail agent={agent} />;
+  if (agent.slug === "website-builder" || agent.slug === "marketmind") {
+    return <KitHeroDetail agent={agent} />;
+  }
   return <AgentDetail agent={agent} />;
 }
