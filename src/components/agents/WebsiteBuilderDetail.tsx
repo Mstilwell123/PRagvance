@@ -83,7 +83,7 @@ export default function WebsiteBuilderDetail({ agent }: { agent: Agent }) {
                 slug={agent.slug}
                 title={agent.title}
                 size="detail"
-                photo={agent.photo}
+                photo="/agents/faces/website-builder-fade.png"
                 cutout
               />
               <p className="wb-label">
