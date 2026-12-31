@@ -272,7 +272,7 @@ img.object-cover {
   max-width: 528px;
   margin: 0 auto;
   color: #c0c8d4;
-  font-size: 19px;
+  font-size: 1.1875rem;
   line-height: 1.5;
 }
 
@@ -418,7 +418,7 @@ img.object-cover {
   }
 
   .wb-summary {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
 }
 
