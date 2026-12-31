@@ -495,20 +495,28 @@ export default function AgentPortrait({
   title,
   size = "card",
   photo,
+  cutout = false,
 }: {
   slug: string;
   title: string;
   size?: "card" | "detail" | "mark";
   /** Public path such as /agents/faces/<slug>.png. Falls back to the illustration. */
   photo?: string;
+  /** Transparent bust with no rounded frame. Used on the Website Builder detail page. */
+  cutout?: boolean;
 }) {
   const spec = PORTRAITS[slug] ?? PORTRAITS["chief-of-staff"];
   const dim =
     size === "detail" ? "h-36 w-36 md:h-44 md:w-44" : size === "mark" ? "h-20 w-20" : "h-28 w-28";
-  const sizes = size === "detail" ? "(min-width: 768px) 176px, 144px" : size === "mark" ? "80px" : "112px";
+  const sizes = size === "detail" ? "(min-width: 768px) 192px, 144px" : size === "mark" ? "80px" : "112px";
 
   if (photo) {
-    const radius = size === "detail" ? "rounded-[28px] md:rounded-[36px]" : "rounded-[16px]";
+    const radius = cutout
+      ? ""
+      : size === "detail"
+        ? "rounded-[28px] md:rounded-[36px]"
+        : "rounded-[16px]";
+    const fit = cutout ? "object-contain" : "object-cover";
     return (
       <Image
         src={photo}
@@ -516,7 +524,9 @@ export default function AgentPortrait({
         width={512}
         height={512}
         sizes={sizes}
-        className={`${dim} ${radius} shrink-0 object-cover object-center`}
+        className={[cutout ? "wb-portrait" : dim, radius, "shrink-0", fit, "object-center"]
+          .filter(Boolean)
+          .join(" ")}
       />
     );
   }
