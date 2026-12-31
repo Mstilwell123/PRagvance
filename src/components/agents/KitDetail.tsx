@@ -89,9 +89,32 @@ function FeatureIcon({ d }: { d: string }) {
   );
 }
 
+/** Detail-page portraits with leftover cutout blocks and hair halos removed. Catalog cards keep the original photos. */
+const FADE_PORTRAITS = new Set([
+  "website-builder",
+  "chief-of-staff",
+  "app-builder",
+  "research-desk",
+  "chief-revenue-officer",
+  "opportunity-analyst",
+  "product-judge",
+  "board-admin",
+  "taskmaster",
+  "filing-clerk",
+  "work-tracker",
+  "vidbot",
+  "social-bot",
+  "content-marketer",
+  "subscript",
+  "tiktokbot",
+  "bot-builder",
+  "news-curator",
+  "sales-manager",
+  "coo",
+]);
+
 function portraitSrc(agent: Agent): string | undefined {
-  if (agent.slug === "website-builder") return "/agents/faces/website-builder-fade.png";
-  if (agent.slug === "chief-of-staff") return "/agents/faces/chief-of-staff-fade.png";
+  if (FADE_PORTRAITS.has(agent.slug)) return `/agents/faces/${agent.slug}-fade.png`;
   return agent.photo;
 }
 
