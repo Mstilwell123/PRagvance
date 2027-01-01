@@ -554,7 +554,12 @@ test("the roster is the current 22, with VidBot in Hack Bot's old slot", () => {
   assert.equal(AGENTS[21].title, "AI Audit Bot");
   assert.equal(AGENTS[21].heroCategory, "AI SEARCH VISIBILITY");
   assert.equal(AGENTS[21].photo, "/agents/faces/ai-audit-bot.png");
-  assert.match(AGENTS[21].summary, /free AI search visibility audit/);
+  assert.match(AGENTS[21].summary, /Always-on AI visibility management/);
+  assert.match(AGENTS[21].cardDescription ?? "", /re-runs your AI audit on a schedule/);
+  assert.equal(AGENTS[21].featureCategories?.[0]?.title, "Always-On AI Audit");
+  assert.equal(AGENTS[21].featureCategories?.[1]?.title, "Catches Changes Early");
+  assert.equal(AGENTS[21].featureCategories?.[2]?.title, "Fixes Drafted Automatically");
+  assert.equal(AGENTS[21].featureCategories?.[3]?.title, "You Approve Every Change");
   assert.equal(AGENTS[20].outcomes?.length, 9);
   assert.match(AGENTS[20].summary, /drowning in tabs/);
   assert.match(AGENTS[20].cardDescription ?? "", /plain-English dashboard/);
@@ -996,20 +1001,25 @@ test("ai audit bot detail uses the same kit hero layout as website builder", asy
   assert.match(html, /<img\b[^>]*alt="AI Audit Bot"/);
   assert.equal(html.includes("illustration"), false);
   assert.match(html, /AI SEARCH VISIBILITY/);
-  assert.match(html, /free AI search visibility audit/);
+  assert.match(html, /Always-on AI visibility management/);
   assert.match(html, /Get the \$99 kit/);
   assert.match(html, /href="#features"/);
   assert.match(html, /Explore the kit/);
   assert.match(html, /One-time purchase · Requires your own Grok Bot account/);
   assert.match(html, /id="features"/);
   assert.equal((html.match(/<path fill="none" stroke="url\(#wb-flow\)"/g) || []).length, 46);
-  assert.match(html, /Free AI Visibility Audit/);
-  assert.match(html, /Three Fixes That Matter/);
-  assert.match(html, /Drafts Ready to Ship/);
+  assert.match(html, /Always-On AI Audit/);
+  assert.match(html, /Catches Changes Early/);
+  assert.match(html, /Fixes Drafted Automatically/);
   assert.match(html, /You Approve Every Change/);
+  assert.match(html, /ChatGPT, Google AI Overviews, and Perplexity/);
+  assert.match(html, /Reports repeated runs as a range/);
   assert.match(html, />01</);
   assert.match(html, />04</);
-  assert.match(html, /Draft briefs only/);
+  assert.match(html, /Drafts only/);
+  assert.equal(html.includes("FAQPage"), false);
+  assert.match(html, /"@type":"WebPage"/);
+  assert.match(html, /No ranking guarantees/);
   assert.match(html, /href="#offer-ladder"/);
   assert.match(html, /Back to all 22 kits/);
   assert.match(html, /\$99 one-time kit/);
@@ -1026,8 +1036,14 @@ test("ai audit bot detail uses the same kit hero layout as website builder", asy
     "AI Audit Bot | Agents a la Carte",
   );
   assert.equal(meta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/ai-audit-bot");
-  assert.match(String(meta.description), /free AI search visibility audit/);
+  assert.match(String(meta.description), /Always-on AI visibility management/);
+  assert.match(String(meta.description), /re-runs your AI audit on a schedule/);
   assert.ok(meta.openGraph);
+  const ogDescription =
+    meta.openGraph && typeof meta.openGraph === "object" && "description" in meta.openGraph
+      ? String(meta.openGraph.description)
+      : "";
+  assert.match(ogDescription, /Always-on AI visibility management/);
 
   const dashboard = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "dashboard-builder" }) }),

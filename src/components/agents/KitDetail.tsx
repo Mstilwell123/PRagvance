@@ -8,6 +8,7 @@ import {
   ALACARTE_NAV_LABEL,
   TIERS,
   agentCanonical,
+  agentSeoDescription,
   type Agent,
 } from "@/lib/agents-a-la-carte";
 import {
@@ -187,6 +188,16 @@ export default function KitDetail({ agent }: { agent: Agent }) {
         },
       }
     : null;
+  const pageLd =
+    agent.slug === "ai-audit-bot"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: agent.title,
+          description: agentSeoDescription(agent),
+          url: agentCanonical(agent.slug),
+        }
+      : null;
 
   return (
     <>
@@ -198,6 +209,12 @@ export default function KitDetail({ agent }: { agent: Agent }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }}
+        />
+      ) : null}
+      {pageLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
         />
       ) : null}
       <article className="wb-page">

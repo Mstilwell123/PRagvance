@@ -2130,62 +2130,62 @@ const AGENT_ROSTER: readonly Agent[] = [
     tier: "growth",
     heroCategory: "AI SEARCH VISIBILITY",
     summary:
-      "A free AI search visibility audit, then the three highest-impact fixes for how your business shows up in AI answers and search.",
-    cardBlurb: "A free AI search visibility audit, then the three highest-impact fixes.",
+      "Always-on AI visibility management that re-runs your AI audit on a schedule, spots what changed, and drafts the next fixes for you to approve.",
+    cardBlurb: "Always-on AI visibility management, with the next fixes drafted for you to approve.",
     cardDescription:
-      "AI Audit Bot starts with a free AI search visibility audit. It checks how a business shows up in AI answer engines and search, gives the three highest-impact fixes, drafts the fix copy and briefs for the owner to approve, and later re-runs the audit to compare progress. Website code changes are handed off as draft briefs. The owner approves every change.",
+      "Always-on AI visibility management. AI Audit Bot re-runs your AI audit on a schedule, spots what changed, and drafts the next fixes for you to approve. No ranking guarantees.",
     outcomes: [
-      "See how the business shows up in AI answer engines and search.",
-      "Get the three highest-impact fixes from the audit.",
-      "Review draft fix copy and briefs before anything changes.",
-      "Re-run the audit later to compare progress.",
+      "Re-check ChatGPT, Google AI Overviews, and Perplexity on a schedule.",
+      "See what changed since the last run, including when a competitor is named instead.",
+      "Review drafted profile, listing, and service-page fixes before anything goes live.",
+      "Approve every change. Nothing goes live without your yes.",
     ],
-    audience: "Owners who want to know how their business shows up in AI answers and search.",
+    audience: "Owners who want their AI visibility managed on an ongoing schedule, with every change approved first.",
     featureCategories: [
       {
-        title: "Free AI Visibility Audit",
+        title: "Always-On AI Audit",
         items: [
           {
-            title: "AI answer engines",
-            body: "Checks how the business shows up in AI answer engines.",
+            title: "Scheduled re-checks",
+            body: "Re-checks ChatGPT, Google AI Overviews, and Perplexity on a schedule.",
           },
           {
-            title: "Search",
-            body: "Checks how the business shows up in search.",
+            title: "Repeated runs",
+            body: "Reports repeated runs as a range.",
           },
           {
-            title: "Free front door",
-            body: "Starts with a free AI search visibility audit.",
+            title: "Free audit first",
+            body: "Starts from the free audit.",
           },
         ],
       },
       {
-        title: "Three Fixes That Matter",
+        title: "Catches Changes Early",
         items: [
           {
-            title: "Three fixes",
-            body: "Gives the three highest-impact fixes from the audit.",
+            title: "Run comparison",
+            body: "Compares each run to the last.",
           },
           {
-            title: "AI answers",
-            body: "Bases those fixes on how the business shows up in AI answer engines.",
+            title: "Competitor named",
+            body: "Flags when a competitor gets named instead.",
           },
           {
-            title: "Search results",
-            body: "Bases those fixes on how the business shows up in search.",
+            title: "Local presence",
+            body: "Watches Google Business Profile, reviews, and listings.",
           },
         ],
       },
       {
-        title: "Drafts Ready to Ship",
+        title: "Fixes Drafted Automatically",
         items: [
           {
-            title: "Fix copy",
-            body: "Drafts the fix copy for the owner to approve.",
+            title: "Top three fixes",
+            body: "Picks the top three fixes each cycle.",
           },
           {
-            title: "Fix briefs",
-            body: "Drafts the fix briefs for the owner to approve.",
+            title: "Profile and pages",
+            body: "Drafts profile, listing, and service-page changes.",
           },
           {
             title: "Website handoff",
@@ -2197,21 +2197,21 @@ const AGENT_ROSTER: readonly Agent[] = [
         title: "You Approve Every Change",
         items: [
           {
-            title: "Owner approval",
-            body: "The owner approves every change.",
+            title: "Your yes first",
+            body: "Nothing goes live without your yes.",
           },
           {
-            title: "Progress check",
-            body: "Later re-runs the audit to compare progress.",
+            title: "Cycle report",
+            body: "Sends a progress report each cycle.",
           },
           {
-            title: "Drafts until yes",
-            body: "Website code changes stay draft briefs until the owner approves.",
+            title: "Your Grok Bot",
+            body: "Runs on your own Grok Bot account.",
           },
         ],
       },
     ],
-    note: "Draft briefs only — AI Audit Bot never changes website code or publishes without your explicit yes.",
+    note: "Drafts only — AI Audit Bot never changes website code or publishes without your explicit yes.",
   },
 ];
 
