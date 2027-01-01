@@ -5,29 +5,10 @@ import { useState } from "react";
 import { HEADER_NAV } from "@/lib/site";
 
 const textLink =
-  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-2 text-xs text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)] xl:px-2.5 xl:text-sm";
+  "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-2 text-xs text-[color:var(--text-muted)] transition hover:text-[color:var(--electric-bright)] xl:px-2.5 xl:text-sm";
 
-function NavLabel({ label }: { label: string }) {
-  if (label !== "AI Spin Up") return label;
-  return (
-    <>
-      <picture>
-        <source srcSet="/logos/aispinup-mark.png" media="(prefers-reduced-motion: reduce)" />
-        <img
-          src="/logos/aispinup-mark.webp"
-          alt=""
-          width={23}
-          height={22}
-          className="h-[22px] w-auto shrink-0"
-          style={{ height: 22, width: "auto" }}
-        />
-      </picture>
-      {label}
-    </>
-  );
-}
 const bookButton =
-  "whitespace-nowrap rounded-full border border-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-[color:var(--gold)] transition hover:bg-[rgba(208,162,86,0.12)]";
+  "inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-[color:var(--gold)] px-3 py-2 text-center text-sm font-semibold text-[color:var(--gold)] transition hover:bg-[rgba(208,162,86,0.12)]";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -67,11 +48,11 @@ export default function Header() {
                 rel="noopener noreferrer"
                 className={textLink}
               >
-                <NavLabel label={item.label} />
+                {item.label}
               </a>
             ) : (
               <Link key={item.href} href={item.href} className={textLink}>
-                <NavLabel label={item.label} />
+                {item.label}
               </Link>
             ),
           )}
@@ -107,7 +88,7 @@ export default function Header() {
                   className="flex items-center gap-2 rounded-lg px-3 py-3 text-[color:var(--text)] hover:bg-[color:var(--bg-panel)] hover:text-[color:var(--electric-bright)]"
                   onClick={() => setOpen(false)}
                 >
-                  <NavLabel label={item.label} />
+                  {item.label}
                 </a>
               ) : (
                 <Link
@@ -116,7 +97,7 @@ export default function Header() {
                   className="flex items-center gap-2 rounded-lg px-3 py-3 text-[color:var(--text)] hover:bg-[color:var(--bg-panel)] hover:text-[color:var(--electric-bright)]"
                   onClick={() => setOpen(false)}
                 >
-                  <NavLabel label={item.label} />
+                  {item.label}
                 </Link>
               ),
             )}

@@ -87,7 +87,12 @@ export function contactLeadUpsert(lead: LeadInput, locationId: string, env: Node
     locationId,
     ...nameFields(lead.name),
     email: lead.email,
-    source: lead.utm.utm_source ? `pragvance.ai (${lead.utm.utm_source})` : "pragvance.ai contact form",
+    source:
+      lead.source === "ai-audit"
+        ? "ai-audit"
+        : lead.utm.utm_source
+          ? `pragvance.ai (${lead.utm.utm_source})`
+          : "pragvance.ai contact form",
     customFields,
     attributionSource: ghlAttributionSource(lead.utm),
   };
@@ -97,6 +102,7 @@ export function contactLeadNote(lead: LeadInput): string {
   const utmLines = Object.entries(lead.utm).map(([k, v]) => `${k}: ${v}`);
   return [
     `Offer: ${lead.offer}`,
+    lead.source && `Source: ${lead.source}`,
     lead.building && `What they're building: ${lead.building}`,
     lead.message && `Message: ${lead.message}`,
     ...utmLines,
@@ -137,7 +143,8 @@ export async function sendLeadToCrm(
   const id: string | undefined = (await res.json())?.contact?.id;
   if (!id) throw new Error("upsert returned no contact id");
 
-  const tagRes = await post(`/contacts/${id}/tags`, { tags: [LEAD_TAG] }, CALL_TIMEOUT_MS);
+  const tags = lead.source === "ai-audit" ? [LEAD_TAG, "ai-audit"] : [LEAD_TAG];
+  const tagRes = await post(`/contacts/${id}/tags`, { tags }, CALL_TIMEOUT_MS);
   if (!tagRes.ok) throw new Error(`tags ${tagRes.status}: ${(await tagRes.text()).slice(0, 300)}`);
 
   const noteRes = await post(`/contacts/${id}/notes`, { body: contactLeadNote(lead) }, CALL_TIMEOUT_MS);

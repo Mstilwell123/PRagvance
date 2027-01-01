@@ -99,42 +99,33 @@ test("the nav keeps existing links and includes Agents a la Carte", () => {
 });
 
 const HEADER_ORDER = [
-  ["AI Spin Up", "https://www.aispinup.io"],
   ["Agents a la Carte", "/agents-a-la-carte"],
   ["App / Saas", "/apps"],
+  ["AI Audit", "/ai-audit"],
   ["Pricing", "/pricing"],
   ["AI Assessment", "/assessment"],
-  ["Contact", "/contact"],
   ["Join AI Workforce", "https://whop.com/pragvance-ai/ai-workforce-28/"],
 ] as const;
 
-test("the header and phone menu lead with AI Spin Up and place AI Assessment between Pricing and Contact", () => {
+test("the header and phone menu use Mark's order and keep the book-call button", () => {
   assert.deepEqual(
     HEADER_NAV.map((item) => [item.label, item.href]),
     HEADER_ORDER.map((row) => [...row]),
   );
   assert.equal(HEADER_NAV.filter((item) => item.href === "/assessment").length, 1);
   assert.equal(HEADER_NAV.some((item) => item.href === "/aiworkforce"), false);
-  assert.equal(HEADER_NAV[0].href, "https://www.aispinup.io");
+  assert.equal(HEADER_NAV.some((item) => item.href === "/contact"), false);
+  assert.equal(HEADER_NAV.some((item) => item.label === "AI Spin Up"), false);
+  assert.equal(HEADER_NAV[0].href, "/agents-a-la-carte");
 
   const header = renderToStaticMarkup(createElement(Header));
   const primaryStart = header.indexOf('aria-label="Primary"');
   const primary = header.slice(primaryStart, header.indexOf("</nav>", primaryStart));
   const primaryHrefs = [...primary.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(primaryHrefs, [...HEADER_ORDER.map((row) => row[1]), "/contact"]);
-  const spin = primary.match(/<a\b[^>]*href="https:\/\/www\.aispinup\.io"[^>]*>/);
-  assert.ok(spin);
-  assert.match(spin[0], /target="_blank"/);
-  assert.match(spin[0], /rel="noopener noreferrer"/);
-  const spinClose = primary.indexOf("</a>", primary.indexOf(spin[0]));
-  const spinBody = primary.slice(primary.indexOf(spin[0]), spinClose);
-  assert.match(spinBody, /src="\/logos\/aispinup-mark\.webp"/);
-  assert.match(spinBody, /srcSet="\/logos\/aispinup-mark\.png"/);
-  assert.match(spinBody, /prefers-reduced-motion: reduce/);
-  assert.equal(spinBody.includes("aispinup-mark.svg"), false);
-  assert.match(spinBody, /alt=""/);
-  assert.match(spinBody, /height:22px/);
-  assert.match(spinBody, /AI Spin Up$/);
+  assert.equal(primary.includes("AI Spin Up"), false);
+  assert.equal(primary.includes("https://www.aispinup.io"), false);
+  assert.equal(primary.includes(">Contact<"), false);
   assert.equal(primary.includes(">Home<"), false);
   assert.equal(primary.includes("SaaS B2B / B2C"), false);
   assert.equal(header.includes("/apps#b2b"), false);
@@ -156,6 +147,7 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.equal(footerHtml.includes("SaaS B2B / B2C"), false);
   assert.equal(footerHtml.includes("Buy Now"), false);
   assert.equal(footerHtml.includes("Book a Free AI Agent Call"), false);
+  assert.match(footerHtml, /href="\/contact"[^>]*>Contact</);
 
   const source = readFileSync("src/components/Header.tsx", "utf8");
   assert.equal((source.match(/HEADER_NAV\.map/g) || []).length, 2);

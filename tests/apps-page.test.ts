@@ -12,13 +12,13 @@ import { CUSTOM_APP_INTRO_CALL_URL, NAV } from "../src/lib/site.ts";
 
 const B2B = [
   ["MinutesIntel.ai", "https://www.minutesintel.ai/"],
+  ["AI Spin Up", "https://www.aispinup.io/"],
   ["ShowPiece.Pro", "https://showpiece.pro/"],
   ["AI Intellectual Capital", "https://aiintellectualcapital.com/"],
   ["App N Saas Builder", "https://www.appnsaasbuilder.com/"],
 ] as const;
 
 const B2C = [
-  ["AI Spin Up", "https://www.aispinup.io/"],
   ["My Briefing", "https://mybriefing.us/"],
   ["VoiceTalk.app", "https://voicetalk.app/"],
   ["ID-Clare", "https://id-clare.com/"],
@@ -75,15 +75,22 @@ test("each /apps card is one external link covering the whole card", () => {
     cursor = at;
   }
   const minutesAt = html.indexOf(">MinutesIntel.ai<");
+  const spinAt = html.indexOf(">AI Spin Up<");
   const showAt = html.indexOf(">ShowPiece.Pro<");
   const capitalAt = html.indexOf(">AI Intellectual Capital<");
   const builderAt = html.indexOf(">App N Saas Builder<");
-  const spinAt = html.indexOf(">AI Spin Up<");
-  assert.ok(b2bAt < minutesAt && minutesAt < showAt && showAt < capitalAt && capitalAt < builderAt && builderAt < ruleAt);
+  assert.ok(
+    b2bAt < minutesAt &&
+      minutesAt < spinAt &&
+      spinAt < showAt &&
+      showAt < capitalAt &&
+      capitalAt < builderAt &&
+      builderAt < ruleAt,
+  );
   const briefAt = html.indexOf(">My Briefing<");
   const voiceAt = html.indexOf(">VoiceTalk.app<");
   const clareAt = html.indexOf(">ID-Clare<");
-  assert.ok(ruleAt < b2cAt && b2cAt < spinAt && spinAt < briefAt && briefAt < voiceAt && voiceAt < clareAt);
+  assert.ok(ruleAt < b2cAt && b2cAt < briefAt && briefAt < voiceAt && voiceAt < clareAt);
 
   for (const [name, url] of [...B2B, ...B2C]) {
     const heading = html.indexOf(`>${name}<`);

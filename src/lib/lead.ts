@@ -31,6 +31,9 @@ export type LeadAttribution = {
   landing_path: string | null;
 };
 
+export const AI_AUDIT_LEAD_SOURCE = "ai-audit" as const;
+export type LeadSource = typeof AI_AUDIT_LEAD_SOURCE;
+
 export type LeadInput = {
   name: string;
   email: string;
@@ -39,6 +42,7 @@ export type LeadInput = {
   message: string;
   utm: Partial<Record<(typeof UTM_KEYS)[number], string>>;
   attribution?: LeadAttribution | null;
+  source?: LeadSource;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -65,5 +69,6 @@ export function validateLead(raw: unknown): { ok: true; lead: LeadInput } | { ok
     const v = str(u[k]).slice(0, LIMITS.utm);
     if (v) utm[k] = v;
   }
-  return { ok: true, lead: { name, email, offer: r.offer, building, message, utm } };
+  const source = str(r.source) === AI_AUDIT_LEAD_SOURCE ? AI_AUDIT_LEAD_SOURCE : undefined;
+  return { ok: true, lead: { name, email, offer: r.offer, building, message, utm, ...(source ? { source } : {}) } };
 }
