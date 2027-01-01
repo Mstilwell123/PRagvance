@@ -34,8 +34,10 @@ test("ai-audit page renders one H1, the lead form, and the Sample dashboard", ()
     assert.match(html, new RegExp(`name="${field}"`), field);
   }
   assert.match(html, /<form\b/);
-  assert.match(html, /being prepared/i);
-  assert.match(html, /sent to (your|their) email/i);
+  assert.match(html, /Submit and we(?:'|&#x27;)ll prepare your audit and email it to you\./);
+  assert.equal(html.includes("We do not show a score on this page."), false);
+  assert.match(html, /This audit looks at answer-engine \(AEO\) visibility and the local foundation those answers rely on\. It does not guarantee rankings\./);
+  assert.equal(html.includes("AEO fine print:"), false);
   assert.equal(/instant score/i.test(body), false);
 
   const hookAt = body.search(/AI Visibility and Foundation Audit/);

@@ -87,8 +87,7 @@ export default function AiAuditForm() {
     <form onSubmit={onSubmit} className="ai-audit-form" method="post" action="/ai-audit" noValidate={false}>
       <h2 className="ai-audit-form-title">Request the free audit</h2>
       <p className="ai-audit-form-copy">
-        After you submit, the audit is being prepared and will be sent to your email. We do not show a
-        score on this page.
+        Submit and we&apos;ll prepare your audit and email it to you.
       </p>
       <div aria-hidden="true" className="ai-audit-honeypot">
         <label htmlFor="company_site">Leave this field empty</label>

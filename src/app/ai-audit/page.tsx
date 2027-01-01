@@ -107,8 +107,8 @@ export default function AiAuditPage() {
               <AiAuditForm />
             </div>
             <p className="fine-print wb-terms">
-              AEO fine print: this audit looks at answer-engine visibility and the local foundation those
-              answers use. It does not guarantee rankings.
+              This audit looks at answer-engine (AEO) visibility and the local foundation those answers
+              rely on. It does not guarantee rankings.
             </p>
             <WebsiteBuilderWave />
           </header>
