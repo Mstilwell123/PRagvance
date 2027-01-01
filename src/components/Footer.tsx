@@ -25,7 +25,7 @@ export default function Footer() {
           <p className="mt-2 text-sm">
             <a
               href={`mailto:${SITE.email}`}
-              className="text-[color:var(--electric-bright)] hover:underline"
+              className="inline-flex min-h-11 items-center text-[color:var(--electric-bright)] hover:underline"
             >
               {SITE.email}
             </a>
@@ -38,7 +38,7 @@ export default function Footer() {
           <ul className="mt-3 space-y-1 text-sm text-[color:var(--text-muted)]">
             {NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-11 items-center hover:text-[color:var(--electric-bright)]">
+                <Link href={item.href} className="inline-flex min-h-11 min-w-11 items-center hover:text-[color:var(--electric-bright)]">
                   {item.label}
                 </Link>
               </li>
@@ -49,19 +49,19 @@ export default function Footer() {
           <p className="text-sm font-semibold uppercase tracking-wide text-[color:var(--gold)]">
             Offers
           </p>
-          <ul className="mt-3 space-y-2 text-sm text-[color:var(--text-muted)]">
+          <ul className="mt-3 space-y-1 text-sm text-[color:var(--text-muted)]">
             <li>
               <a
                 href={SITE.workforceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[color:var(--electric-bright)]"
+                className="inline-flex min-h-11 items-center hover:text-[color:var(--electric-bright)]"
               >
                 AI Workforce — {SITE.swarmPrice}
               </a>
             </li>
             <li>
-              <Link href="/assessment" className="hover:text-[color:var(--electric-bright)]">
+              <Link href="/assessment" className="inline-flex min-h-11 items-center hover:text-[color:var(--electric-bright)]">
                 AI Assessment
               </Link>
             </li>
@@ -70,8 +70,8 @@ export default function Footer() {
       </div>
       <div className="border-t border-[color:var(--line)] py-4 text-center text-xs text-[color:var(--text-muted)]">
         © {new Date().getFullYear()} {SITE.legal}. ·{" "}
-        <Link href="/privacy" className="hover:text-[color:var(--electric-bright)]">Privacy</Link> ·{" "}
-        <Link href="/terms" className="hover:text-[color:var(--electric-bright)]">Terms</Link>
+        <Link href="/privacy" className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[color:var(--electric-bright)]">Privacy</Link> ·{" "}
+        <Link href="/terms" className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[color:var(--electric-bright)]">Terms</Link>
       </div>
     </footer>
   );

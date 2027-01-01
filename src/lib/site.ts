@@ -45,20 +45,15 @@ export const AI_SPIN_UP_PRICING_URL = "https://aispinup.io/#pricing-h";
 /** Intro call for a custom app. Booking stays on Calendly. */
 export const CUSTOM_APP_INTRO_CALL_URL = "https://calendly.com/pragvance/custom-app-intro-call";
 
-const headerPages = NAV.filter(
-  (item) => item.href !== "/" && item.href !== "/assessment" && item.href !== "/aiworkforce",
-);
-const assessment = NAV.find((item) => item.href === "/assessment");
-const contactAt = headerPages.findIndex((item) => item.href === "/contact");
-
 export type HeaderNavItem = { href: string; label: string; external?: boolean };
 
-/** Desktop header and phone menu. Home stays on the logo. Footer keeps NAV. */
+/** Desktop header and phone menu. Home stays on the logo. Footer keeps NAV, including Contact. */
 export const HEADER_NAV: readonly HeaderNavItem[] = [
-  { href: AI_SPIN_UP_URL, label: "AI Spin Up", external: true },
-  ...headerPages.slice(0, contactAt),
-  ...(assessment ? [assessment] : []),
-  ...headerPages.slice(contactAt),
+  { href: "/agents-a-la-carte", label: "Agents a la Carte" },
+  { href: "/apps", label: "App / Saas" },
+  { href: "/ai-audit", label: "AI Audit" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/assessment", label: "AI Assessment" },
   { href: SITE.workforceUrl, label: "Join AI Workforce", external: true },
 ];
 

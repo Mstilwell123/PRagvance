@@ -25,6 +25,13 @@ export const B2B_APPS: ShowcaseApp[] = [
       "Privacy-first, on-device meeting recording and AI-generated board-quality minutes for CEOs and business consultants.",
   },
   {
+    name: "AI Spin Up",
+    url: "https://www.aispinup.io/",
+    logo: "/logos/aispinup-logo.webp",
+    still: "/logos/aispinup-logo.png",
+    description: "AI agents that support your team, not replace it.",
+  },
+  {
     name: "ShowPiece.Pro",
     url: "https://showpiece.pro/",
     logo: "/apps/showpiece.png",
@@ -46,13 +53,6 @@ export const B2B_APPS: ShowcaseApp[] = [
 
 /** Display order. Four compact cards, left to right. */
 export const B2C_APPS: ShowcaseApp[] = [
-  {
-    name: "AI Spin Up",
-    url: "https://www.aispinup.io/",
-    logo: "/logos/aispinup-logo.webp",
-    still: "/logos/aispinup-logo.png",
-    description: "AI agents that support your team, not replace it.",
-  },
   {
     name: "My Briefing",
     url: "https://mybriefing.us/",

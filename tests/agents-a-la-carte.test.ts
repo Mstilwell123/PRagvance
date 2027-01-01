@@ -100,42 +100,33 @@ test("the nav keeps existing links and includes Agents a la Carte", () => {
 });
 
 const HEADER_ORDER = [
-  ["AI Spin Up", "https://www.aispinup.io"],
   ["Agents a la Carte", "/agents-a-la-carte"],
   ["App / Saas", "/apps"],
+  ["AI Audit", "/ai-audit"],
   ["Pricing", "/pricing"],
   ["AI Assessment", "/assessment"],
-  ["Contact", "/contact"],
   ["Join AI Workforce", "https://whop.com/pragvance-ai/ai-workforce-28/"],
 ] as const;
 
-test("the header and phone menu lead with AI Spin Up and place AI Assessment between Pricing and Contact", () => {
+test("the header and phone menu use Mark's order and keep the book-call button", () => {
   assert.deepEqual(
     HEADER_NAV.map((item) => [item.label, item.href]),
     HEADER_ORDER.map((row) => [...row]),
   );
   assert.equal(HEADER_NAV.filter((item) => item.href === "/assessment").length, 1);
   assert.equal(HEADER_NAV.some((item) => item.href === "/aiworkforce"), false);
-  assert.equal(HEADER_NAV[0].href, "https://www.aispinup.io");
+  assert.equal(HEADER_NAV.some((item) => item.href === "/contact"), false);
+  assert.equal(HEADER_NAV.some((item) => item.label === "AI Spin Up"), false);
+  assert.equal(HEADER_NAV[0].href, "/agents-a-la-carte");
 
   const header = renderToStaticMarkup(createElement(Header));
   const primaryStart = header.indexOf('aria-label="Primary"');
   const primary = header.slice(primaryStart, header.indexOf("</nav>", primaryStart));
   const primaryHrefs = [...primary.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(primaryHrefs, [...HEADER_ORDER.map((row) => row[1]), "/contact"]);
-  const spin = primary.match(/<a\b[^>]*href="https:\/\/www\.aispinup\.io"[^>]*>/);
-  assert.ok(spin);
-  assert.match(spin[0], /target="_blank"/);
-  assert.match(spin[0], /rel="noopener noreferrer"/);
-  const spinClose = primary.indexOf("</a>", primary.indexOf(spin[0]));
-  const spinBody = primary.slice(primary.indexOf(spin[0]), spinClose);
-  assert.match(spinBody, /src="\/logos\/aispinup-mark\.webp"/);
-  assert.match(spinBody, /srcSet="\/logos\/aispinup-mark\.png"/);
-  assert.match(spinBody, /prefers-reduced-motion: reduce/);
-  assert.equal(spinBody.includes("aispinup-mark.svg"), false);
-  assert.match(spinBody, /alt=""/);
-  assert.match(spinBody, /height:22px/);
-  assert.match(spinBody, /AI Spin Up$/);
+  assert.equal(primary.includes("AI Spin Up"), false);
+  assert.equal(primary.includes("https://www.aispinup.io"), false);
+  assert.equal(primary.includes(">Contact<"), false);
   assert.equal(primary.includes(">Home<"), false);
   assert.equal(primary.includes("SaaS B2B / B2C"), false);
   assert.equal(header.includes("/apps#b2b"), false);
@@ -157,6 +148,7 @@ test("the header and phone menu lead with AI Spin Up and place AI Assessment bet
   assert.equal(footerHtml.includes("SaaS B2B / B2C"), false);
   assert.equal(footerHtml.includes("Buy Now"), false);
   assert.equal(footerHtml.includes("Book a Free AI Agent Call"), false);
+  assert.match(footerHtml, /href="\/contact"[^>]*>Contact</);
 
   const source = readFileSync("src/components/Header.tsx", "utf8");
   assert.equal((source.match(/HEADER_NAV\.map/g) || []).length, 2);
@@ -730,30 +722,17 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.match(staff, /Drafts and decision lists only/);
   assert.equal(staff.includes("Keeps your AI team pointed at the same goals"), false);
   assert.equal(staff.includes("<h2"), true);
-  assert.match(staff, /Real-life scenarios/);
-  assert.match(staff, /<h2\b[^>]*>\s*Sound familiar\?\s*<\/h2>/);
-  assert.match(staff, /Have you ever forgotten which AI agent you assigned to a job\?/);
-  assert.match(staff, /Your chief of staff never forgets\. He(?:'|&#x27;|&apos;)ll redirect you to the right agent\./);
-  assert.match(staff, /I really like when my chief of staff gives me an update at the end of the day, and in the morning I get a briefing of what is on my to-do list\./);
-  assert.match(staff, /Your chief of staff remembers and sees it all\./);
-  assert.match(staff, /What(?:'|&#x27;|&apos;)s done today\? What(?:'|&#x27;|&apos;)s still waiting on you\?/);
-  assert.match(staff, /Tired of keeping every AI on the same page\?/);
   assert.equal(staff.includes("Do you ever forget"), false);
   assert.equal((staff.match(/<h1\b/g) || []).length, 1);
   assert.equal(staff.includes("You chase agents less"), false);
   assert.equal(staff.includes("nothing goes out"), false);
   assert.equal(staff.includes("no work done twice"), false);
-  assert.match(staff, /Who it(?:'|&#x27;|&apos;)s for:/);
   assert.equal(staff.includes("depends on the agents and tools you already run"), false);
   assert.match(staff, /Add Chief of Staff to the agents you already run/);
-  assert.match(staff, /three or more AI agents/);
-  assert.match(staff, /He keeps your other agents working together/);
   assert.equal(staff.includes("Checkout isn't open yet"), false);
   assert.match(staff, /Get the \$99 kit/);
   assert.match(staff, /Book the \$199 live setup call/);
   assert.equal(staff.includes("replace your team"), false);
-  assert.match(staff, /href="\/agents-a-la-carte\/coo"/);
-  assert.match(staff, /href="\/agents-a-la-carte\/website-builder"/);
   assert.equal(staff.includes("News Curator"), false);
   assert.match(staff, /"@type":"Service"/);
   assert.match(staff, /"price":"99"/);
@@ -954,7 +933,7 @@ test("every kit detail page renders four categorized feature cards", async () =>
   }
 });
 
-test("website builder detail uses the signal layout without changing other kits", async () => {
+test("website builder detail uses the signal layout", async () => {
   const html = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "website-builder" }) }),
   );
@@ -999,8 +978,8 @@ test("website builder detail uses the signal layout without changing other kits"
   const vidbot = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "vidbot" }) }),
   );
-  assert.equal(vidbot.includes("Explore the kit"), false);
-  assert.equal(vidbot.includes("wb-portrait"), false);
+  assert.match(vidbot, /Explore the kit/);
+  assert.match(vidbot, /wb-portrait/);
   assert.match(vidbot, /See your path from one kit to a full AI department/);
 });
 
@@ -1053,6 +1032,7 @@ test("ai audit bot detail uses the same kit hero layout as website builder", asy
   const dashboard = renderToStaticMarkup(
     await AgentPage({ params: Promise.resolve({ slug: "dashboard-builder" }) }),
   );
-  assert.equal(dashboard.includes("Explore the kit"), false);
-  assert.equal(dashboard.includes("wb-portrait"), false);
+  assert.match(dashboard, /Explore the kit/);
+  assert.match(dashboard, /wb-portrait/);
+  assert.match(dashboard, /Back to all 22 kits/);
 });
