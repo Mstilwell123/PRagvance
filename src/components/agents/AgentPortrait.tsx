@@ -239,6 +239,15 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#1d4e89",
     prop: "chart",
   },
+  "ai-audit-bot": {
+    from: "#071428",
+    to: "#123056",
+    skin: "#e0b089",
+    hair: "crop",
+    hairColor: "#1b140f",
+    shirt: "#1a4f8a",
+    prop: "search",
+  },
 };
 
 const stroke = {
@@ -536,7 +545,7 @@ export default function AgentPortrait({
       viewBox="0 0 160 160"
       width={160}
       height={160}
-      className={`${dim} shrink-0`}
+      className={`${cutout ? "wb-portrait" : dim} shrink-0`}
       role="img"
       aria-label={`${title} illustration`}
     >

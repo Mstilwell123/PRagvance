@@ -14,7 +14,7 @@ function htmlHas(html: string, text: string): boolean {
 }
 
 test("every kit detail page uses the shared signal template", async () => {
-  assert.equal(AGENTS.length, 21);
+  assert.equal(AGENTS.length, 22);
   assert.equal(WHOP_CHECKOUT.agentKit, "https://whop.com/checkout/plan_OewEh9bK2kolh");
 
   for (const agent of AGENTS) {
@@ -61,7 +61,7 @@ test("every kit detail page uses the shared signal template", async () => {
     assert.match(html, /href="#offer-ladder"/, `${agent.slug} offer-ladder anchor`);
     assert.match(html, /wb-portrait/, `${agent.slug} portrait fade`);
     assert.match(html, /Back to Agents a la Carte/, `${agent.slug} back link`);
-    assert.match(html, /Back to all 21 kits/, `${agent.slug} return link`);
+    assert.match(html, /Back to all 22 kits/, `${agent.slug} return link`);
     if (agent.note) assert.equal(htmlHas(html, agent.note), true, `${agent.slug} note`);
     assert.equal(htmlHas(html, agent.summary), true, `${agent.slug} summary`);
 

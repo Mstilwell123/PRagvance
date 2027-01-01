@@ -1,5 +1,5 @@
 /**
- * Private delivery copy for the 21 Agents à la Carte kits.
+ * Private delivery copy for the Agents à la Carte kits.
  * Bot Builder fills `templateShareUrl` here, or sets AGENT_KIT_TEMPLATE_URLS_JSON
  * to a slug -> https URL map, without touching checkout or webhook code.
  */
@@ -146,6 +146,11 @@ export const KIT_DELIVERY_MANIFEST: readonly KitDeliveryEntry[] = [
     "dashboard-builder",
     "Tell Dashboard Builder what you want to track first. It runs a short setup interview and previews a sample four-tab layout before connecting live accounts.",
     "I want a private dashboard in my own account. Ask me a short setup interview: what I want to track first, why it matters, where the data lives (spreadsheets, CSVs, or connected work tools), and whether I prefer a visual layout or tables. Then preview a sample four-tab layout with sample data before connecting any live accounts. Use least-privilege read-only intake, never invent numbers, and do not modify source records, send messages, or publish anything without my yes.",
+  ),
+  kit(
+    "ai-audit-bot",
+    "Share your business name and website URL so AI Audit Bot can run the free AI search visibility audit.",
+    "My business is [name] and the site is [url]. Run the free audit of how we show up in AI answer engines and search. Give me the three highest-impact fixes and draft the fix copy and briefs. Do not change the website until I approve.",
   ),
 ];
 

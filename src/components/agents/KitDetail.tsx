@@ -4,9 +4,11 @@ import KitCheckoutCta from "@/components/agents/KitCheckoutCta";
 import OfferLadder from "@/components/agents/OfferLadder";
 import WebsiteBuilderWave from "@/components/agents/WebsiteBuilderWave";
 import {
+  AGENTS,
   ALACARTE_NAV_LABEL,
   TIERS,
   agentCanonical,
+  agentSeoDescription,
   type Agent,
 } from "@/lib/agents-a-la-carte";
 import {
@@ -19,6 +21,8 @@ import { SITE } from "@/lib/site";
 const ICONS = {
   layout: "M3 4h18v16H3z M3 9h18 M10 9v11 M6 6.5h1",
   search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10h6 M10 7v6",
+  target: "M12 3v3 M12 18v3 M3 12h3 M18 12h3 M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z",
+  document: "M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h4",
   code: "M7 6l-5 6 5 6 M17 6l5 6-5 6 M14 3l-4 18",
   shield: "M12 2l9 4v5q0 7-9 11-9-4-9-11V6z M8 12l3 3 5-6",
   calendar: "M5 6h14v14H5z M5 10h14 M8 4v4 M16 4v4 M8 14h3 M13 14h3",
@@ -66,6 +70,7 @@ const KIT_FEATURE_ICONS: Record<string, readonly [IconName, IconName, IconName, 
   "bot-builder": ["blueprint", "bubbles", "checks", "flow"],
   "news-curator": ["play", "layout", "pen", "shield"],
   "dashboard-builder": ["browser", "layout", "nodes", "shield"],
+  "ai-audit-bot": ["search", "target", "document", "shield"],
 };
 
 const buyClass =
@@ -183,6 +188,16 @@ export default function KitDetail({ agent }: { agent: Agent }) {
         },
       }
     : null;
+  const pageLd =
+    agent.slug === "ai-audit-bot"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: agent.title,
+          description: agentSeoDescription(agent),
+          url: agentCanonical(agent.slug),
+        }
+      : null;
 
   return (
     <>
@@ -194,6 +209,12 @@ export default function KitDetail({ agent }: { agent: Agent }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }}
+        />
+      ) : null}
+      {pageLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
         />
       ) : null}
       <article className="wb-page">
@@ -212,7 +233,7 @@ export default function KitDetail({ agent }: { agent: Agent }) {
                 cutout
               />
               <p className="wb-label">
-                {ALACARTE_NAV_LABEL} · {tier.label}
+                {agent.heroCategory ?? `${ALACARTE_NAV_LABEL} · ${tier.label}`}
               </p>
               <h1 className="wb-title">{agent.title}</h1>
               <p className="wb-summary">{agent.summary}</p>
@@ -257,7 +278,7 @@ export default function KitDetail({ agent }: { agent: Agent }) {
 
           <div className="wb-return">
             <Link href="/agents-a-la-carte" className="wb-return-link">
-              Back to all 21 kits
+              Back to all {AGENTS.length} kits
             </Link>
           </div>
 

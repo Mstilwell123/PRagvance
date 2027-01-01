@@ -1,8 +1,8 @@
 /**
  * Buyer-facing roster for Agents a la Carte (draft).
  *
- * Roster (21, one set): the original 20 from Mark via Captain, Nov 30, 2026,
- * plus Dashboard Builder as Agent #21.
+ * Roster (22, one set): the original 20 from Mark via Captain, Nov 30, 2026,
+ * plus Dashboard Builder as Agent #21 and AI Audit Bot as Agent #22.
  * - 6:23 PM PT: drop the 15/5 split; Hack Bot deferred; one catalog.
  * - 6:24 PM PT: add VidBot in Hack Bot's old slot.
  *
@@ -178,6 +178,8 @@ export type Agent = {
   offerPathLabel?: string;
   /** Detail-page hero link to the offer ladder. Defaults to the shared "full AI department" line. */
   offerPathCta?: string;
+  /** Optional gold category line on the centered kit hero. Defaults to the catalog and tier labels. */
+  heroCategory?: string;
   /**
    * Optional face photo: a 512×512 transparent PNG served from
    * /agents/faces/<slug>.png. Omit to keep the drawn illustration.
@@ -2121,9 +2123,99 @@ const AGENT_ROSTER: readonly Agent[] = [
       "Founders, operators, and team leads who want scattered company stats, outcomes, and team workflows in one clear, live dashboard without engineering overhead.",
     note: "Read-only dashboards and drafts only — Dashboard Builder never modifies source records, monitors private messages, sends messages, or publishes without your explicit yes.",
   },
+  {
+    slug: "ai-audit-bot",
+    title: "AI Audit Bot",
+    status: "draft",
+    tier: "growth",
+    heroCategory: "AI SEARCH VISIBILITY",
+    summary:
+      "Always-on AI visibility management that re-runs your AI audit on a schedule, spots what changed, and drafts the next fixes for you to approve.",
+    cardBlurb: "Always-on AI visibility management, with the next fixes drafted for you to approve.",
+    cardDescription:
+      "Always-on AI visibility management. AI Audit Bot re-runs your AI audit on a schedule, spots what changed, and drafts the next fixes for you to approve. No ranking guarantees.",
+    outcomes: [
+      "Re-check ChatGPT, Google AI Overviews, and Perplexity on a schedule.",
+      "See what changed since the last run, including when a competitor is named instead.",
+      "Review drafted profile, listing, and service-page fixes before anything goes live.",
+      "Approve every change. Nothing goes live without your yes.",
+    ],
+    audience: "Owners who want their AI visibility managed on an ongoing schedule, with every change approved first.",
+    featureCategories: [
+      {
+        title: "Always-On AI Audit",
+        items: [
+          {
+            title: "Scheduled re-checks",
+            body: "Re-checks ChatGPT, Google AI Overviews, and Perplexity on a schedule.",
+          },
+          {
+            title: "Repeated runs",
+            body: "Reports repeated runs as a range.",
+          },
+          {
+            title: "Free audit first",
+            body: "Starts from the free audit.",
+          },
+        ],
+      },
+      {
+        title: "Catches Changes Early",
+        items: [
+          {
+            title: "Run comparison",
+            body: "Compares each run to the last.",
+          },
+          {
+            title: "Competitor named",
+            body: "Flags when a competitor gets named instead.",
+          },
+          {
+            title: "Local presence",
+            body: "Watches Google Business Profile, reviews, and listings.",
+          },
+        ],
+      },
+      {
+        title: "Fixes Drafted Automatically",
+        items: [
+          {
+            title: "Top three fixes",
+            body: "Picks the top three fixes each cycle.",
+          },
+          {
+            title: "Profile and pages",
+            body: "Drafts profile, listing, and service-page changes.",
+          },
+          {
+            title: "Website handoff",
+            body: "Hands website code changes off as draft briefs.",
+          },
+        ],
+      },
+      {
+        title: "You Approve Every Change",
+        items: [
+          {
+            title: "Your yes first",
+            body: "Nothing goes live without your yes.",
+          },
+          {
+            title: "Cycle report",
+            body: "Sends a progress report each cycle.",
+          },
+          {
+            title: "Your Grok Bot",
+            body: "Runs on your own Grok Bot account.",
+          },
+        ],
+      },
+    ],
+    note: "Drafts only — AI Audit Bot never changes website code or publishes without your explicit yes.",
+  },
 ];
 
-/** Face photo for every kit. Files are 512×512 transparent PNGs. */
+/** Face photo for every kit that has a file. Files are transparent PNGs. */
 export const AGENTS: readonly Agent[] = AGENT_ROSTER.map((agent) => ({
   ...agent,
   photo: `/agents/faces/${agent.slug}.png`,

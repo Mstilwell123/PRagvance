@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import AgentPortrait from "@/components/agents/AgentPortrait";
 import {
+  AGENTS,
   ALACARTE_MAP_INTRO,
   ALACARTE_MAP_NOTE,
   KIT_PRICE,
@@ -140,7 +141,7 @@ export default function AgentCatalog() {
 
   return (
     <div>
-      <h2 className="sr-only">The 21 agent kits</h2>
+      <h2 className="sr-only">The {AGENTS.length} agent kits</h2>
       <div
         data-kit-selection-bar=""
         className="panel sticky top-20 z-30 flex flex-col gap-3 border-[color:var(--gold)] px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md sm:flex-row sm:items-start sm:justify-between"
