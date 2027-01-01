@@ -11,6 +11,7 @@ Pragvance helps you staff a Grok Bot department — roles, skills, tools, routin
 - Agent OS: https://pragvance.ai/agentos
 - Pricing: https://pragvance.ai/pricing
 - AI Assessment: https://pragvance.ai/assessment
+- AI Audit: https://pragvance.ai/ai-audit
 - Apps & Saas: https://pragvance.ai/apps
 - Agents a la Carte (draft): https://www.pragvance.ai/agents-a-la-carte
 - Contact: https://pragvance.ai/contact
@@ -23,6 +24,7 @@ Pragvance helps you staff a Grok Bot department — roles, skills, tools, routin
 - Agent OS: Pragvance sets up and runs your AI agent team, built around Grok Bot, on a dashboard with a goal, roles, budgets, a work log, and a morning update — https://pragvance.ai/agentos
 - One-on-one consultation: see https://pragvance.ai/pricing
 - AI Assessment: free readiness assessment at /assessment
+- AI Visibility and Foundation Audit: free check of whether ChatGPT, Google AI Overviews, and Perplexity name the business, plus a foundation check. Request it at /ai-audit. The report is prepared and sent by email. No ranking guarantees.
 - Agents a la Carte (draft, not public yet): $99 one-time Grok Bot kit per agent — https://www.pragvance.ai/agents-a-la-carte
   That $99 is a 30-day credit toward AI Workforce by Pragvance on Whop or Done-for-You. Optional live setup call is $199 one-time. A single agent is not a monthly hosted plan. Kit checkout is on Whop. Twenty-one kits are listed as one set; most descriptions are still draft.
 - MediaBot: Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts. Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes recordings without your explicit yes. https://www.pragvance.ai/agents-a-la-carte/news-curator

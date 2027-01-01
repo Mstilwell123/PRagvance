@@ -438,3 +438,213 @@ img.object-cover {
     padding-bottom: 5rem;
   }
 }
+
+.ai-audit-page {
+  overflow-x: clip;
+}
+
+.ai-audit-hero {
+  padding-bottom: clamp(8rem, 16vw, 12rem);
+}
+
+.ai-audit-title {
+  font-size: min(clamp(2rem, 6.4vw, 3.75rem), 11vw);
+  letter-spacing: -0.04em;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.ai-audit-hero-form {
+  max-width: 36rem;
+  margin: 1.75rem auto 1rem;
+  text-align: left;
+}
+
+.ai-audit-form {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: linear-gradient(145deg, #060f1d, #0e1422);
+  border: 1px solid rgba(208, 162, 86, 0.35);
+  border-radius: 19px;
+}
+
+.ai-audit-form-title {
+  margin: 0;
+  color: #e5b862;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.ai-audit-form-copy,
+.ai-audit-lead,
+.ai-audit-form p,
+.wb-card p {
+  margin: 0;
+  color: #c0c8d4;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.ai-audit-label {
+  display: block;
+  color: #c0c8d4;
+  font-size: 0.875rem;
+}
+
+.ai-audit-form-row {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ai-audit-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ai-audit-submit,
+.ai-audit-ghost,
+.ai-audit-soon {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.ai-audit-submit {
+  width: 100%;
+  border: 0;
+  background: #d0a256;
+  color: #08111d;
+}
+
+.ai-audit-submit:hover {
+  background: #e5b862;
+}
+
+.ai-audit-submit:disabled,
+.ai-audit-soon:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ai-audit-ghost {
+  border: 1px solid rgba(208, 162, 86, 0.35);
+  color: #f5f4f1;
+}
+
+.ai-audit-soon {
+  margin-top: 1.25rem;
+  border: 1px solid rgba(208, 162, 86, 0.35);
+  background: transparent;
+  color: #e5b862;
+}
+
+.ai-audit-error {
+  margin: 0;
+  color: #f87171;
+  font-size: 0.875rem;
+}
+
+.ai-audit-section {
+  margin-top: 3rem;
+  scroll-margin-top: 6rem;
+}
+
+.ai-audit-h2 {
+  margin: 0.75rem 0 0.75rem;
+  color: #e5b862;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.ai-audit-dash {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 19px;
+  margin-top: 1.5rem;
+}
+
+.ai-audit-dash .wb-card h3,
+.ai-audit-sample-report h3,
+.wb-features .wb-card h3 {
+  margin: 1rem 0;
+  color: #e5b862;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.ai-audit-dash ul,
+.ai-audit-dash ol,
+.ai-audit-sample-report ul {
+  margin: 0.85rem 0 0;
+  padding-left: 1.1rem;
+  color: #c0c8d4;
+}
+
+.ai-audit-dash li,
+.ai-audit-sample-report li {
+  margin-top: 0.65rem;
+  line-height: 1.6;
+}
+
+.ai-audit-sample-report {
+  margin-top: 1.5rem;
+}
+
+.ai-audit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.ai-audit-actions .ai-audit-submit {
+  width: auto;
+}
+
+.ai-audit-faq {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.ai-audit-faq summary {
+  display: flex;
+  min-height: 44px;
+  cursor: pointer;
+  align-items: center;
+  color: #f5f4f1;
+  font-weight: 600;
+}
+
+.ai-audit-faq p {
+  margin: 0 0 0.5rem;
+}
+
+.fine-print {
+  color: #c0c8d4;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .ai-audit-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ai-audit-dash {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/agentos",
     "/gift",
     "/assessment",
+    "/ai-audit",
     "/apps",
     "/contact",
     "/privacy",
