@@ -18,7 +18,7 @@ const FEATURE_ICONS: Record<string, readonly string[]> = {
     "M7 6l-5 6 5 6 M17 6l5 6-5 6 M14 3l-4 18",
     "M12 2l9 4v5q0 7-9 11-9-4-9-11V6z M8 12l3 3 5-6",
   ],
-  marketmind: [
+  "ai-audit-bot": [
     "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10h6 M10 7v6",
     "M12 3v3 M12 18v3 M3 12h3 M18 12h3 M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z",
     "M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h4",

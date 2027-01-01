@@ -239,7 +239,7 @@ const PORTRAITS: Record<string, PortraitSpec> = {
     shirt: "#1d4e89",
     prop: "chart",
   },
-  marketmind: {
+  "ai-audit-bot": {
     from: "#071428",
     to: "#123056",
     skin: "#e0b089",

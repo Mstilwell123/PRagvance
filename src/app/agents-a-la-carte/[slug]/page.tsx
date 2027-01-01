@@ -61,7 +61,7 @@ export default async function AgentDetailPage({
   const agent = agentBySlug(slug);
   if (!agent) notFound();
   if (agent.slug === "chief-of-staff") return <ChiefOfStaffDetail />;
-  if (agent.slug === "website-builder" || agent.slug === "marketmind") {
+  if (agent.slug === "website-builder" || agent.slug === "ai-audit-bot") {
     return <KitHeroDetail agent={agent} />;
   }
   return <AgentDetail agent={agent} />;

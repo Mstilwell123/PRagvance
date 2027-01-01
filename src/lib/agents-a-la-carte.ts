@@ -2,7 +2,7 @@
  * Buyer-facing roster for Agents a la Carte (draft).
  *
  * Roster (22, one set): the original 20 from Mark via Captain, Nov 30, 2026,
- * plus Dashboard Builder as Agent #21 and MarketMind as Agent #22.
+ * plus Dashboard Builder as Agent #21 and AI Audit Bot as Agent #22.
  * - 6:23 PM PT: drop the 15/5 split; Hack Bot deferred; one catalog.
  * - 6:24 PM PT: add VidBot in Hack Bot's old slot.
  *
@@ -2124,8 +2124,8 @@ const AGENT_ROSTER: readonly Agent[] = [
     note: "Read-only dashboards and drafts only — Dashboard Builder never modifies source records, monitors private messages, sends messages, or publishes without your explicit yes.",
   },
   {
-    slug: "marketmind",
-    title: "MarketMind",
+    slug: "ai-audit-bot",
+    title: "AI Audit Bot",
     status: "draft",
     tier: "growth",
     heroCategory: "AI SEARCH VISIBILITY",
@@ -2133,7 +2133,7 @@ const AGENT_ROSTER: readonly Agent[] = [
       "A free AI search visibility audit, then the three highest-impact fixes for how your business shows up in AI answers and search.",
     cardBlurb: "A free AI search visibility audit, then the three highest-impact fixes.",
     cardDescription:
-      "MarketMind starts with a free AI search visibility audit. It checks how a business shows up in AI answer engines and search, gives the three highest-impact fixes, drafts the fix copy and briefs for the owner to approve, and later re-runs the audit to compare progress. Website code changes are handed off as draft briefs. The owner approves every change.",
+      "AI Audit Bot starts with a free AI search visibility audit. It checks how a business shows up in AI answer engines and search, gives the three highest-impact fixes, drafts the fix copy and briefs for the owner to approve, and later re-runs the audit to compare progress. Website code changes are handed off as draft briefs. The owner approves every change.",
     outcomes: [
       "See how the business shows up in AI answer engines and search.",
       "Get the three highest-impact fixes from the audit.",
@@ -2211,15 +2211,14 @@ const AGENT_ROSTER: readonly Agent[] = [
         ],
       },
     ],
-    note: "Draft briefs only — MarketMind never changes website code or publishes without your explicit yes.",
+    note: "Draft briefs only — AI Audit Bot never changes website code or publishes without your explicit yes.",
   },
 ];
 
-/** Face photo for every kit that has a file. Files are 512×512 transparent PNGs. */
+/** Face photo for every kit that has a file. Files are transparent PNGs. */
 export const AGENTS: readonly Agent[] = AGENT_ROSTER.map((agent) => ({
   ...agent,
-  // MarketMind uses the drawn fallback until public/agents/faces/marketmind.png is supplied.
-  photo: agent.slug === "marketmind" ? undefined : `/agents/faces/${agent.slug}.png`,
+  photo: `/agents/faces/${agent.slug}.png`,
 }));
 
 /** Old Nov 27 slugs and retired names. Permanent redirects to the current roster. */

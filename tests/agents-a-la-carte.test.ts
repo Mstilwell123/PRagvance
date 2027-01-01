@@ -47,7 +47,7 @@ const ROSTER = [
   ["bot-builder", "Bot Builder", "draft"],
   ["news-curator", "MediaBot", "draft"],
   ["dashboard-builder", "Dashboard Builder", "draft"],
-  ["marketmind", "MarketMind", "draft"],
+  ["ai-audit-bot", "AI Audit Bot", "draft"],
 ] as const;
 
 const REMOVED = ["Hack Bot", "AI Video Producer", "Business Skills", "AppNanny"];
@@ -282,6 +282,8 @@ function extractAgentCards(html: string): string[] {
 
 test("each hub card stretches one link over the card and the checkbox does not navigate", async () => {
   const html = renderToStaticMarkup(createElement(HubPage));
+  assert.equal(html.includes("MarketMind"), false);
+  assert.equal(html.includes("marketmind"), false);
   const cards = extractAgentCards(html);
   assert.equal(cards.length, 22);
   for (const agent of AGENTS) {
@@ -316,6 +318,12 @@ test("each hub card stretches one link over the card and the checkbox does not n
       assert.match(card, /Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts/);
       assert.equal(card.includes("publish-ready YouTube Shorts"), false);
       assert.equal(card.includes("Studio &amp; Recording"), false);
+    }
+    if (agent.slug === "ai-audit-bot") {
+      assert.match(card, /AI Audit Bot/);
+      assert.match(card, /ai-audit-bot\.png/);
+      assert.match(card, /<img\b[^>]*alt="AI Audit Bot"/);
+      assert.equal(card.includes("illustration"), false);
     }
     assert.match(card, /\brelative z-20 mt-auto\b/);
   }
@@ -550,10 +558,10 @@ test("the roster is the current 22, with VidBot in Hack Bot's old slot", () => {
   assert.equal(Boolean(AGENTS[19].outcomes), true);
   assert.equal(AGENTS.filter((agent) => agent.outcomes && agent.outcomes.length > 0).length, 21);
   assert.equal(AGENTS[20].slug, "dashboard-builder");
-  assert.equal(AGENTS[21].slug, "marketmind");
-  assert.equal(AGENTS[21].title, "MarketMind");
+  assert.equal(AGENTS[21].slug, "ai-audit-bot");
+  assert.equal(AGENTS[21].title, "AI Audit Bot");
   assert.equal(AGENTS[21].heroCategory, "AI SEARCH VISIBILITY");
-  assert.equal(AGENTS[21].photo, undefined);
+  assert.equal(AGENTS[21].photo, "/agents/faces/ai-audit-bot.png");
   assert.match(AGENTS[21].summary, /free AI search visibility audit/);
   assert.equal(AGENTS[20].outcomes?.length, 9);
   assert.match(AGENTS[20].summary, /drowning in tabs/);
@@ -900,8 +908,10 @@ test("retired slugs redirect, and public copy stays commercially safe", () => {
   assert.match(llms, /Dashboard Builder:/);
   assert.match(llms, /agents-a-la-carte\/dashboard-builder/);
   assert.match(llms, /Twenty-two kits are listed as one set/);
-  assert.match(llms, /MarketMind:/);
-  assert.match(llms, /agents-a-la-carte\/marketmind/);
+  assert.match(llms, /AI Audit Bot:/);
+  assert.match(llms, /agents-a-la-carte\/ai-audit-bot/);
+  assert.equal(llms.includes("MarketMind"), false);
+  assert.equal(llms.includes("marketmind"), false);
   assert.equal(llms.includes("Coming Soon"), false);
   assert.match(llms, /Practical AI\. Built to advance your business\./);
   assert.equal(statusLabel("draft"), DRAFT_APPROVAL_LABEL);
@@ -914,11 +924,14 @@ test("every kit detail page renders four categorized feature cards", async () =>
       await AgentPage({ params: Promise.resolve({ slug: agent.slug }) }),
     );
     assert.equal(agent.featureCategories?.length, 4, agent.slug);
-    if (agent.slug === "marketmind") {
-      assert.match(html, /<h1\b[^>]*>\s*MarketMind\s*<\/h1>/);
+    assert.match(html, new RegExp(`<h1\\b[^>]*>\\s*${agent.title}\\s*</h1>`));
+    if (agent.slug === "ai-audit-bot") {
       assert.equal(html.includes("<wbr"), false);
-    } else {
-      assert.match(html, new RegExp(`<h1\\b[^>]*>\\s*${agent.title}\\s*</h1>`));
+      assert.equal(html.includes("MarketMind"), false);
+      assert.equal(html.includes("marketmind"), false);
+      assert.match(html, /ai-audit-bot\.png/);
+      assert.match(html, /<img\b[^>]*alt="AI Audit Bot"/);
+      assert.equal(html.includes("illustration"), false);
     }
     for (const [index, category] of (agent.featureCategories ?? []).entries()) {
       assert.equal(htmlHas(html, category.title), true, `${agent.slug} ${category.title}`);
@@ -991,13 +1004,18 @@ test("website builder detail uses the signal layout without changing other kits"
   assert.match(vidbot, /See your path from one kit to a full AI department/);
 });
 
-test("marketmind detail uses the same kit hero layout as website builder", async () => {
+test("ai audit bot detail uses the same kit hero layout as website builder", async () => {
   const html = renderToStaticMarkup(
-    await AgentPage({ params: Promise.resolve({ slug: "marketmind" }) }),
+    await AgentPage({ params: Promise.resolve({ slug: "ai-audit-bot" }) }),
   );
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  assert.match(html, /<h1\b[^>]*>\s*MarketMind\s*<\/h1>/);
+  assert.match(html, /<h1\b[^>]*>\s*AI Audit Bot\s*<\/h1>/);
   assert.equal(html.includes("<wbr"), false);
+  assert.equal(html.includes("MarketMind"), false);
+  assert.equal(html.includes("marketmind"), false);
+  assert.match(html, /ai-audit-bot\.png/);
+  assert.match(html, /<img\b[^>]*alt="AI Audit Bot"/);
+  assert.equal(html.includes("illustration"), false);
   assert.match(html, /AI SEARCH VISIBILITY/);
   assert.match(html, /free AI search visibility audit/);
   assert.match(html, /Get the \$99 kit/);
@@ -1021,14 +1039,14 @@ test("marketmind detail uses the same kit hero layout as website builder", async
   assert.equal(html.includes("Donna"), false);
   assert.equal(html.includes("Genius"), false);
 
-  const meta = await generateMetadata({ params: Promise.resolve({ slug: "marketmind" }) });
+  const meta = await generateMetadata({ params: Promise.resolve({ slug: "ai-audit-bot" }) });
   assert.equal(
     meta.title && typeof meta.title === "object" && "absolute" in meta.title
       ? meta.title.absolute
       : meta.title,
-    "MarketMind | Agents a la Carte",
+    "AI Audit Bot | Agents a la Carte",
   );
-  assert.equal(meta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/marketmind");
+  assert.equal(meta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/ai-audit-bot");
   assert.match(String(meta.description), /free AI search visibility audit/);
   assert.ok(meta.openGraph);
 
