@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import AiAgentsHero from "@/components/AiAgentsHero";
 import GrokBotNote from "@/components/GrokBotNote";
@@ -7,7 +8,32 @@ import HeroCarousel from "@/components/HeroCarousel";
 import StartHereLink from "@/components/StartHereLink";
 import { PRODUCT_PAGES } from "@/lib/pricing";
 import { ASSESSMENT_SCORE_MAX, QUESTIONS } from "@/lib/assessment-questions";
-import { AI_INTELLECTUAL_CAPITAL_URL, DESKS, SITE } from "@/lib/site";
+import { AI_INTELLECTUAL_CAPITAL_URL, BRAND_OG, DESKS, SITE } from "@/lib/site";
+
+const HOME_TITLE = "Pragvance — AI Agents and Automation for Small Businesses";
+const HOME_DESCRIPTION =
+  "Pragvance helps small businesses build AI agent teams with Grok Bot. AI Workforce training from $50/month, or Done-for-You setup.";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE.url,
+    siteName: SITE.name,
+    locale: "en_US",
+    type: "website",
+    images: [BRAND_OG],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [BRAND_OG.url],
+  },
+};
 
 const DEPARTMENT = [
   {
@@ -159,11 +185,64 @@ export default function HomePage() {
           </div>
           <p className="mt-6 text-center text-base text-[color:var(--home-muted)]">
             Compare every option — including Done-for-You setup —{" "}
-            <Link href="/pricing" className="font-semibold text-[color:var(--electric-bright)] hover:underline">
+            <Link href="/pricing" className="inline-flex min-h-11 items-center font-semibold text-[color:var(--electric-bright)] hover:underline">
               see pricing
             </Link>
             .
           </p>
+        </div>
+      </section>
+
+      {/* DONE-FOR-YOU */}
+      <section
+        id="done-for-you"
+        className="home-section bg-[color:var(--home-navy)]"
+        aria-labelledby="dfy-home-heading"
+      >
+        <div className="section-pad mx-auto max-w-6xl py-16 md:py-20">
+          <h2
+            id="dfy-home-heading"
+            className="text-[1.75rem] font-semibold text-[color:var(--home-ink)] md:text-[2.15rem]"
+          >
+            AI agents for customer inquiries and lead follow-up
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[color:var(--home-muted)]">
+            Pragvance maps how your team handles inquiries and prepares agents around that process.
+            For example, one agent sorts incoming email, another qualifies new leads, and another
+            prepares follow-ups. Nothing goes to your customers without your approval.
+          </p>
+          <Link
+            href="/done-for-you"
+            className="mt-6 inline-flex min-h-11 items-center text-base font-semibold text-[color:var(--home-gold)] hover:underline"
+          >
+            See Done-for-You setup
+          </Link>
+        </div>
+      </section>
+
+      {/* AGENT OS */}
+      <section
+        id="agent-os"
+        className="home-section bg-[color:var(--home-void)]"
+        aria-labelledby="agent-os-heading"
+      >
+        <div className="section-pad mx-auto max-w-6xl py-16 md:py-20">
+          <h2
+            id="agent-os-heading"
+            className="text-[1.75rem] font-semibold text-[color:var(--home-ink)] md:text-[2.15rem]"
+          >
+            Agent OS
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[color:var(--home-muted)]">
+            Pragvance sets up and runs your AI agent team on a dashboard with a goal, roles, budgets,
+            a work log, and a morning update.
+          </p>
+          <Link
+            href="/agentos"
+            className="mt-6 inline-flex min-h-11 items-center text-base font-semibold text-[color:var(--home-gold)] hover:underline"
+          >
+            See Agent OS
+          </Link>
         </div>
       </section>
 

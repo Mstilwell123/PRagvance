@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV, SITE } from "@/lib/site";
+import { NAV, PUBLIC_PROFILES, SITE } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -30,6 +30,22 @@ export default function Footer() {
               {SITE.email}
             </a>
           </p>
+          {PUBLIC_PROFILES.length > 0 ? (
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {PUBLIC_PROFILES.map((profile) => (
+                <li key={profile.href}>
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center text-[color:var(--electric-bright)] hover:underline"
+                  >
+                    {profile.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-[color:var(--gold)]">

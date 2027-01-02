@@ -1,6 +1,6 @@
 # Pragvance.ai (DRAFT)
 
-Interactive marketing site draft for [pragvance.ai](https://pragvance.ai).
+Interactive marketing site draft for [pragvance.ai](https://www.pragvance.ai).
 
 **Status:** Draft only — not production. Do not point DNS / replace live until Mark approves via Chief.
 
@@ -14,7 +14,7 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 ## Locked offers
-- AI Workforce: $99/mo → https://www.skool.com/aiworkforce
+- AI Workforce: from $50/month → https://www.pragvance.ai/aiworkforce (Whop: https://whop.com/pragvance-ai/ai-workforce-28/)
 - Tagline: Practical AI. Built to advance your business.
 
 ## Public assets (required)

@@ -15,7 +15,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[color:var(--line)] bg-[color:rgba(5,8,13,0.92)] backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-h-16 items-center justify-between gap-3 overflow-x-clip px-4 md:h-16 md:px-6">
+      <div className="mx-auto flex h-14 max-h-16 items-center justify-between gap-3 overflow-x-clip px-4 md:h-[63px] md:px-6">
         <Link
           href="/"
           className="flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold tracking-[0.12em] text-[color:var(--text)] md:gap-2 md:text-base"

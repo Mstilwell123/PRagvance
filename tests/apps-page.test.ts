@@ -175,7 +175,7 @@ test("each /apps card is one external link covering the whole card", () => {
   assert.match(html, /"name":"ID-Clare"/);
   assert.match(html, /"description":"Know who you are in Christ\."/);
   assert.match(html, /"url":"https:\/\/id-clare\.com\/"/);
-  assert.match(html, /"image":"https:\/\/pragvance\.ai\/apps\/id-clare\.png"/);
+  assert.match(html, /"image":"https:\/\/www\.pragvance\.ai\/apps\/id-clare\.png"/);
   assert.equal(html.includes("Speak the Word"), false);
   assert.equal(html.includes("Live from truth"), false);
 

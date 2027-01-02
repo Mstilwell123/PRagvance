@@ -1,5 +1,5 @@
 import { PRICING } from "./pricing";
-import { WHOP_CHECKOUT } from "./billing/whop/storefront";
+import { WHOP_CHECKOUT, WHOP_STORE } from "./billing/whop/storefront";
 
 /** Public AI Intellectual Capital checkout on Whop. */
 export const AI_INTELLECTUAL_CAPITAL_URL = WHOP_CHECKOUT.intellectualCapital;
@@ -12,7 +12,7 @@ export const SITE = {
   name: "Pragvance",
   legal: "PRAGVANCE LLC",
   tagline: "Practical AI. Built to advance your business.",
-  url: "https://pragvance.ai",
+  url: "https://www.pragvance.ai",
   email: "support@pragvance.ai",
   location: "Oregon, USA",
   workforceUrl: AI_WORKFORCE_URL,
@@ -29,13 +29,30 @@ export const BRAND_OG = {
 
 export const NAV = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/aiworkforce", label: "AI Workforce" },
   { href: "/agents-a-la-carte", label: "Agents a la Carte" },
+  { href: "/agentos", label: "Agent OS" },
   { href: "/assessment", label: "AI Assessment" },
   { href: "/apps", label: "App / Saas" },
   { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },
 ] as const;
+
+/**
+ * Public profiles already present in this repo. Organization JSON-LD `sameAs`
+ * and the footer both read this list. Do not invent LinkedIn, Clutch,
+ * Crunchbase, or X URLs.
+ */
+export const PUBLIC_PROFILES = [
+  { name: "Whop", href: WHOP_STORE },
+  // TODO: LinkedIn — add the verified company URL when Mark provides it.
+  // TODO: Clutch — add the verified listing URL when Mark provides it.
+  // TODO: Crunchbase — add the verified organization URL when Mark provides it.
+  // TODO: X — add the verified profile URL when Mark provides it.
+] as const;
+
+export const SAME_AS = PUBLIC_PROFILES.map((profile) => profile.href);
 
 export const AI_SPIN_UP_URL = "https://www.aispinup.io";
 
@@ -77,6 +94,10 @@ export const FAQ = [
   {
     q: "How do I contact Pragvance?",
     a: "Email support@pragvance.ai. PRAGVANCE LLC is an Oregon company.",
+  },
+  {
+    q: "Can you set up AI agents for my small business?",
+    a: "Yes. Done-for-You setup is $4,998, plus $500/month for support. If you prefer to build the agents yourself, AI Workforce training starts at $50/month.",
   },
 ] as const;
 

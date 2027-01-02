@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Preview pages stay out until approved: /consultation, /custom-app.
   const paths = [
     "",
+    "/about",
     "/aiworkforce",
     "/pricing",
     "/done-for-you",
