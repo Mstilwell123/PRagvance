@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { SAME_AS, SITE } from "@/lib/site";
 
 export default function JsonLd() {
   const org = {
@@ -10,6 +10,7 @@ export default function JsonLd() {
     email: SITE.email,
     description: SITE.tagline,
     logo: `${SITE.url}/icon-512.png`,
+    sameAs: [...SAME_AS],
     address: {
       "@type": "PostalAddress",
       addressRegion: "OR",

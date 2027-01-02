@@ -748,7 +748,7 @@ test("detail pages use the public summaries as Draft copy pending approval", asy
   assert.equal(staff.includes("CSV"), false);
 
   const cosMeta = await generateMetadata({ params: Promise.resolve({ slug: "chief-of-staff" }) });
-  assert.equal(cosMeta.alternates?.canonical, "https://pragvance.ai/agents-a-la-carte/chief-of-staff");
+  assert.equal(cosMeta.alternates?.canonical, "https://www.pragvance.ai/agents-a-la-carte/chief-of-staff");
   assert.equal(String(cosMeta.description).includes("Checkout isn't open yet"), false);
   assert.match(String(cosMeta.description), /\$99 one-time install/);
   assert.equal(String(cosMeta.description).includes("each request gets an owner"), false);

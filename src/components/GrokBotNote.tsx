@@ -1,4 +1,4 @@
-const link = "font-semibold hover:underline";
+const link = "inline-flex min-h-11 items-center font-semibold hover:underline";
 
 function GrokBotLink({ color }: { color: string }) {
   return (

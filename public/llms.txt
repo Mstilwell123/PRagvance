@@ -2,31 +2,32 @@
 
 > Practical AI. Built to advance your business.
 
-Pragvance helps you staff a Grok Bot department — roles, skills, tools, routines — and ships apps & Saas when the work needs a product.
+Pragvance is an Oregon-based company that helps small businesses across the United States build teams of AI agents with Grok Bot. Start with weekly live training in AI Workforce, from $50 a month, or choose Done-for-You, where Pragvance maps processes and sets up a team of up to five agents.
 
 ## Site
-- Home: https://pragvance.ai/
-- AI Workforce: https://pragvance.ai/aiworkforce
+- Home: https://www.pragvance.ai/
+- About: https://www.pragvance.ai/about
+- AI Workforce: https://www.pragvance.ai/aiworkforce
 - Done-for-You: https://www.pragvance.ai/done-for-you
-- Agent OS: https://pragvance.ai/agentos
-- Pricing: https://pragvance.ai/pricing
-- AI Assessment: https://pragvance.ai/assessment
-- AI Audit: https://pragvance.ai/ai-audit
-- Apps & Saas: https://pragvance.ai/apps
-- Agents a la Carte (draft): https://www.pragvance.ai/agents-a-la-carte
-- Contact: https://pragvance.ai/contact
+- Agent OS: https://www.pragvance.ai/agentos
+- Pricing: https://www.pragvance.ai/pricing
+- AI Assessment: https://www.pragvance.ai/assessment
+- AI Audit: https://www.pragvance.ai/ai-audit
+- Apps & Saas: https://www.pragvance.ai/apps
+- Agents a la Carte: https://www.pragvance.ai/agents-a-la-carte
+- Contact: https://www.pragvance.ai/contact
 
 ## Offers
 - AI Workforce (primary): Founders $50/mo, Standard $100/mo on Whop — https://whop.com/pragvance-ai/ai-workforce-28/
-  Weekly live training to build a Grok Bot agent team. Classroom stays on Whop.
+  Weekly live training to build a Grok Bot agent team. Classroom stays on Whop. Public page: https://www.pragvance.ai/aiworkforce
 - Done-for-You Complete Setup: 2 × $2,499 ($4,998 total) plus $500/month support — https://www.pragvance.ai/done-for-you
   Paid as two Whop payments of $2,499. The first $2,499 payment is non-refundable. Up to five agents are included in the $4,998 setup, and each agent beyond five is a one-time $100.
-- Agent OS: Pragvance sets up and runs your AI agent team, built around Grok Bot, on a dashboard with a goal, roles, budgets, a work log, and a morning update — https://pragvance.ai/agentos
-- One-on-one consultation: see https://pragvance.ai/pricing
-- AI Assessment: free readiness assessment at /assessment
-- AI Visibility and Foundation Audit: free check of whether ChatGPT, Google AI Overviews, and Perplexity name the business, plus a foundation check. Request it at /ai-audit. The report is prepared and sent by email. No ranking guarantees.
-- Agents a la Carte (draft, not public yet): $99 one-time Grok Bot kit per agent — https://www.pragvance.ai/agents-a-la-carte
-  That $99 is a 30-day credit toward AI Workforce by Pragvance on Whop or Done-for-You. Optional live setup call is $199 one-time. A single agent is not a monthly hosted plan. Kit checkout is on Whop. Twenty-two kits are listed as one set; most descriptions are still draft.
+- Agent OS: Pragvance sets up and runs your AI agent team, built around Grok Bot, on a dashboard with a goal, roles, budgets, a work log, and a morning update — https://www.pragvance.ai/agentos
+- One-on-one consultation: see https://www.pragvance.ai/pricing
+- AI Assessment: free readiness assessment at https://www.pragvance.ai/assessment
+- AI Visibility and Foundation Audit: free check of whether ChatGPT, Google AI Overviews, and Perplexity name the business, plus a foundation check. Request it at https://www.pragvance.ai/ai-audit. The report is prepared and sent by email. No ranking guarantees.
+- Agents a la Carte: $99 one-time Grok Bot kit per agent — https://www.pragvance.ai/agents-a-la-carte
+  That $99 is a 30-day credit toward AI Workforce by Pragvance on Whop or Done-for-You. Optional live setup call is $199 one-time. A single agent is not a monthly hosted plan. Kit checkout is on Whop. Twenty-two kits are listed as one set.
 - MediaBot: Your all-in-one AI video studio — from live OBS recording to motion-polished vertical shorts. Drafts and review-ready MP4s only — MediaBot never publishes, spends credits, uploads files, or deletes recordings without your explicit yes. https://www.pragvance.ai/agents-a-la-carte/news-curator
 - Dashboard Builder: Most owners aren't short on data — they're drowning in tabs. One clear, plain-English dashboard for where the business stands, who is doing what, and what to do next. Read-only dashboards and drafts only — Dashboard Builder never modifies source records, monitors private messages, sends messages, or publishes without your explicit yes. https://www.pragvance.ai/agents-a-la-carte/dashboard-builder
 - AI Audit Bot: Always-on AI visibility management that re-runs your AI audit on a schedule, spots what changed, and drafts the next fixes for you to approve. Drafts only — AI Audit Bot never changes website code or publishes without your explicit yes. No ranking guarantees. https://www.pragvance.ai/agents-a-la-carte/ai-audit-bot
@@ -35,6 +36,7 @@ Pragvance helps you staff a Grok Bot department — roles, skills, tools, routin
 ## Contact
 - Email: support@pragvance.ai
 - Legal: PRAGVANCE LLC (Oregon, USA)
+- About: https://www.pragvance.ai/about
 
 ## Do not confuse
 - Not a BI / market-data platform

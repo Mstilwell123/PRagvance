@@ -1,12 +1,12 @@
 import Link from "next/link";
 
-const text = "text-sm text-[color:var(--electric-bright)] hover:underline";
+const text = "inline-flex min-h-11 items-center text-sm text-[color:var(--electric-bright)] hover:underline";
 
 /** Bottom-of-card link to a product's single page. Visible label is always "Start Here". */
 export default function StartHereLink({
   href,
   label,
-  className = "mt-3 block text-center",
+  className = "mt-3 inline-flex min-h-11 items-center justify-center text-center",
   variant = "link",
 }: {
   href: string;

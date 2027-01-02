@@ -1,7 +1,7 @@
 /** Copy and structured data for the public AI Audit page. */
 
 export const AI_AUDIT_PATH = "/ai-audit";
-export const AI_AUDIT_CANONICAL = "https://pragvance.ai/ai-audit";
+export const AI_AUDIT_CANONICAL = "https://www.pragvance.ai/ai-audit";
 export const AI_AUDIT_TITLE = "AI Visibility and Foundation Audit";
 export const AI_AUDIT_NAV_LABEL = "AI Audit";
 

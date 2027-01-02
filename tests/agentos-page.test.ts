@@ -12,13 +12,13 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.match(String(metadata.description), /Agent OS/);
   assert.match(String(metadata.description), /setting up an AI agent team/);
   assert.match(String(metadata.description), /Pragvance sets up and runs your AI agent team/);
-  assert.equal(metadata.alternates?.canonical, "https://pragvance.ai/agentos");
+  assert.equal(metadata.alternates?.canonical, "https://www.pragvance.ai/agentos");
   assert.equal(
     metadata.robots && typeof metadata.robots === "object" && !Array.isArray(metadata.robots) && metadata.robots.index,
     true,
   );
   assert.match(String(metadata.openGraph?.title), /Agent OS — Set Up an AI Agent Team \| Pragvance/);
-  assert.equal(metadata.openGraph?.url, "https://pragvance.ai/agentos");
+  assert.equal(metadata.openGraph?.url, "https://www.pragvance.ai/agentos");
   assert.equal(metadata.openGraph?.type, "website");
   const ogImages = metadata.openGraph?.images;
   const ogUrl = Array.isArray(ogImages) ? ogImages[0] : ogImages;
@@ -262,16 +262,20 @@ test("agentos page is indexable and describes the Pragvance service", () => {
   assert.equal(source.includes("calendly"), false);
 });
 
-test("sitemap and llms.txt include Agent OS, and main nav does not", () => {
+test("sitemap and llms.txt include Agent OS, footer lists it, and main nav stays unchanged", () => {
   const urls = sitemap().map((entry) => entry.url);
   assert.equal(urls.some((url) => url.endsWith("/agentos")), true);
 
   const llms = readFileSync("public/llms.txt", "utf8");
-  assert.match(llms, /https:\/\/pragvance\.ai\/agentos/);
+  assert.match(llms, /https:\/\/www\.pragvance\.ai\/agentos/);
   const robots = readFileSync("src/app/robots.ts", "utf8");
   assert.match(robots, /allow: "\/"/);
   assert.equal(robots.includes("/agentos"), false);
 
-  assert.equal(NAV.some((item) => item.href === "/agentos"), false);
+  assert.equal(NAV.some((item) => item.href === "/agentos"), true);
   assert.equal(HEADER_NAV.some((item) => item.href === "/agentos"), false);
+  assert.deepEqual(
+    HEADER_NAV.map((item) => item.label),
+    ["Agents a la Carte", "App / Saas", "AI Audit", "Pricing", "AI Assessment", "Join AI Workforce"],
+  );
 });

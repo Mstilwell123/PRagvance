@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ALACARTE_INDEXABLE, ALACARTE_OG_IMAGE } from "@/lib/agents-a-la-carte";
 
 /** Vague, buyer-facing copy for the Chief of Staff prototype. No operating detail. */
-export const CHIEF_OF_STAFF_CANONICAL = "https://pragvance.ai/agents-a-la-carte/chief-of-staff";
+export const CHIEF_OF_STAFF_CANONICAL = "https://www.pragvance.ai/agents-a-la-carte/chief-of-staff";
 
 export const CHIEF_OF_STAFF_TITLE = "Chief of Staff AI agent kit";
 

@@ -24,13 +24,13 @@ test("homepage hero presents the AI agents thesis with one h1", () => {
   const carousel = readFileSync(join(process.cwd(), "src/components/HeroCarousel.tsx"), "utf8");
 
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  assert.match(html, /<span class="block">Buying traditional software<\/span>/);
-  assert.match(html, /<span class="block">will soon be obsolete\.<\/span>/);
-  assert.match(visible.replace(/<[^>]+>/g, " "), /Buying traditional software\s+will soon be obsolete/);
+  assert.match(html, /AI agents that take repetitive work off your small business/);
   assert.match(
     visible,
-    /Developers, AI trainers, and everyday users will direct AI agents now and in the future/,
+    /Pragvance is an Oregon-based company that helps small businesses across the United States build teams of AI agents with Grok Bot/,
   );
+  assert.match(visible, /from \$50 a month/);
+  assert.match(visible, /Done-for-You/);
   assert.match(visible, new RegExp(SITE.tagline.replaceAll(".", "\\.")));
   assert.equal(html.includes(">AI Agents<"), false);
   assert.match(html, /src="\/brand\/pragvance-mark\.webp"/);

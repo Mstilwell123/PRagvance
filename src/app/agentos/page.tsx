@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND_OG, SITE } from "@/lib/site";
 
-const CANONICAL = "https://pragvance.ai/agentos";
+const CANONICAL = "https://www.pragvance.ai/agentos";
 const TITLE = "Agent OS — Set Up an AI Agent Team";
 const DESCRIPTION =
   "Agent OS is a Pragvance service for setting up an AI agent team. Pragvance sets up and runs your AI agent team on a dashboard with goals, roles, budgets, and a full work log.";

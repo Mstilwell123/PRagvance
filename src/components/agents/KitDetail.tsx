@@ -132,12 +132,12 @@ export default function KitDetail({ agent }: { agent: Agent }) {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://pragvance.ai/" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.pragvance.ai/" },
           {
             "@type": "ListItem",
             position: 2,
             name: ALACARTE_NAV_LABEL,
-            item: "https://pragvance.ai/agents-a-la-carte",
+            item: "https://www.pragvance.ai/agents-a-la-carte",
           },
           { "@type": "ListItem", position: 3, name: "Chief of Staff", item: CHIEF_OF_STAFF_CANONICAL },
         ],
@@ -177,7 +177,7 @@ export default function KitDetail({ agent }: { agent: Agent }) {
         provider: {
           "@type": "Organization",
           name: SITE.name,
-          url: "https://pragvance.ai",
+          url: "https://www.pragvance.ai",
         },
         offers: {
           "@type": "Offer",

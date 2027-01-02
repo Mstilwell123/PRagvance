@@ -43,18 +43,20 @@ export default function AiAgentsHero() {
             />
             {SITE.name}
           </p>
-          <p className="text-base font-semibold text-[color:var(--home-gold)] md:text-lg">
+          <p className="text-balance text-[0.95rem] font-semibold leading-snug text-[color:var(--home-gold)] min-[390px]:text-base md:text-lg">
             {SITE.tagline}
           </p>
           <h1
             id="ai-agents-hero-heading"
-            className="mt-4 text-[1.5rem] font-semibold leading-[1.12] tracking-tight text-[color:var(--home-ink)] min-[390px]:text-[1.7rem] sm:text-4xl md:text-[3.35rem] md:leading-[1.05]"
+            className="mt-4 text-balance text-[1.45rem] font-semibold leading-[1.15] tracking-tight text-[color:var(--home-ink)] [hyphens:none] [overflow-wrap:normal] [word-break:normal] min-[390px]:text-[1.6rem] sm:text-4xl md:text-[2.85rem] md:leading-[1.08]"
           >
-            <span className="block">Buying traditional software</span>
-            <span className="block">will soon be obsolete.</span>
+            AI agents that take repetitive work off your small business
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[color:var(--home-muted)] md:text-lg">
-            Developers, AI trainers, and everyday users will direct AI agents now and in the future.
+            Pragvance is an Oregon-based company that helps small businesses across the United States
+            build teams of AI agents with Grok Bot. Start with weekly live training in AI Workforce,
+            from $50 a month, or choose Done-for-You, where we map your processes and set up a team of
+            up to five agents for you.
           </p>
           <CtaButtons className="mt-7 justify-center" />
         </div>
@@ -102,14 +104,14 @@ export default function AiAgentsHero() {
                     &ldquo;{item.quote}&rdquo;
                   </p>
                   <footer className="mt-1.5 text-xs leading-relaxed text-[color:var(--home-muted)]">
-                    — {item.attribution} · Source:{" "}
+                    — {item.attribution} ·{" "}
                     <a
                       href={item.sourceHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
+                      className="inline-flex min-h-11 items-center py-3 -my-3 font-medium text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
                     >
-                      {item.sourceLabel}
+                      Source: {item.sourceLabel}
                     </a>
                   </footer>
                 </blockquote>
@@ -137,7 +139,7 @@ export default function AiAgentsHero() {
                     href={MUSK_PORTRAIT.commonsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
+                    className="inline-flex min-h-11 items-center py-3 -my-3 text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
                   >
                     Wikimedia Commons
                   </a>{" "}
@@ -147,7 +149,7 @@ export default function AiAgentsHero() {
                       href={MUSK_PORTRAIT.licenseHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
+                      className="inline-flex min-h-11 items-center py-3 -my-3 text-[color:var(--electric-bright)] underline-offset-2 hover:underline"
                     >
                       CC BY-SA 4.0
                     </a>

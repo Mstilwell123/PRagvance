@@ -32,11 +32,11 @@ const sourceSans = Source_Sans_3({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Pragvance — Practical AI for Business | AI Workforce & Grok Bot Department",
+    default: "Pragvance — AI Agents and Automation for Small Businesses",
     template: "%s | Pragvance",
   },
   description:
-    "Staff a Grok Bot department — roles, skills, tools, routines. Join AI Workforce (from $50/mo). Practical AI built to advance your business.",
+    "Pragvance helps small businesses build AI agent teams with Grok Bot. AI Workforce training from $50/month, or Done-for-You setup.",
   keywords: [
     "Practical AI",
     "Grok Bot",
@@ -61,14 +61,16 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE.url,
     siteName: SITE.name,
-    title: "Pragvance — Practical AI for Business",
-    description: SITE.tagline,
+    title: "Pragvance — AI Agents and Automation for Small Businesses",
+    description:
+      "Pragvance helps small businesses build AI agent teams with Grok Bot. AI Workforce training from $50/month, or Done-for-You setup.",
     images: [BRAND_OG],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pragvance — Practical AI for Business",
-    description: SITE.tagline,
+    title: "Pragvance — AI Agents and Automation for Small Businesses",
+    description:
+      "Pragvance helps small businesses build AI agent teams with Grok Bot. AI Workforce training from $50/month, or Done-for-You setup.",
     images: [BRAND_OG.url],
   },
   robots: {
